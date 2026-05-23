@@ -159,11 +159,14 @@ def read_graphml(
 
 
 def enrich_nodes(nodes: dict[int, Node], graphml_data: dict[int, dict]) -> None:
-    """Set has_crossing / has_stop flags on Node objects from the GraphML."""
+    """Set has_crossing / has_stop / node_type flags on Node objects from the GraphML."""
     for osmid, node in nodes.items():
         attrs = graphml_data.get(osmid, {})
         node.has_crossing = attrs.get("has_crossing", "False") == "True"
         node.has_stop     = attrs.get("has_stop",     "False") == "True"
+        # Force traffic_light type if explicitly found in GraphML tags
+        if attrs.get("has_traffic_signal", "False") == "True":
+            node.node_type = "traffic_light"
 
 
 def enrich_edges(
@@ -211,10 +214,10 @@ def build_id_map(nodes: dict[int, Node], edges: list[Edge]) -> dict[int, str]:
 
     id_map: dict[int, str] = {}
     for osmid, node in nodes.items():
-        if node.has_crossing:
-            prefix = "ped"
-        elif node.node_type == "traffic_light":
+        if node.node_type == "traffic_light":
             prefix = "tl"
+        elif node.has_crossing:
+            prefix = "ped"
         else:
             prefix = "st"
         street = node_street.get(osmid, "")
@@ -244,9 +247,10 @@ def write_problem(
 ) -> None:
     id_map = build_id_map(nodes, edges)
 
-    crossings     = {oid: n for oid, n in nodes.items() if n.has_crossing}
-    traffic_lights = {oid: n for oid, n in nodes.items() if n.node_type == "traffic_light" and not n.has_crossing}
-    streets       = {oid: n for oid, n in nodes.items() if n.node_type != "traffic_light" and not n.has_crossing}
+    # Re-apply prioritization logic for object categorization
+    traffic_lights = {oid: n for oid, n in nodes.items() if n.node_type == "traffic_light"}
+    crossings      = {oid: n for oid, n in nodes.items() if n.has_crossing and oid not in traffic_lights}
+    streets        = {oid: n for oid, n in nodes.items() if oid not in traffic_lights and oid not in crossings}
 
     start_candidates = {**streets, **traffic_lights}
     first_node = id_map[next(iter(start_candidates))] if start_candidates else id_map[next(iter(nodes))]
@@ -314,7 +318,7 @@ def write_problem(
             init.append(f"(= (ped-start {pid}) {ped_start})")
             init.append(f"(= (ped-dur   {pid}) {ped_dur})")
 
-    # Stop signs
+    # Stop signs (Independent predicate)
     init.append("\n    ; --- stop signs ---")
     for oid, node in nodes.items():
         if node.has_stop:
