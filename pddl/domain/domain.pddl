@@ -180,14 +180,20 @@
     )
   )
 
-  ; Clamp speed to 0 when braking pushes it below zero
+  ; Clamp speed to 0 when braking pushes it below zero.
+  ; Also snap distance-moved to segment-dist so car-arrives fires immediately —
+  ; this replaces the separate car-arrives-braked event (brake-from + brake-dist = segment-dist by construction).
   (:event speed-floor
     :parameters (?c - car)
     :precondition (and
+      (moving ?c)
       (decelerating ?c)
       (<= (speed ?c) 0)
     )
-    :effect (and (assign (speed ?c) 0))
+    :effect (and
+      (assign (speed ?c) 0)
+      (assign (distance-moved ?c) (segment-dist ?c))
+    )
   )
 
   ; Trigger braking when approaching a red or yellow traffic light.
@@ -307,24 +313,5 @@
     )
   )
 
-  ; Car braked to a full stop within brake-dist of its destination
-  (:event car-arrives-braked
-    :parameters (?c - car ?b - node)
-    :precondition (and
-      (moving ?c)
-      (heading-to ?c ?b)
-      (decelerating ?c)
-      (<= (speed ?c) 0)
-      (>= (distance-moved ?c) (brake-from ?c))
-    )
-    :effect (and
-      (at ?c ?b)
-      (not (moving ?c))
-      (not (heading-to ?c ?b))
-      (not (decelerating ?c))
-      (assign (speed ?c)          0)
-      (assign (distance-moved ?c) 0)
-    )
-  )
-
 )
+
