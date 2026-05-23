@@ -318,13 +318,8 @@ def write_problem(
     init.append("\n    ; --- car ---")
     init.append(f"(at c1 {first_node})")
     init.append(f"(= (speed          c1)  0)")
-    init.append(f"(= (speed-cap      c1)  0)")
-    init.append(f"(= (accel          c1)  2)")
-    init.append(f"(= (decel          c1)  4)")
-    init.append(f"(= (brake-dist     c1) 25)")
     init.append(f"(= (distance-moved c1)  0)")
     init.append(f"(= (segment-dist   c1)  0)")
-    init.append(f"(= (brake-from     c1)  0)")
 
     init_block = "\n    ".join(init)
 

@@ -4027,13 +4027,8 @@
     ; --- car ---
     (at c1 st33344145_via_centotrecento)
     (= (speed          c1)  0)
-    (= (speed-cap      c1)  0)
-    (= (accel          c1)  2)
-    (= (decel          c1)  4)
-    (= (brake-dist     c1) 25)
     (= (distance-moved c1)  0)
     (= (segment-dist   c1)  0)
-    (= (brake-from     c1)  0)
   )
   (:goal (and
     ; TODO: replace with actual destination node, e.g.:
