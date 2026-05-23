@@ -364,6 +364,8 @@ def main() -> None:
     parser.add_argument("--graphml", default=None,
                         help="GraphML file with extra node attributes (has_crossing, has_stop, velocita_kph). "
                              "Default: searches for mappa_arricchita.graphml in the same folder.")
+    parser.add_argument("--output", default=None,
+                        help="Output path for the generated problem PDDL (default: {prefix}_problem.pddl)")
     parser.add_argument("--green",     type=int,   default=30,
                         help="Green phase duration in seconds (default: 30)")
     parser.add_argument("--yellow",    type=int,   default=5,
@@ -416,7 +418,7 @@ def main() -> None:
     else:
         print("No graphml found — using Euclidean distances, no pedestrian crossings.")
 
-    problem_path = f"{prefix}_problem.pddl"
+    problem_path = args.output if args.output else f"{prefix}_problem.pddl"
     write_problem(
         nodes, edges, prefix, problem_path,
         args.green, args.yellow, args.red, args.speed,

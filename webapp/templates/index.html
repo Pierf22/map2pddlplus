@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Urban Traffic Planner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/1.0.4/leaflet.draw.css"/>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:           #edf2f7;
+  --sb-bg:        #ffffff;
+  --sb-border:    #e2e8f0;
+  --surface:      #f8fafc;
+  --text:         #1a202c;
+  --muted:        #718096;
+  --blue:         #2563eb;
+  --blue-dark:    #1d4ed8;
+  --blue-lt:      #eff6ff;
+  --blue-bd:      #bfdbfe;
+  --green:        #059669;
+  --green-lt:     #ecfdf5;
+  --green-bd:     #a7f3d0;
+  --amber:        #d97706;
+  --red:          #dc2626;
+  --red-lt:       #fef2f2;
+  --term-bg:      #0f172a;
+  --term-text:    #94a3b8;
+  --term-green:   #4ade80;
+  --term-blue:    #60a5fa;
+  --term-amber:   #fbbf24;
+  --term-red:     #f87171;
+  --sb-w:         292px;
+  --tab-h:        44px;
+  --radius:       8px;
+}
+
+html, body { height: 100%; font-family: 'DM Sans', sans-serif; color: var(--text); background: var(--bg); }
+
+/* ── LAYOUT ─────────────────────────────────────────────────────── */
+.app { display: flex; height: 100vh; overflow: hidden; }
+
+/* ── SIDEBAR ────────────────────────────────────────────────────── */
+.sidebar {
+  width: var(--sb-w);
+  flex-shrink: 0;
+  background: var(--sb-bg);
+  border-right: 1px solid var(--sb-border);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+  z-index: 500;
+  box-shadow: 2px 0 12px rgba(0,0,0,.07);
+}
+.sb-header {
+  padding: 18px 18px 14px;
+  border-bottom: 1px solid var(--sb-border);
+  flex-shrink: 0;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.logo-icon {
+  width: 32px; height: 32px;
+  background: var(--blue);
+  border-radius: 7px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.logo-icon svg { color: #fff; }
+.logo-title {
+  font-family: 'Sora', sans-serif;
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: -.2px;
+  line-height: 1.2;
+  color: var(--text);
+}
+.logo-sub { font-size: 10.5px; font-weight: 400; color: var(--muted); letter-spacing: .2px; }
+
+.sb-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 16px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.sb-footer {
+  padding: 14px 16px;
+  border-top: 1px solid var(--sb-border);
+  flex-shrink: 0;
+}
+
+/* ── SECTIONS ───────────────────────────────────────────────────── */
+.section { display: flex; flex-direction: column; gap: 8px; }
+.section-label {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .8px;
+  color: var(--muted);
+  padding: 0 2px;
+}
+
+/* ── SEARCH ─────────────────────────────────────────────────────── */
+.search-wrap { position: relative; }
+.search-input {
+  width: 100%;
+  padding: 8px 36px 8px 10px;
+  border: 1.5px solid var(--sb-border);
+  border-radius: var(--radius);
+  font-size: 13px;
+  font-family: 'DM Sans', sans-serif;
+  color: var(--text);
+  background: var(--surface);
+  outline: none;
+  transition: border-color .15s;
+}
+.search-input:focus { border-color: var(--blue); }
+.search-input::placeholder { color: var(--muted); }
+.search-icon {
+  position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+  color: var(--muted); pointer-events: none;
+}
+.search-results {
+  position: absolute; top: calc(100% + 4px); left: 0; right: 0;
+  background: var(--sb-bg);
+  border: 1.5px solid var(--sb-border);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 24px rgba(0,0,0,.1);
+  z-index: 1000;
+  max-height: 200px;
+  overflow-y: auto;
+}
+.search-result-item {
+  padding: 9px 12px;
+  font-size: 12.5px;
+  cursor: pointer;
+  border-bottom: 1px solid var(--sb-border);
+  line-height: 1.3;
+  transition: background .1s;
+}
+.search-result-item:last-child { border-bottom: none; }
+.search-result-item:hover { background: var(--blue-lt); color: var(--blue-dark); }
+.search-result-item .res-type { font-size: 10px; color: var(--muted); margin-top: 2px; }
+
+/* ── DRAW CONTROLS ──────────────────────────────────────────────── */
+.btn-row { display: flex; gap: 8px; }
+.btn {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: all .15s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn-primary {
+  background: var(--blue);
+  color: #fff;
+  padding: 8px 14px;
+  flex: 1;
+}
+.btn-primary:hover:not(:disabled) { background: var(--blue-dark); }
+.btn-primary.active { background: #7c3aed; }
+.btn-secondary {
+  background: var(--surface);
+  color: var(--text);
+  border: 1.5px solid var(--sb-border);
+  padding: 7px 12px;
+}
+.btn-secondary:hover:not(:disabled) { background: #f1f5f9; border-color: #cbd5e1; }
+
+/* ── AREA INFO ──────────────────────────────────────────────────── */
+.area-card {
+  background: var(--blue-lt);
+  border: 1px solid var(--blue-bd);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.info-item { display: flex; flex-direction: column; gap: 2px; }
+.info-lbl { font-size: 10px; color: #2563eb99; font-weight: 600; text-transform: uppercase; letter-spacing: .5px; }
+.info-val { font-size: 12px; font-weight: 600; color: var(--blue-dark); font-family: 'JetBrains Mono', monospace; }
+
+/* ── PROGRESS LOG ───────────────────────────────────────────────── */
+.progress-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.step {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px solid var(--sb-border);
+  transition: all .2s;
+}
+.step.active {
+  background: #fef9ec;
+  border-color: #fcd34d;
+  color: #92400e;
+}
+.step.done {
+  background: var(--green-lt);
+  border-color: var(--green-bd);
+  color: #065f46;
+}
+.step.error {
+  background: var(--red-lt);
+  border-color: #fecaca;
+  color: var(--red);
+}
+.step-icon { font-size: 14px; flex-shrink: 0; }
+
+.log-terminal {
+  background: var(--term-bg);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+  height: 140px;
+  overflow-y: auto;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  line-height: 1.55;
+  color: var(--term-text);
+  scroll-behavior: smooth;
+}
+.log-line { margin: 0; }
+.log-line.success { color: var(--term-green); }
+.log-line.error { color: var(--term-red); }
+.log-line.step { color: var(--term-blue); font-weight: 500; }
+
+/* ── GENERATE BUTTON ────────────────────────────────────────────── */
+.btn-generate {
+  width: 100%;
+  padding: 11px;
+  background: var(--blue);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: var(--radius);
+  letter-spacing: -.1px;
+}
+.btn-generate:hover:not(:disabled) { background: var(--blue-dark); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(37,99,235,.3); }
+.btn-generate:active:not(:disabled) { transform: translateY(0); }
+.btn-generate.generating {
+  background: #6366f1;
+  cursor: not-allowed;
+  animation: pulse-bg 1.5s ease-in-out infinite;
+}
+@keyframes pulse-bg { 0%,100% { opacity: 1; } 50% { opacity: .8; } }
+
+.btn-view-pddl {
+  width: 100%;
+  padding: 10px;
+  background: var(--green-lt);
+  color: #065f46;
+  border: 1.5px solid var(--green-bd);
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: var(--radius);
+  margin-top: 8px;
+}
+.btn-view-pddl:hover { background: #d1fae5; }
+
+/* ── MAIN CONTENT ───────────────────────────────────────────────── */
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+}
+
+/* ── VIEW TABS ──────────────────────────────────────────────────── */
+.view-tabs {
+  height: var(--tab-h);
+  display: flex;
+  align-items: stretch;
+  background: var(--sb-bg);
+  border-bottom: 1px solid var(--sb-border);
+  flex-shrink: 0;
+  padding: 0 12px;
+  gap: 2px;
+}
+.view-tab {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0 14px;
+  position: relative;
+  transition: color .15s;
+  display: flex; align-items: center; gap: 6px;
+  border-radius: 0;
+}
+.view-tab:hover:not(:disabled) { color: var(--text); }
+.view-tab.active { color: var(--blue); }
+.view-tab.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--blue);
+  border-radius: 2px 2px 0 0;
+}
+.view-tab:disabled { opacity: .35; cursor: not-allowed; }
+.tab-badge {
+  font-size: 9px;
+  font-weight: 700;
+  background: var(--green);
+  color: #fff;
+  border-radius: 999px;
+  padding: 1px 5px;
+  text-transform: uppercase;
+  letter-spacing: .4px;
+}
+.tab-sep {
+  width: 1px;
+  background: var(--sb-border);
+  margin: 10px 4px;
+}
+
+/* ── VIEWS ──────────────────────────────────────────────────────── */
+.view {
+  flex: 1;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.view.hidden { display: none; }
+
+#map { flex: 1; min-height: 0; width: 100%; }
+
+/* ── PDDL VIEWER ────────────────────────────────────────────────── */
+.pddl-view {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #1e293b;
+}
+.pddl-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 18px;
+  background: #0f172a;
+  border-bottom: 1px solid #334155;
+  flex-shrink: 0;
+}
+.pddl-filename {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12.5px;
+  color: #94a3b8;
+}
+.pddl-filename span { color: #f1f5f9; font-weight: 500; }
+.pddl-meta { font-size: 11px; color: #475569; margin-left: 16px; }
+.btn-copy {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 5px 12px;
+  border-radius: 6px;
+  border: 1px solid #334155;
+  background: #1e293b;
+  color: #94a3b8;
+  cursor: pointer;
+  transition: all .15s;
+  display: flex; align-items: center; gap: 5px;
+}
+.btn-copy:hover { border-color: #60a5fa; color: #60a5fa; }
+.btn-copy.copied { border-color: #4ade80; color: #4ade80; }
+.pddl-scroller {
+  flex: 1;
+  overflow: auto;
+}
+.pddl-code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: #e2e8f0;
+  background: #1e293b;
+  padding: 20px 24px;
+  margin: 0;
+  white-space: pre;
+  counter-reset: line;
+  tab-size: 2;
+}
+.pddl-line { display: flex; }
+.pddl-line::before {
+  content: attr(data-n);
+  min-width: 36px;
+  padding-right: 16px;
+  color: #334155;
+  user-select: none;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+/* PDDL syntax colors */
+.kw       { color: #a78bfa; font-weight: 600; }          /* define, domain, problem */
+.directive{ color: #60a5fa; font-weight: 600; }           /* :types, :predicates, :action ... */
+.op       { color: #f59e0b; }                              /* and, or, not, at start ... */
+.type-id  { color: #34d399; }                              /* - type */
+.varname  { color: #c084fc; font-style: italic; }          /* ?var */
+.pred     { color: #67e8f9; }                              /* predicate name */
+.num      { color: #fb923c; }                              /* numbers */
+.comment  { color: #475569; font-style: italic; }          /* ; comments */
+
+/* ── EMPTY / LOADING STATE ──────────────────────────────────────── */
+.pddl-empty {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 12px;
+  background: #1e293b;
+  color: #475569;
+  font-size: 14px;
+}
+.pddl-empty svg { opacity: .3; }
+
+/* ── LEAFLET OVERRIDES ──────────────────────────────────────────── */
+.leaflet-draw-toolbar { margin-top: 0 !important; }
+.selection-rect-tooltip {
+  background: rgba(15,23,42,.9);
+  border: 1px solid #3b82f6;
+  border-radius: 6px;
+  color: #e2e8f0;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  padding: 6px 10px;
+  line-height: 1.5;
+  box-shadow: 0 4px 12px rgba(0,0,0,.3);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+/* ── SCROLLBAR ──────────────────────────────────────────────────── */
+.sb-body::-webkit-scrollbar,
+.log-terminal::-webkit-scrollbar,
+.pddl-scroller::-webkit-scrollbar { width: 5px; }
+.sb-body::-webkit-scrollbar-thumb,
+.log-terminal::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 99px; }
+.pddl-scroller::-webkit-scrollbar-thumb { background: #334155; border-radius: 99px; }
+.sb-body::-webkit-scrollbar-track,
+.log-terminal::-webkit-scrollbar-track,
+.pddl-scroller::-webkit-scrollbar-track { background: transparent; }
+
+/* ── SAVED RUNS ─────────────────────────────────────────────────── */
+.runs-list { display: flex; flex-direction: column; gap: 6px; }
+.run-card {
+  background: var(--surface);
+  border: 1.5px solid var(--sb-border);
+  border-radius: var(--radius);
+  padding: 9px 11px;
+  cursor: pointer;
+  transition: all .15s;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.run-card:hover { border-color: var(--blue); background: var(--blue-lt); }
+.run-card.active { border-color: var(--blue); background: var(--blue-lt); }
+.run-card-top { display: flex; align-items: center; justify-content: space-between; }
+.run-date { font-size: 12px; font-weight: 600; color: var(--text); }
+.run-area { font-size: 11px; font-weight: 600; color: var(--blue); background: var(--blue-lt); padding: 1px 6px; border-radius: 4px; }
+.run-coords { font-size: 10.5px; color: var(--muted); font-family: 'JetBrains Mono', monospace; }
+.runs-empty { font-size: 12px; color: var(--muted); text-align: center; padding: 12px 0; font-style: italic; }
+.run-actions { display: flex; gap: 2px; flex-shrink: 0; }
+.run-delete, .run-img-btn {
+  background: none; border: none; cursor: pointer; padding: 3px 5px;
+  border-radius: 5px; color: var(--muted); line-height: 1;
+  transition: all .15s;
+}
+.run-delete:hover { background: var(--red-lt); color: var(--red); }
+.run-img-btn:hover { background: var(--blue-lt); color: var(--blue); }
+
+/* ── UTILITY ────────────────────────────────────────────────────── */
+.hidden { display: none !important; }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ─── SIDEBAR ─────────────────────────────────────────────── -->
+  <aside class="sidebar">
+    <div class="sb-header">
+      <div class="logo">
+        <div class="logo-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+            <rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>
+          </svg>
+        </div>
+        <div>
+          <div class="logo-title">Urban Traffic Planner</div>
+          <div class="logo-sub">OSM → SUMO → PDDL</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sb-body">
+
+      <!-- Saved runs -->
+      <div class="section">
+        <div class="section-label">Mappe salvate</div>
+        <div class="runs-list" id="runs-list">
+          <div class="runs-empty" id="runs-empty">Nessuna mappa generata ancora</div>
+        </div>
+      </div>
+
+      <!-- Search -->
+      <div class="section">
+        <div class="section-label">Cerca luogo</div>
+        <div class="search-wrap">
+          <input class="search-input" id="search-input" type="text"
+                 placeholder="Es. Bologna, Piazza Maggiore…" autocomplete="off">
+          <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+          </svg>
+          <div class="search-results hidden" id="search-results"></div>
+        </div>
+      </div>
+
+      <!-- Draw controls -->
+      <div class="section">
+        <div class="section-label">Selezione area</div>
+        <div class="btn-row">
+          <button class="btn btn-primary" id="draw-btn">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
+              <rect x="3" y="3" width="18" height="18" rx="2"/>
+            </svg>
+            Disegna rettangolo
+          </button>
+          <button class="btn btn-secondary" id="clear-btn" disabled>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
+              <path d="M18 6 6 18M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+        <div style="font-size:11px;color:var(--muted);padding:0 2px;">
+          Trascina per creare l'area — poi trascina gli angoli per ridimensionare
+        </div>
+      </div>
+
+      <!-- Area info (hidden until bbox drawn) -->
+      <div class="section hidden" id="area-section">
+        <div class="section-label">Area selezionata</div>
+        <div class="area-card">
+          <div class="info-item">
+            <span class="info-lbl">NW</span>
+            <span class="info-val" id="info-nw">—</span>
+          </div>
+          <div class="info-item">
+            <span class="info-lbl">SE</span>
+            <span class="info-val" id="info-se">—</span>
+          </div>
+          <div class="info-item">
+            <span class="info-lbl">Area</span>
+            <span class="info-val" id="info-area">—</span>
+          </div>
+          <div class="info-item">
+            <span class="info-lbl">Strade est.</span>
+            <span class="info-val" id="info-roads">—</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Progress (hidden until generate clicked) -->
+      <div class="section hidden" id="progress-section">
+        <div class="section-label">Progresso</div>
+        <div class="progress-steps">
+          <div class="step" id="step-osm">
+            <span class="step-icon" id="step-osm-icon">⏸</span>
+            <span>Download OSM + SUMO XML</span>
+          </div>
+          <div class="step" id="step-pddl">
+            <span class="step-icon" id="step-pddl-icon">⏸</span>
+            <span>Generazione PDDL</span>
+          </div>
+        </div>
+        <div class="log-terminal" id="log-terminal"></div>
+      </div>
+
+    </div><!-- /sb-body -->
+
+    <div class="sb-footer">
+      <button class="btn btn-generate" id="generate-btn" disabled>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
+          <polygon points="5 3 19 12 5 21 5 3"/>
+        </svg>
+        Genera PDDL
+      </button>
+      <button class="btn btn-view-pddl hidden" id="view-pddl-btn">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>
+        </svg>
+        Visualizza PDDL
+      </button>
+    </div>
+  </aside><!-- /sidebar -->
+
+  <!-- ─── MAIN CONTENT ─────────────────────────────────────────── -->
+  <main class="main-content">
+
+    <!-- Tab bar -->
+    <div class="view-tabs">
+      <button class="view-tab active" data-view="map" id="tab-map">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/>
+        </svg>
+        Mappa
+      </button>
+      <div class="tab-sep"></div>
+      <button class="view-tab" data-view="domain" id="tab-domain">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/>
+        </svg>
+        domain.pddl
+      </button>
+      <button class="view-tab" data-view="problem" id="tab-problem" disabled>
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/>
+        </svg>
+        problem.pddl
+      </button>
+      <button class="view-tab" data-view="image" id="tab-image" disabled>
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/>
+        </svg>
+        Image
+      </button>
+    </div>
+
+    <!-- Map view -->
+    <div class="view" id="view-map">
+      <div id="map"></div>
+    </div>
+
+    <!-- Domain PDDL view -->
+    <div class="view hidden" id="view-domain">
+      <div class="pddl-view">
+        <div class="pddl-toolbar">
+          <div style="display:flex;align-items:center;gap:12px">
+            <span class="pddl-filename"><span>domain.pddl</span></span>
+            <span class="pddl-meta" id="domain-meta"></span>
+          </div>
+          <button class="btn-copy" id="copy-domain" onclick="copyPddl('domain')">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Copia
+          </button>
+        </div>
+        <div class="pddl-scroller">
+          <pre class="pddl-code" id="code-domain"></pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- Problem PDDL view -->
+    <div class="view hidden" id="view-problem">
+      <div class="pddl-view">
+        <div class="pddl-toolbar">
+          <div style="display:flex;align-items:center;gap:12px">
+            <span class="pddl-filename"><span>current_problem.pddl</span></span>
+            <span class="pddl-meta" id="problem-meta"></span>
+          </div>
+          <button class="btn-copy" id="copy-problem" onclick="copyPddl('problem')">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Copia
+          </button>
+        </div>
+        <div class="pddl-scroller">
+          <pre class="pddl-code" id="code-problem"></pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- Image view -->
+    <div class="view hidden" id="view-image" style="background:#0f172a;display:flex;align-items:center;justify-content:center;overflow:auto;">
+      <img id="run-image" src="" alt="Mappa rete stradale"
+           style="max-width:100%;max-height:100%;object-fit:contain;display:block;">
+    </div>
+
+  </main><!-- /main-content -->
+</div><!-- /app -->
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/1.0.4/leaflet.draw.js"></script>
+<script>
+/* ─────────────────────────────────────────────────────────────────
+   SAVED RUNS
+───────────────────────────────────────────────────────────────── */
+async function loadRuns() {
+  try {
+    const { runs } = await fetch('/runs').then(r => r.json());
+    renderRunsList(runs);
+  } catch { /* silent */ }
+}
+
+function fmtDate(iso) {
+  const d = new Date(iso);
+  return d.toLocaleDateString('it-IT', { day:'2-digit', month:'2-digit', year:'2-digit' })
+    + ' ' + d.toLocaleTimeString('it-IT', { hour:'2-digit', minute:'2-digit' });
+}
+
+function fmtBbox(bbox) {
+  const f = n => parseFloat(n).toFixed(3);
+  return `${f(bbox.south)},${f(bbox.west)} → ${f(bbox.north)},${f(bbox.east)}`;
+}
+
+function renderRunsList(runs) {
+  const list = document.getElementById('runs-list');
+  const empty = document.getElementById('runs-empty');
+  if (!runs || runs.length === 0) {
+    empty.classList.remove('hidden');
+    return;
+  }
+  empty.classList.add('hidden');
+  // Remove old cards, keep empty placeholder
+  list.querySelectorAll('.run-card').forEach(c => c.remove());
+  runs.forEach(run => {
+    const card = document.createElement('div');
+    card.className = 'run-card';
+    card.dataset.runId = run.id;
+    const imgBtn = '';
+    card.innerHTML = `
+      <div class="run-card-top">
+        <span class="run-date">${fmtDate(run.timestamp)}</span>
+        <span class="run-area">${run.area_km2} km²</span>
+        <div class="run-actions">
+          ${imgBtn}
+          <button class="run-delete" title="Elimina">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
+              <polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4h6v2"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="run-coords">${fmtBbox(run.bbox)}</div>`;
+    card.querySelector('.run-card-top > span, .run-coords').addEventListener('click', () => loadRunPddl(run));
+    card.addEventListener('click', e => {
+      if (!e.target.closest('.run-actions')) loadRunPddl(run);
+    });
+    card.querySelector('.run-delete').addEventListener('click', e => {
+      e.stopPropagation();
+      deleteRun(run.id, card);
+    });
+    list.appendChild(card);
+  });
+}
+
+async function deleteRun(runId, cardEl) {
+  cardEl.style.opacity = '0.4';
+  cardEl.style.pointerEvents = 'none';
+  try {
+    const res = await fetch(`/runs/${runId}`, { method: 'DELETE' }).then(r => r.json());
+    if (res.ok) {
+      cardEl.remove();
+      const list = document.getElementById('runs-list');
+      if (!list.querySelector('.run-card')) {
+        document.getElementById('runs-empty').classList.remove('hidden');
+      }
+    } else {
+      cardEl.style.opacity = '';
+      cardEl.style.pointerEvents = '';
+    }
+  } catch {
+    cardEl.style.opacity = '';
+    cardEl.style.pointerEvents = '';
+  }
+}
+
+async function loadRunPddl(run) {
+  // Highlight selected card
+  document.querySelectorAll('.run-card').forEach(c => c.classList.remove('active'));
+  document.querySelector(`.run-card[data-run-id="${run.id}"]`)?.classList.add('active');
+
+  // ── Update map: draw bbox and fit view ──────────────────────────
+  if (run.bbox) {
+    const { south, west, north, east } = run.bbox;
+    const bounds = L.latLngBounds([south, west], [north, east]);
+
+    // Replace any existing rectangle
+    if (currentRect) { currentRect.editing.disable(); drawnItems.clearLayers(); }
+    currentRect = L.rectangle(bounds, RECT_STYLE);
+    currentRect.editing.enable();
+    drawnItems.addLayer(currentRect);
+    currentRect.on('edit', () => updateAreaInfo(currentRect.getBounds()));
+
+    map.fitBounds(bounds, { padding: [40, 40] });
+    updateAreaInfo(bounds);
+
+    // Switch to map tab briefly so the user sees the area
+    document.querySelectorAll('.view-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.view').forEach(v => v.classList.add('hidden'));
+    document.getElementById('tab-map').classList.add('active');
+    document.getElementById('view-map').classList.remove('hidden');
+    setTimeout(() => map.invalidateSize(), 50);
+  }
+
+  // ── Load PDDL + Image ───────────────────────────────────────────
+  try {
+    const probRes = await fetch(`/runs/${run.id}/pddl/problem`).then(r => r.json());
+    if (probRes.content) { pddlContent.problem = probRes.content; renderPddl('problem', probRes.content); }
+
+    const tabProb = document.getElementById('tab-problem');
+    tabProb.disabled = false;
+    tabProb.querySelectorAll('.tab-badge').forEach(b => b.remove());
+
+    // Image tab
+    const tabImg = document.getElementById('tab-image');
+    if (run.has_image) {
+      document.getElementById('run-image').src = `/runs/${run.id}/image?t=${Date.now()}`;
+      tabImg.disabled = false;
+    } else {
+      tabImg.disabled = true;
+    }
+  } catch (err) {
+    console.error('Errore caricamento run PDDL:', err);
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   MAP SETUP
+───────────────────────────────────────────────────────────────── */
+const map = L.map('map', {
+  center: [44.4949, 11.3426], // Bologna
+  zoom: 13,
+  zoomControl: true,
+});
+
+L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
+  subdomains: 'abcd',
+  maxZoom: 20,
+}).addTo(map);
+
+const drawnItems = new L.FeatureGroup().addTo(map);
+let currentRect = null;
+let currentBbox = null;
+let drawHandler = null;
+
+/* ─────────────────────────────────────────────────────────────────
+   BBOX UTILITIES
+───────────────────────────────────────────────────────────────── */
+function calcAreaKm2(south, west, north, east) {
+  const R = 6371;
+  const midLat = ((south + north) / 2) * Math.PI / 180;
+  const dLon = (east - west) * Math.PI / 180;
+  const dLat = (north - south) * Math.PI / 180;
+  return Math.abs(R * dLon * Math.cos(midLat) * R * dLat).toFixed(2);
+}
+
+function estimateRoads(areaKm2) {
+  // ~40-80 intersections/km² in urban areas
+  return Math.round(parseFloat(areaKm2) * 60);
+}
+
+function fmt(n, d = 4) { return parseFloat(n).toFixed(d); }
+
+function updateAreaInfo(bounds) {
+  const s = bounds.getSouth(), w = bounds.getWest();
+  const n = bounds.getNorth(), e = bounds.getEast();
+  currentBbox = { south: s, west: w, north: n, east: e };
+
+  document.getElementById('info-nw').textContent = `${fmt(n)}, ${fmt(w)}`;
+  document.getElementById('info-se').textContent = `${fmt(s)}, ${fmt(e)}`;
+  const area = calcAreaKm2(s, w, n, e);
+  document.getElementById('info-area').textContent = `${area} km²`;
+  document.getElementById('info-roads').textContent = `~${estimateRoads(area)}`;
+
+  document.getElementById('area-section').classList.remove('hidden');
+  document.getElementById('generate-btn').disabled = false;
+  document.getElementById('clear-btn').disabled = false;
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   DRAW RECTANGLE
+───────────────────────────────────────────────────────────────── */
+const RECT_STYLE = {
+  color: '#2563eb',
+  weight: 2.5,
+  opacity: 1,
+  fillColor: '#3b82f6',
+  fillOpacity: 0.08,
+  dashArray: '5 4',
+};
+
+document.getElementById('draw-btn').addEventListener('click', function() {
+  if (drawHandler) {
+    drawHandler.disable();
+    drawHandler = null;
+    this.innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/></svg> Disegna rettangolo`;
+    this.classList.remove('active');
+    return;
+  }
+  drawHandler = new L.Draw.Rectangle(map, { shapeOptions: RECT_STYLE });
+  drawHandler.enable();
+  this.innerHTML = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg> Annulla disegno`;
+  this.classList.add('active');
+});
+
+map.on(L.Draw.Event.CREATED, function(e) {
+  if (drawHandler) { drawHandler.disable(); drawHandler = null; }
+
+  const drawBtn = document.getElementById('draw-btn');
+  drawBtn.innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/></svg> Disegna rettangolo`;
+  drawBtn.classList.remove('active');
+
+  drawnItems.clearLayers();
+  currentRect = e.layer;
+  currentRect.setStyle(RECT_STYLE);
+  drawnItems.addLayer(currentRect);
+
+  // Enable edit handles immediately
+  currentRect.editing.enable();
+
+  updateAreaInfo(currentRect.getBounds());
+
+  // Keep area info updated while editing handles
+  currentRect.on('edit', () => updateAreaInfo(currentRect.getBounds()));
+});
+
+document.getElementById('clear-btn').addEventListener('click', function() {
+  if (currentRect) {
+    currentRect.editing.disable();
+    drawnItems.clearLayers();
+    currentRect = null;
+    currentBbox = null;
+  }
+  document.getElementById('area-section').classList.add('hidden');
+  document.getElementById('generate-btn').disabled = true;
+  this.disabled = true;
+});
+
+/* ─────────────────────────────────────────────────────────────────
+   SEARCH (Nominatim)
+───────────────────────────────────────────────────────────────── */
+let searchTimer = null;
+const searchInput = document.getElementById('search-input');
+const searchResults = document.getElementById('search-results');
+
+searchInput.addEventListener('input', function() {
+  clearTimeout(searchTimer);
+  const q = this.value.trim();
+  if (q.length < 3) { searchResults.classList.add('hidden'); return; }
+  searchTimer = setTimeout(() => doSearch(q), 450);
+});
+
+searchInput.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') { searchResults.classList.add('hidden'); }
+});
+
+document.addEventListener('click', function(e) {
+  if (!e.target.closest('.search-wrap')) searchResults.classList.add('hidden');
+});
+
+async function doSearch(q) {
+  try {
+    const url = `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(q)}&limit=5&addressdetails=1`;
+    const res = await fetch(url, { headers: { 'Accept-Language': 'it,en' } });
+    const data = await res.json();
+    renderResults(data);
+  } catch { searchResults.classList.add('hidden'); }
+}
+
+function renderResults(items) {
+  searchResults.innerHTML = '';
+  if (!items.length) {
+    searchResults.innerHTML = '<div class="search-result-item" style="color:var(--muted)">Nessun risultato</div>';
+  } else {
+    items.forEach(item => {
+      const el = document.createElement('div');
+      el.className = 'search-result-item';
+      const parts = item.display_name.split(',');
+      el.innerHTML = `<div>${parts.slice(0, 2).join(',')}</div><div class="res-type">${parts.slice(2, 4).join(',').trim()}</div>`;
+      el.addEventListener('click', () => {
+        map.setView([parseFloat(item.lat), parseFloat(item.lon)], 14);
+        searchInput.value = parts.slice(0, 2).join(',').trim();
+        searchResults.classList.add('hidden');
+      });
+      searchResults.appendChild(el);
+    });
+  }
+  searchResults.classList.remove('hidden');
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   VIEW TABS
+───────────────────────────────────────────────────────────────── */
+document.querySelectorAll('.view-tab').forEach(btn => {
+  btn.addEventListener('click', function() {
+    if (this.disabled) return;
+    const target = this.dataset.view;
+    document.querySelectorAll('.view-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.view').forEach(v => v.classList.add('hidden'));
+    this.classList.add('active');
+    document.getElementById(`view-${target}`).classList.remove('hidden');
+    // Invalidate map size if returning to map
+    if (target === 'map') setTimeout(() => map.invalidateSize(), 10);
+  });
+});
+
+/* ─────────────────────────────────────────────────────────────────
+   GENERATE PIPELINE
+───────────────────────────────────────────────────────────────── */
+const logTerminal = document.getElementById('log-terminal');
+let pddlContent = { domain: '', problem: '' };
+
+function appendLog(line) {
+  const el = document.createElement('div');
+  el.className = 'log-line';
+  if (line.startsWith('✓')) el.classList.add('success');
+  else if (line.startsWith('✗') || line.toLowerCase().includes('error')) el.classList.add('error');
+  else if (line.startsWith('===')) el.classList.add('step');
+  el.textContent = line;
+  logTerminal.appendChild(el);
+  logTerminal.scrollTop = logTerminal.scrollHeight;
+}
+
+function setStep(id, state) {
+  const el = document.getElementById(id);
+  const icon = document.getElementById(id + '-icon');
+  el.className = 'step ' + state;
+  if (state === 'active') icon.textContent = '⏳';
+  else if (state === 'done') icon.textContent = '✓';
+  else if (state === 'error') icon.textContent = '✗';
+  else icon.textContent = '⏸';
+}
+
+document.getElementById('generate-btn').addEventListener('click', async function() {
+  if (!currentBbox) return;
+  this.disabled = true;
+  this.classList.add('generating');
+  this.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" style="animation:spin .8s linear infinite"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg> Generazione…`;
+
+  document.getElementById('progress-section').classList.remove('hidden');
+  document.getElementById('view-pddl-btn').classList.add('hidden');
+  logTerminal.innerHTML = '';
+  setStep('step-osm', '');
+  setStep('step-pddl', '');
+
+  try {
+    const res = await fetch('/generate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ bbox: currentBbox }),
+    });
+    const { job_id } = await res.json();
+    streamLogs(job_id);
+  } catch (err) {
+    appendLog(`✗ Errore avvio: ${err}`);
+    resetGenerateBtn();
+  }
+});
+
+function streamLogs(jobId) {
+  const es = new EventSource(`/stream/${jobId}`);
+
+  es.onmessage = function(e) {
+    const data = JSON.parse(e.data);
+    if (data.line !== undefined) {
+      const line = data.line;
+      appendLog(line);
+      if (line.includes('Step 1/2')) setStep('step-osm', 'active');
+      if (line.includes('Step 2/2')) { setStep('step-osm', 'done'); setStep('step-pddl', 'active'); }
+    }
+    if (data.done) {
+      es.close();
+      if (data.error) {
+        setStep('step-osm', 'error');
+        setStep('step-pddl', 'error');
+        resetGenerateBtn();
+      } else {
+        setStep('step-pddl', 'done');
+        onGenerationComplete(data.run_id);
+      }
+    }
+  };
+
+  es.onerror = function() {
+    es.close();
+    appendLog('✗ Connessione SSE persa');
+    resetGenerateBtn();
+  };
+}
+
+function resetGenerateBtn() {
+  const btn = document.getElementById('generate-btn');
+  btn.disabled = false;
+  btn.classList.remove('generating');
+  btn.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><polygon points="5 3 19 12 5 21 5 3"/></svg> Genera PDDL`;
+}
+
+async function onGenerationComplete(runId) {
+  resetGenerateBtn();
+  // Refresh saved runs list
+  loadRuns();
+
+  // Load both PDDL files from the new run
+  try {
+    const base = runId ? `/runs/${runId}` : '';
+    const [domainRes, problemRes] = await Promise.all([
+      fetch(`${base}/pddl/domain`).then(r => r.json()),
+      fetch(`${base}/pddl/problem`).then(r => r.json()),
+    ]);
+    if (domainRes.content) {
+      pddlContent.domain = domainRes.content;
+      renderPddl('domain', domainRes.content);
+    }
+    if (problemRes.content) {
+      pddlContent.problem = problemRes.content;
+      renderPddl('problem', problemRes.content);
+    }
+    // Enable problem tab (domain is always enabled)
+    const tabProb = document.getElementById('tab-problem');
+    tabProb.disabled = false;
+    tabProb.querySelectorAll('.tab-badge').forEach(b => b.remove());
+    tabProb.insertAdjacentHTML('beforeend', ' <span class="tab-badge">new</span>');
+
+    // Enable image tab if image exists
+    if (runId) {
+      const imgEl = document.getElementById('run-image');
+      imgEl.src = `/runs/${runId}/image?t=${Date.now()}`;
+      imgEl.onload  = () => { document.getElementById('tab-image').disabled = false; };
+      imgEl.onerror = () => { document.getElementById('tab-image').disabled = true; };
+    }
+
+    document.getElementById('view-pddl-btn').classList.remove('hidden');
+  } catch (err) {
+    appendLog(`✗ Errore caricamento PDDL: ${err}`);
+  }
+}
+
+document.getElementById('view-pddl-btn').addEventListener('click', () => {
+  document.querySelectorAll('.view-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.view').forEach(v => v.classList.add('hidden'));
+  const tab = document.getElementById('tab-domain');
+  tab.classList.add('active');
+  document.getElementById('view-domain').classList.remove('hidden');
+});
+
+/* ─────────────────────────────────────────────────────────────────
+   PDDL SYNTAX HIGHLIGHTER
+───────────────────────────────────────────────────────────────── */
+function escHtml(s) {
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function highlightLine(raw) {
+  const ci = raw.indexOf(';');
+  const code = ci >= 0 ? raw.slice(0, ci) : raw;
+  const comment = ci >= 0 ? raw.slice(ci) : '';
+  let h = escHtml(code);
+
+  // PDDL directives with colon
+  h = h.replace(/(:(requirements|types|predicates|functions|action|durative-action|process|event|parameters|precondition|condition|effect|objects|init|goal|domain|problem))\b/g,
+    '<span class="directive">$1</span>');
+
+  // Top-level keywords
+  h = h.replace(/\b(define|domain|problem)\b/g,
+    '<span class="kw">$1</span>');
+
+  // Temporal and logic operators
+  h = h.replace(/\b(at start|at end|over all|and|or|not|when|forall|exists|increase|decrease|assign|scale-up|scale-down)\b/g,
+    '<span class="op">$1</span>');
+
+  // Type annotations "- typename"
+  h = h.replace(/ - ([a-z][\w-]*)/g,
+    ' - <span class="type-id">$1</span>');
+
+  // Variables ?name
+  h = h.replace(/\?[a-z][\w-]*/g,
+    m => `<span class="varname">${m}</span>`);
+
+  // Numbers (including #t)
+  h = h.replace(/\b(\d+\.?\d*)\b|#t\b/g,
+    m => `<span class="num">${m}</span>`);
+
+  // Predicate/function names after (
+  h = h.replace(/\(([a-z][\w-]*)/g,
+    '(<span class="pred">$1</span>');
+
+  const c = comment ? `<span class="comment">${escHtml(comment)}</span>` : '';
+  return h + c;
+}
+
+function renderPddl(which, content) {
+  const pre = document.getElementById(`code-${which}`);
+  const lines = content.split('\n');
+  pre.innerHTML = lines.map((line, i) => {
+    const n = String(i + 1).padStart(3, ' ');
+    return `<span class="pddl-line" data-n="${n}">${highlightLine(line)}</span>`;
+  }).join('\n');
+
+  const meta = document.getElementById(`${which}-meta`);
+  if (meta) meta.textContent = `${lines.length} righe`;
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   COPY TO CLIPBOARD
+───────────────────────────────────────────────────────────────── */
+async function copyPddl(which) {
+  const text = pddlContent[which];
+  if (!text) return;
+  await navigator.clipboard.writeText(text);
+  const btn = document.getElementById(`copy-${which}`);
+  const orig = btn.innerHTML;
+  btn.innerHTML = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg> Copiato!`;
+  btn.classList.add('copied');
+  setTimeout(() => { btn.innerHTML = orig; btn.classList.remove('copied'); }, 2000);
+}
+
+// Load domain.pddl immediately (always the same fixed file)
+async function loadDomain() {
+  try {
+    const res = await fetch('/pddl/domain').then(r => r.json());
+    if (res.content) {
+      pddlContent.domain = res.content;
+      renderPddl('domain', res.content);
+      document.getElementById('tab-domain').disabled = false;
+    }
+  } catch { /* silent */ }
+}
+
+loadDomain();
+loadRuns();
+
+/* ─────────────────────────────────────────────────────────────────
+   CSS ANIMATION FOR SPINNER
+───────────────────────────────────────────────────────────────── */
+const style = document.createElement('style');
+style.textContent = `@keyframes spin { to { transform: rotate(360deg); } }`;
+document.head.appendChild(style);
+</script>
+</body>
+</html>

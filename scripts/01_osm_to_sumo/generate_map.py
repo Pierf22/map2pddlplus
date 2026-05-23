@@ -25,8 +25,15 @@ from xml.etree.ElementTree import Element, SubElement, ElementTree, indent
 import argparse
 import os
 import subprocess
+from pathlib import Path
 import osmnx as ox
 import pyproj
+
+# Detect osmnx API version (2.x changed bbox arg order)
+try:
+    _NEW_OX = int(ox.__version__.split('.')[0]) >= 2
+except Exception:
+    _NEW_OX = False
 
 # ─────────────────────────────────────────────────────────────────────────────
 # 0. PARAMETRI DA RIGA DI COMANDO
@@ -42,12 +49,28 @@ _parser.add_argument("--place", default=None,
 _parser.add_argument("--radius", type=int, default=None,
                      help="Raggio in metri dal centro città (es. 1500). "
                           "Se specificato scarica solo quella porzione invece dell'intera città.")
+_parser.add_argument("--bbox", default=None,
+                     help="Bounding box: south,west,north,east (lat/lon). Sovrascrive il nome città.")
+_parser.add_argument("--output-dir", default=None,
+                     help="Directory di output per i file generati (default: cartella corrente).")
 _args = _parser.parse_args()
 
-CITTA  = _args.citta                                          # es. "Cosenza"
-PLACE  = _args.place if _args.place else f"{CITTA}, Italy"   # query Nominatim
-PREFIX = CITTA.lower().replace(" ", "_")                      # es. "cosenza"
-RADIUS = _args.radius                                         # es. 1500 (metri)
+BBOX       = _args.bbox
+OUTPUT_DIR = Path(_args.output_dir) if _args.output_dir else Path(".")
+OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+
+if BBOX:
+    CITTA  = "area"
+    PLACE  = None
+    PREFIX = "current"
+    RADIUS = None
+    _parts = [float(x) for x in BBOX.split(",")]
+    _south, _west, _north, _east = _parts
+else:
+    CITTA  = _args.citta
+    PLACE  = _args.place if _args.place else f"{CITTA}, Italy"
+    PREFIX = CITTA.lower().replace(" ", "_")
+    RADIUS = _args.radius
 
 # ─────────────────────────────────────────────────────────────────────────────
 # 1. STRUTTURE DATI
@@ -141,9 +164,15 @@ def classifica_arco(u: int, v: int, key: int, dati: dict) -> Arco:
 # 2. DOWNLOAD E ARRICCHIMENTO
 # ─────────────────────────────────────────────────────────────────────────────
 
-ox.settings.overpass_url = "https://overpass.kumi.systems/api/interpreter"
+ox.settings.overpass_url = "https://overpass-api.de/api/interpreter"
 
-if RADIUS:
+if BBOX:
+    print(f"Download rete stradale da bbox S={_south:.4f} W={_west:.4f} N={_north:.4f} E={_east:.4f}...")
+    if _NEW_OX:
+        G = ox.graph_from_bbox((_west, _south, _east, _north), network_type="drive")
+    else:
+        G = ox.graph_from_bbox(_north, _south, _east, _west, network_type="drive")
+elif RADIUS:
     print(f"Geocoding centro di {CITTA}...")
     _centro = ox.geocode(PLACE)   # restituisce (lat, lon)
     print(f"Download rete stradale di {CITTA} entro {RADIUS}m dal centro {_centro}...")
@@ -167,14 +196,26 @@ G.remove_nodes_from(nodi_isolati)
 print(f"  Rimossi {len(edges_da_rimuovere)} archi e {len(nodi_isolati)} nodi isolati")
 
 print("Aggiunta velocità e tempi di percorrenza...")
-G = ox.add_edge_speeds(G)
+G = ox.add_edge_speeds(G, fallback=50)   # 50 km/h default urbano se maxspeed assente
 G = ox.add_edge_travel_times(G)
 
 print("Aggiunta bearing (direzione) degli archi...")
 G = ox.add_edge_bearings(G)
 
 print("Download features extra (semafori, stop, rotatorie, attraversamenti)...")
-if RADIUS:
+if BBOX:
+    if _NEW_OX:
+        _bb = (_west, _south, _east, _north)
+        semafori        = ox.features_from_bbox(_bb, tags={"highway": "traffic_signals"})
+        stop            = ox.features_from_bbox(_bb, tags={"highway": ["stop", "give_way"]})
+        rotatorie       = ox.features_from_bbox(_bb, tags={"junction": "roundabout"})
+        attraversamenti = ox.features_from_bbox(_bb, tags={"highway": "crossing"})
+    else:
+        semafori        = ox.features_from_bbox(_north, _south, _east, _west, tags={"highway": "traffic_signals"})
+        stop            = ox.features_from_bbox(_north, _south, _east, _west, tags={"highway": ["stop", "give_way"]})
+        rotatorie       = ox.features_from_bbox(_north, _south, _east, _west, tags={"junction": "roundabout"})
+        attraversamenti = ox.features_from_bbox(_north, _south, _east, _west, tags={"highway": "crossing"})
+elif RADIUS:
     semafori        = ox.features_from_point(_centro, dist=RADIUS, tags={"highway": "traffic_signals"})
     stop            = ox.features_from_point(_centro, dist=RADIUS, tags={"highway": ["stop", "give_way"]})
     rotatorie       = ox.features_from_point(_centro, dist=RADIUS, tags={"junction": "roundabout"})
@@ -332,13 +373,17 @@ def scrivi_sumo_semafori(nodi: dict[int, Nodo], path: str) -> None:
     print(f"Scritto: {path} (vuoto — fasi generate da netconvert)")
 
 
-def chiama_netconvert(prefix: str = "bologna") -> None:
+def chiama_netconvert(prefix: str = "bologna", output_dir: Path = Path(".")) -> None:
+    nod = output_dir / f"{prefix}.nod.xml"
+    edg = output_dir / f"{prefix}.edg.xml"
+    tll = output_dir / f"{prefix}.tll.xml"
+    net = output_dir / f"{prefix}.net.xml"
     cmd = [
         "netconvert",
-        f"--node-files={prefix}.nod.xml",
-        f"--edge-files={prefix}.edg.xml",
-        f"--tllogic-files={prefix}.tll.xml",
-        f"--output-file={prefix}.net.xml",
+        f"--node-files={nod}",
+        f"--edge-files={edg}",
+        f"--tllogic-files={tll}",
+        f"--output-file={net}",
         "--geometry.remove",
         "--roundabouts.guess",
         "--junctions.join",
@@ -348,19 +393,16 @@ def chiama_netconvert(prefix: str = "bologna") -> None:
     print("Chiamata netconvert...")
     try:
         result = subprocess.run(cmd, capture_output=True, text=True, timeout=180)
-        net_file = f"{prefix}.net.xml"
-        if os.path.exists(net_file):
-            size_mb = os.path.getsize(net_file) / 1_000_000
+        if net.exists():
+            size_mb = net.stat().st_size / 1_000_000
             warnings = [l for l in result.stderr.splitlines() if "Warning" in l]
-            print(f"netconvert OK → {net_file} ({size_mb:.1f} MB, {len(warnings)} warning)")
-            print(f"Apri con: sumo-gui -n {net_file}")
+            print(f"netconvert OK → {net} ({size_mb:.1f} MB, {len(warnings)} warning)")
+            print(f"Apri con: sumo-gui -n {net}")
         else:
-            # il file non esiste: stampa tutto stderr per diagnosi
             print("netconvert FALLITO — output completo:")
             print(result.stderr)
     except FileNotFoundError:
-        print("netconvert non trovato nel PATH")
-        print("Installa SUMO: sudo dnf install sumo")
+        print("netconvert non trovato nel PATH — file .net.xml non generato (non necessario per PDDL)")
     except subprocess.TimeoutExpired:
         print("netconvert timeout (>180s)")
 
@@ -385,8 +427,9 @@ for arco in archi:
     attrs["corsie"]       = arco.corsie
     attrs["rotonda"]      = arco.rotonda
 
-print("Salvataggio mappa_arricchita.graphml...")
-ox.save_graphml(G, filepath="mappa_arricchita.graphml")
+_graphml_path = str(OUTPUT_DIR / "mappa_arricchita.graphml")
+print(f"Salvataggio {_graphml_path}...")
+ox.save_graphml(G, filepath=_graphml_path)
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -415,9 +458,9 @@ fig, ax = ox.plot_graph(
     close=False,
 )
 ax.set_title(f"{CITTA} — rete stradale", color="white", fontsize=16, pad=12)
-fig.savefig(f"{PREFIX}.png", dpi=150, bbox_inches="tight",
-            facecolor=fig.get_facecolor())
-print(f"Immagine salvata: {PREFIX}.png")
+_png_path = str(OUTPUT_DIR / f"{PREFIX}.png")
+fig.savefig(_png_path, dpi=150, bbox_inches="tight", facecolor=fig.get_facecolor())
+print(f"Immagine salvata: {_png_path}")
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -425,23 +468,20 @@ print(f"Immagine salvata: {PREFIX}.png")
 # ─────────────────────────────────────────────────────────────────────────────
 
 print("\nEsportazione SUMO plain-XML...")
-scrivi_sumo_nodi(nodi, f"{PREFIX}.nod.xml")
-scrivi_sumo_archi(archi, f"{PREFIX}.edg.xml")
-scrivi_sumo_semafori(nodi, f"{PREFIX}.tll.xml")
+scrivi_sumo_nodi(nodi, str(OUTPUT_DIR / f"{PREFIX}.nod.xml"))
+scrivi_sumo_archi(archi, str(OUTPUT_DIR / f"{PREFIX}.edg.xml"))
+scrivi_sumo_semafori(nodi, str(OUTPUT_DIR / f"{PREFIX}.tll.xml"))
 
-chiama_netconvert(PREFIX)
+chiama_netconvert(PREFIX, OUTPUT_DIR)
 
+_d = str(OUTPUT_DIR)
 print(f"""
 ╔══════════════════════════════════════════════════════════════╗
-║  File generati:                                              ║
+║  File generati in: {_d:<41s}║
 ║  mappa_arricchita.graphml  → NetworkX / Gephi                ║
 ║  {PREFIX+".png":<42s}  → visualizzazione      ║
 ║  {PREFIX+".nod.xml":<42s}  → nodi SUMO           ║
 ║  {PREFIX+".edg.xml":<42s}  → archi SUMO          ║
 ║  {PREFIX+".tll.xml":<42s}  → semafori SUMO        ║
-║  {PREFIX+".net.xml":<42s}  → rete SUMO            ║
-╠══════════════════════════════════════════════════════════════╣
-║  Per navigare la mappa:                                      ║
-║    sumo-gui -n {PREFIX+".net.xml":<46s}║
 ╚══════════════════════════════════════════════════════════════╝
 """)
