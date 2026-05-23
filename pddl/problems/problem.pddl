@@ -53,9 +53,7 @@
     (= (global-timer) 0)
   )
 
-  ; Goal: reach at least 60 seconds of global time
-  (:goal (and (>= (global-timer) 60) (at car1 st-end))
+  (:goal (at car1 st-end))
 
-  ; Metric: maximize distance covered
-  (:metric maximize (total-distance car1))
+  (:metric maximize (global-timer))
 )
