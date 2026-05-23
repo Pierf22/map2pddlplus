@@ -1,71 +1,87 @@
-# Urban Traffic Planner
+# 🗺️ map2pddlplus
 
-Questo progetto modella una rete stradale urbana e utilizza un planner PDDL+ per trovare un percorso per un veicolo.
+**map2pddlplus** è una piattaforma end-to-end per la pianificazione di percorsi in ambienti urbani complessi. Il sistema integra dati cartografici reali (OpenStreetMap), simulazione di traffico (SUMO) e pianificazione automatizzata avanzata utilizzando il linguaggio **PDDL+**.
 
-Il dominio PDDL implementato simula diverse caratteristiche del mondo reale per consentire una pianificazione realistica del percorso, tra cui:
-- **Rete Stradale Complessa**: La mappa è rappresentata come un grafo di nodi (incroci, semafori) e archi (strade), con distanze e limiti di velocità specifici per ogni segmento.
-- **Semafori Ciclici**: I semafori funzionano come processi autonomi che alternano le fasi di verde, giallo e rosso, costringendo il veicolo ad attendere al momento opportuno.
-- **Attraversamenti Pedonali**: Gli attraversamenti pedonali possono diventare "attivi", impedendo il passaggio del veicolo per un certo intervallo di tempo.
-- **Segnali di Stop**: I nodi contrassegnati da uno stop forzano il veicolo a una fermata completa (`velocità = 0`) prima di poter ripartire.
-- **Cinematica del Veicolo**: Il modello tiene traccia della posizione, della velocità e della distanza percorsa dal veicolo, simulandone il movimento continuo nel tempo.
+Il progetto permette di selezionare un'area geografica, generare automaticamente un modello formale del traffico e trovare percorsi ottimali che tengano conto di semafori, pedoni e limiti di velocità.
 
-Il flusso di lavoro utilizza `netconvert` di SUMO per l'elaborazione della rete, uno script Python per convertire la topologia in un problema PDDL, e il planner ENHSP per risolvere tale problema.
+## 🚀 Caratteristiche Principali
 
-## Prerequisiti
+Il cuore del sistema è un dominio PDDL+ che modella:
+- **Cinematica Continua**: Il movimento del veicolo è simulato tramite processi lineari che integrano velocità e posizione nel tempo.
+- **Semafori Intelligenti**: I cicli semaforici (Verde/Giallo/Rosso) sono modellati come automi temporizzati indipendenti.
+- **Ostacoli Dinamici**: Gli attraversamenti pedonali vengono attivati casualmente o secondo pattern specifici, costringendo il veicolo ad attendere.
+- **Topologia Stradale Reale**: Supporto per stop, limiti di velocità differenziati e distanze reali derivate da dati OSM.
 
-- Java
-- Python 3
-- SUMO (in particolare, il tool `netconvert` deve essere nel tuo PATH)
+---
 
-## Flusso di Lavoro Completo
+## 🏗️ Architettura del Progetto
 
-Questo esempio mostra come generare il problema PDDL per la mappa di Bologna ed eseguire il planner.
+Il workflow è suddiviso in quattro fasi principali:
 
-### 1. Genera il file del Problema PDDL
+1.  **Web Interface**: Un'applicazione FastAPI permette all'utente di selezionare un'area sulla mappa.
+2.  **Data Ingestion**: Script Python scaricano i dati da OpenStreetMap e li convertono in formato SUMO XML (`netconvert`).
+3.  **PDDL Translation**: Il compilatore interno (`xml_to_pddl.py`) trasforma la rete stradale e i parametri dinamici in un file di problema PDDL.
+4.  **Planning**: Il planner **ENHSP** risolve il problema cercando un piano che massimizzi/minimizzi una metrica (es. tempo di percorrenza).
 
-Esegui lo script di conversione per generare il file `bologna_problem.pddl` partendo dai dati XML di SUMO e dal file GraphML arricchito.
+---
 
+## 🛠️ Installazione e Requisiti
+
+### Prerequisiti
+- **Python 3.10+**
+- **Java 11+** (per il planner ENHSP)
+- **SUMO** (il tool `netconvert` deve essere nel PATH)
+
+### Setup
+1. Clonare il repository.
+2. Installare le dipendenze Python:
+   ```bash
+   pip install -r webapp/requirements.txt
+   ```
+3. Assicurarsi che il file `tools/enhsp-20.jar` sia presente.
+
+---
+
+## 🚦 Come Utilizzare il Progetto
+
+### 1. Avvio dell'Interfaccia Web
+Il modo più semplice per usare il sistema è tramite la webapp:
 ```bash
-python scripts/02_sumo_to_pddl/xml_to_pddl.py data/sumo_xml/bologna.nod.xml 
-  --graphml data/graphml/mappa_arricchita.graphml
+python -m uvicorn webapp.main:app --reload
+```
+Naviga su `http://127.0.0.1:8000` per selezionare un'area e generare il problema PDDL.
+
+### 2. Generazione Manuale (CLI)
+È possibile generare un problema PDDL partendo da file SUMO esistenti:
+```bash
+python scripts/02_sumo_to_pddl/xml_to_pddl.py data/sumo_xml/bologna.nod.xml --graphml data/graphml/mappa_arricchita.graphml
 ```
 
-Questo creerà il file `bologna_problem.pddl` nella cartella principale del progetto.
-
-### 2. Sposta il file del Problema
-
-Sposta il file generato nella cartella dei problemi PDDL per mantenere il progetto ordinato.
-
+### 3. Esecuzione del Planner
+Per risolvere un problema generato (es. `problem.pddl`):
 ```bash
-mv bologna_problem.pddl pddl/problems/
-```
-
-### 3. Esegui il Planner ENHSP
-
-Lancia il planner specificando il file di dominio e il file del problema appena generato.
-
-```bash
-java -jar tools/enhsp-20.jar 
-  -o pddl/domain/domain.pddl 
-  -f pddl/problems/bologna_problem.pddl 
+java -jar tools/enhsp-20.jar \
+  -o pddl/domain/domain.pddl \
+  -f pddl/problems/problem.pddl \
   -s gbfs -h blcost -d 1
 ```
 
-**Nota:** La pianificazione su mappe grandi come Bologna può richiedere molto tempo. Per ottenere solo il piano senza output aggiuntivo, aggiungi il flag `-onlyplan`.
+---
 
-### Eseguire Problemi di Test
+## 📁 Struttura delle Cartelle
 
-Nella cartella `pddl/problems/` sono disponibili problemi più piccoli per test rapidi:
+- `data/`: Contiene i dati OSM, i file XML di SUMO e le "run" generate dalla webapp.
+- `pddl/domain/`: Il file di dominio `domain.pddl` con la logica PDDL+.
+- `pddl/problems/`: Problemi di test e template.
+- `scripts/`: Script per la pipeline di conversione (OSM -> SUMO -> PDDL).
+- `webapp/`: Codice sorgente dell'interfaccia utente (FastAPI + Jinja2).
+- `tools/`: Binari esterni (es. planner ENHSP).
 
-- `test_minimal.pddl`: 2 nodi stradali, nessun ostacolo.
-- `test_semaforo_verde.pddl`: 1 semaforo, che parte verde.
-- `test_semaforo_rosso.pddl`: 1 semaforo, che parte rosso (richiede un'attesa).
+---
 
-Per eseguire un problema di test (es. `test_semaforo_rosso.pddl`):
+## 🧪 Problemi di Test Rapidi
 
-```bash
-java -jar tools/enhsp-20.jar 
-  -o pddl/domain/domain.pddl 
-  -f pddl/problems/test_semaforo_rosso.pddl 
-  -s gbfs -h blcost -d 1
-```
+Nella cartella `pddl/problems/` trovi scenari preconfigurati per validare singole funzionalità:
+- `test_minimal.pddl`: Test base di movimento tra due nodi.
+- `test_semaforo_rosso.pddl`: Verifica la capacità del veicolo di attendere il verde.
+- `test_semaforo_verde.pddl`: Test di attraversamento immediato.

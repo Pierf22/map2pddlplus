@@ -10,7 +10,7 @@ import uuid
 from datetime import datetime
 from pathlib import Path
 
-app = FastAPI(title="Urban Traffic Planner")
+app = FastAPI(title="map2pddlplus")
 
 _HERE = Path(__file__).parent
 BASE_DIR = _HERE.parent
