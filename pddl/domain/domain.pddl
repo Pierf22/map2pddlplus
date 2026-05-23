@@ -10,6 +10,7 @@
   ; ── PREDICATES ────────────────────────────────────────────────────────────
   (:predicates
     (adjacent     ?a - node ?b - node)
+    (has-stop     ?n - node)
 
     (light-green  ?s - traffic-light)
     (light-yellow ?s - traffic-light)
@@ -122,6 +123,7 @@
       (or 
         (and (exists (?tl - traffic-light) (= ?to ?tl)) (not (light-green ?to)))
         (and (exists (?cr - crossing) (= ?to ?cr)) (ped-active ?to))
+        (has-stop ?to)
       )
     )
     :effect (and 
@@ -189,7 +191,12 @@
 
   (:action stop-at-destination
     :parameters (?c - car ?from - node ?to - node)
-    :precondition (and (moving ?c) (on-segment ?c ?from ?to) (>= (distance-moved ?c) (segment-dist ?c)))
+    :precondition (and 
+      (moving ?c) 
+      (on-segment ?c ?from ?to) 
+      (>= (distance-moved ?c) (segment-dist ?c))
+      (not (exists (?b - node) (adjacent ?to ?b)))
+    )
     :effect (and (at ?c ?to) (not (moving ?c)) (not (on-segment ?c ?from ?to)) (assign (speed ?c) 0))
   )
 

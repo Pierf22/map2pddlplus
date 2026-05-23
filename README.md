@@ -1,6 +1,13 @@
 # Urban Traffic Planner
 
-Questo progetto modella una rete stradale urbana e utilizza un planner PDDL+ per trovare un percorso per un veicolo, tenendo conto di semafori, incroci e limiti di velocità.
+Questo progetto modella una rete stradale urbana e utilizza un planner PDDL+ per trovare un percorso per un veicolo.
+
+Il dominio PDDL implementato simula diverse caratteristiche del mondo reale per consentire una pianificazione realistica del percorso, tra cui:
+- **Rete Stradale Complessa**: La mappa è rappresentata come un grafo di nodi (incroci, semafori) e archi (strade), con distanze e limiti di velocità specifici per ogni segmento.
+- **Semafori Ciclici**: I semafori funzionano come processi autonomi che alternano le fasi di verde, giallo e rosso, costringendo il veicolo ad attendere al momento opportuno.
+- **Attraversamenti Pedonali**: Gli attraversamenti pedonali possono diventare "attivi", impedendo il passaggio del veicolo per un certo intervallo di tempo.
+- **Segnali di Stop**: I nodi contrassegnati da uno stop forzano il veicolo a una fermata completa (`velocità = 0`) prima di poter ripartire.
+- **Cinematica del Veicolo**: Il modello tiene traccia della posizione, della velocità e della distanza percorsa dal veicolo, simulandone il movimento continuo nel tempo.
 
 Il flusso di lavoro utilizza `netconvert` di SUMO per l'elaborazione della rete, uno script Python per convertire la topologia in un problema PDDL, e il planner ENHSP per risolvere tale problema.
 

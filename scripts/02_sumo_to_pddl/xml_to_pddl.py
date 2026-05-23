@@ -314,6 +314,12 @@ def write_problem(
             init.append(f"(= (ped-start {pid}) {ped_start})")
             init.append(f"(= (ped-dur   {pid}) {ped_dur})")
 
+    # Stop signs
+    init.append("\n    ; --- stop signs ---")
+    for oid, node in nodes.items():
+        if node.has_stop:
+            init.append(f"(has-stop {id_map[oid]})")
+
     # Car c1
     init.append("\n    ; --- car ---")
     init.append(f"(at c1 {first_node})")
