@@ -57,7 +57,7 @@ def main():
     else:
         # blcost è l'unica euristica che funziona con PDDL+ con attese obbligatorie
         # (hadd si blocca quando h rimane costante durante le attese al semaforo/passaggio)
-        base_enhsp = ["-s", "gbfs", "-h", "blcost", "-d", "1"]
+        base_enhsp = ["-s", "gbfs", "-h", "hadd", "-d", "2"]
         cmd = ["java", "-jar", ENHSP_JAR, "-o", domain, "-f", problem, "-onlyplan"] + base_enhsp + args.extra
         print(f"Domain:  {args.domain}")
         print(f"Problem: {args.problem}")
