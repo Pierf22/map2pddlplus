@@ -1,19 +1,26 @@
 (define (problem test-minimal)
   (:domain urban-traffic)
+
   (:objects
-    via-a via-b - via
-    auto1 - macchina
+    st-a st-b - street
+    car1 - car
   )
+
   (:init
-    (adjacent via-a via-b)
-    (= (distance via-a via-b) 30)
-    (= (speed-limit via-a via-b) 8.33)
-    (at-car auto1 via-a)
-    (= (current-speed  auto1)  0)
-    (= (acceleration   auto1)  2)
-    (= (deceleration   auto1)  4)
-    (= (brake-distance auto1) 25)
-    (= (moved-distance auto1)  0)
+    (adjacent st-a st-b)
+    (= (distance    st-a st-b) 30)
+    (= (speed-limit st-a st-b)  8.33)
+
+    (at car1 st-a)
+    (= (speed          car1)  0)
+    (= (speed-cap      car1)  0)
+    (= (accel          car1)  2)
+    (= (decel          car1)  4)
+    (= (brake-dist     car1) 25)
+    (= (distance-moved car1)  0)
+    (= (segment-dist   car1)  0)
+    (= (brake-from     car1)  0)
   )
-  (:goal (at-car auto1 via-b))
+
+  (:goal (at car1 st-b))
 )

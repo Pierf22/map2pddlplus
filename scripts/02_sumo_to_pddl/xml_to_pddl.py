@@ -1,17 +1,18 @@
 """
 xml_to_pddl.py
 ==============
-Legge <prefix>.nod.xml, <prefix>.edg.xml e (opzionalmente) mappa_arricchita.graphml
-e genera <prefix>_problem.pddl compatibile con domain_urban_traffic.pddl.
+Read <prefix>.nod.xml, <prefix>.edg.xml and (optionally) mappa_arricchita.graphml
+and generate <prefix>_problem.pddl compatible with the urban-traffic PDDL+ domain.
 
-ID nodi PDDL:  {s|v}{osmid}_{nome_via_sanitizzato}
-  s = semaforo (traffic_light)   v = via (priority)
-ID passaggi:   p{osmid}
+PDDL node IDs:
+  tl{osmid}_{street_name}  — traffic-light node
+  st{osmid}_{street_name}  — street node
+  ped{osmid}               — crossing node
 
-Uso:
+Usage:
   python xml_to_pddl.py bologna.nod.xml
   python xml_to_pddl.py bologna.nod.xml --graphml mappa_arricchita.graphml
-  python xml_to_pddl.py bologna.nod.xml --verde 30 --giallo 5 --rosso 30 \
+  python xml_to_pddl.py bologna.nod.xml --green 30 --yellow 5 --red 30 \
          --ped-start 20 --ped-dur 15
 """
 
@@ -25,89 +26,88 @@ from xml.etree.ElementTree import parse as xml_parse
 
 
 # ─────────────────────────────────────────────────────────────────────────────
-# STRUTTURE DATI
+# DATA STRUCTURES
 # ─────────────────────────────────────────────────────────────────────────────
 
 @dataclass
-class Nodo:
+class Node:
     osmid: int
-    x: float          # coordinata UTM x (metri)
-    y: float          # coordinata UTM y (metri)
-    tipo: str         # "semaforo" | "priority"
+    x: float           # UTM easting (m)
+    y: float           # UTM northing (m)
+    node_type: str     # "traffic_light" | "priority"
     has_crossing: bool = False
     has_stop: bool = False
 
 
 @dataclass
-class Arco:
+class Edge:
     u: int
     v: int
     key: int
-    nome: str = ""
-    velocita_ms: float = 13.89    # m/s (da edg.xml)
-    corsie: int = 1
-    lunghezza_m: float = 0.0
-    speed_limit_ms: float = 0.0   # m/s (da graphml velocita_kph, sovrascrive velocita_ms)
+    name: str = ""
+    speed_ms: float = 13.89    # m/s (from edg.xml)
+    lanes: int = 1
+    length_m: float = 0.0
+    speed_limit_ms: float = 0.0   # m/s (from graphml velocita_kph, overrides speed_ms)
 
 
 # ─────────────────────────────────────────────────────────────────────────────
 # PARSING
 # ─────────────────────────────────────────────────────────────────────────────
 
-def _tipo_sumo(sumo_type: str) -> str:
-    return "semaforo" if sumo_type == "traffic_light" else "priority"
+def _node_type(sumo_type: str) -> str:
+    return "traffic_light" if sumo_type == "traffic_light" else "priority"
 
 
-def leggi_nodi(path: str) -> dict[int, Nodo]:
+def read_nodes(path: str) -> dict[int, Node]:
     root = xml_parse(path).getroot()
-    nodi: dict[int, Nodo] = {}
+    nodes: dict[int, Node] = {}
     for el in root.findall("node"):
         osmid = int(el.attrib["id"])
-        nodi[osmid] = Nodo(
+        nodes[osmid] = Node(
             osmid=osmid,
             x=float(el.attrib["x"]),
             y=float(el.attrib["y"]),
-            tipo=_tipo_sumo(el.attrib.get("type", "priority")),
+            node_type=_node_type(el.attrib.get("type", "priority")),
         )
-    return nodi
+    return nodes
 
 
-def leggi_archi(path: str) -> list[Arco]:
+def read_edges(path: str) -> list[Edge]:
     root = xml_parse(path).getroot()
-    archi: list[Arco] = []
+    edges: list[Edge] = []
     for el in root.findall("edge"):
-        edge_id = el.attrib["id"]          # formato: u_v_key
+        edge_id = el.attrib["id"]          # format: u_v_key
         parts = edge_id.rsplit("_", 2)
         if len(parts) != 3:
             continue
         u, v, key = int(parts[0]), int(parts[1]), int(parts[2])
         try:
-            corsie = int(el.attrib.get("numLanes", "1"))
+            lanes = int(el.attrib.get("numLanes", "1"))
         except ValueError:
-            corsie = 1
-        archi.append(Arco(
+            lanes = 1
+        edges.append(Edge(
             u=u, v=v, key=key,
-            nome=el.attrib.get("name", ""),
-            velocita_ms=float(el.attrib.get("speed", 13.89)),
-            corsie=corsie,
+            name=el.attrib.get("name", ""),
+            speed_ms=float(el.attrib.get("speed", 13.89)),
+            lanes=lanes,
         ))
-    return archi
+    return edges
 
 
-def leggi_graphml(
+def read_graphml(
     path: str,
 ) -> tuple[dict[int, dict], dict[tuple[int,int,int], float], dict[tuple[int,int,int], float]]:
     """
-    Legge attributi extra dal graphml generato da script.py.
-    Restituisce:
-      - nodi_attrs:  {osmid: {'has_crossing': str, 'has_stop': str, ...}}
-      - archi_lungh: {(u, v, key): lunghezza_m}  — lunghezza reale OSM in metri
-      - archi_vel:   {(u, v, key): speed_limit_ms} — limite di velocità in m/s
+    Read extra attributes from the OSMnx-generated GraphML file.
+    Returns:
+      - node_attrs:  {osmid: {'has_crossing': str, 'has_stop': str, ...}}
+      - edge_lengths: {(u, v, key): length_m}  — real OSM arc length in metres
+      - edge_speeds:  {(u, v, key): speed_limit_ms} — speed limit in m/s
     """
     NS = "http://graphml.graphdrawing.org/xmlns"
     root = xml_parse(path).getroot()
 
-    # mappa key_id -> attr_name separata per nodi ed archi
     node_keys: dict[str, str] = {}
     edge_keys: dict[str, str] = {}
     for k in root.iter(f"{{{NS}}}key"):
@@ -120,8 +120,7 @@ def leggi_graphml(
 
     graph = root.find(f"{{{NS}}}graph")
 
-    # nodi
-    nodi_attrs: dict[int, dict] = {}
+    node_attrs: dict[int, dict] = {}
     for node in graph.findall(f"{{{NS}}}node"):
         try:
             osmid = int(node.attrib["id"])
@@ -132,11 +131,10 @@ def leggi_graphml(
             attr_name = node_keys.get(data.attrib["key"], "")
             if attr_name:
                 attrs[attr_name] = data.text or ""
-        nodi_attrs[osmid] = attrs
+        node_attrs[osmid] = attrs
 
-    # archi — legge lunghezza reale e velocità kph
-    archi_lungh: dict[tuple[int,int,int], float] = {}
-    archi_vel:   dict[tuple[int,int,int], float] = {}
+    edge_lengths: dict[tuple[int,int,int], float] = {}
+    edge_speeds:  dict[tuple[int,int,int], float] = {}
     for edge in graph.findall(f"{{{NS}}}edge"):
         try:
             u   = int(edge.attrib["source"])
@@ -148,46 +146,46 @@ def leggi_graphml(
             attr = edge_keys.get(data.attrib["key"], "")
             if attr in ("length", "lunghezza_m"):
                 try:
-                    archi_lungh[(u, v, key)] = float(data.text)
+                    edge_lengths[(u, v, key)] = float(data.text)
                 except (TypeError, ValueError):
                     pass
             elif attr in ("velocita_kph", "speed_kph"):
                 try:
-                    archi_vel[(u, v, key)] = round(float(data.text) / 3.6, 3)
+                    edge_speeds[(u, v, key)] = round(float(data.text) / 3.6, 3)
                 except (TypeError, ValueError):
                     pass
 
-    return nodi_attrs, archi_lungh, archi_vel
+    return node_attrs, edge_lengths, edge_speeds
 
 
-def arricchisci_nodi(nodi: dict[int, Nodo], graphml_data: dict[int, dict]) -> None:
-    """Aggiorna i flag has_crossing / has_stop sui Nodo usando il graphml."""
-    for osmid, nodo in nodi.items():
+def enrich_nodes(nodes: dict[int, Node], graphml_data: dict[int, dict]) -> None:
+    """Set has_crossing / has_stop flags on Node objects from the GraphML."""
+    for osmid, node in nodes.items():
         attrs = graphml_data.get(osmid, {})
-        nodo.has_crossing = attrs.get("has_crossing", "False") == "True"
-        nodo.has_stop     = attrs.get("has_stop",     "False") == "True"
+        node.has_crossing = attrs.get("has_crossing", "False") == "True"
+        node.has_stop     = attrs.get("has_stop",     "False") == "True"
 
 
-def arricchisci_archi(
-    archi: list[Arco],
-    lunghezze: dict[tuple[int,int,int], float],
-    velocita: dict[tuple[int,int,int], float],
+def enrich_edges(
+    edges: list[Edge],
+    lengths: dict[tuple[int,int,int], float],
+    speeds: dict[tuple[int,int,int], float],
 ) -> int:
-    """Imposta lunghezza_m e speed_limit_ms reali su ogni Arco dal graphml. Ritorna archi aggiornati."""
-    aggiornati = 0
-    for a in archi:
-        l = lunghezze.get((a.u, a.v, a.key))
+    """Set real length_m and speed_limit_ms on each Edge from GraphML. Returns count updated."""
+    updated = 0
+    for e in edges:
+        l = lengths.get((e.u, e.v, e.key))
         if l is not None:
-            a.lunghezza_m = round(l, 2)
-            aggiornati += 1
-        v = velocita.get((a.u, a.v, a.key))
-        if v is not None:
-            a.speed_limit_ms = v
-    return aggiornati
+            e.length_m = round(l, 2)
+            updated += 1
+        s = speeds.get((e.u, e.v, e.key))
+        if s is not None:
+            e.speed_limit_ms = s
+    return updated
 
 
 # ─────────────────────────────────────────────────────────────────────────────
-# NOMI PDDL:  {s|v}{osmid}_{nome_via}
+# PDDL IDs:  {tl|st|ped}{osmid}_{street_name}
 # ─────────────────────────────────────────────────────────────────────────────
 
 def _sanitize(name: str, max_len: int = 30) -> str:
@@ -200,130 +198,133 @@ def _sanitize(name: str, max_len: int = 30) -> str:
     return name.strip("_")[:max_len]
 
 
-def build_id_map(nodi: dict[int, Nodo], archi: list[Arco]) -> dict[int, str]:
-    """Associa ogni nodo al primo nome-via trovato negli archi adiacenti."""
-    node_via: dict[int, str] = {}
-    for a in archi:
-        if a.nome:
-            san = _sanitize(a.nome)
-            if a.u not in node_via:
-                node_via[a.u] = san
-            if a.v not in node_via:
-                node_via[a.v] = san
+def build_id_map(nodes: dict[int, Node], edges: list[Edge]) -> dict[int, str]:
+    """Map each node osmid to a PDDL-safe identifier string."""
+    node_street: dict[int, str] = {}
+    for e in edges:
+        if e.name:
+            san = _sanitize(e.name)
+            if e.u not in node_street:
+                node_street[e.u] = san
+            if e.v not in node_street:
+                node_street[e.v] = san
 
     id_map: dict[int, str] = {}
-    for osmid, nodo in nodi.items():
-        if nodo.has_crossing:
-            prefix = "p"
-        elif nodo.tipo == "semaforo":
-            prefix = "s"
+    for osmid, node in nodes.items():
+        if node.has_crossing:
+            prefix = "ped"
+        elif node.node_type == "traffic_light":
+            prefix = "tl"
         else:
-            prefix = "v"
-        via = node_via.get(osmid, "")
-        id_map[osmid] = f"{prefix}{osmid}_{via}" if via else f"{prefix}{osmid}"
+            prefix = "st"
+        street = node_street.get(osmid, "")
+        id_map[osmid] = f"{prefix}{osmid}_{street}" if street else f"{prefix}{osmid}"
     return id_map
 
 
 # ─────────────────────────────────────────────────────────────────────────────
-# GENERAZIONE PROBLEM PDDL
+# PDDL PROBLEM GENERATION
 # ─────────────────────────────────────────────────────────────────────────────
 
-def _dist(n1: Nodo, n2: Nodo) -> float:
+def _dist(n1: Node, n2: Node) -> float:
     return round(math.sqrt((n1.x - n2.x) ** 2 + (n1.y - n2.y) ** 2), 2)
 
 
-def scrivi_problem(
-    nodi: dict[int, Nodo],
-    archi: list[Arco],
+def write_problem(
+    nodes: dict[int, Node],
+    edges: list[Edge],
     prefix: str,
     path: str,
-    verde_dur: int,
-    giallo_dur: int,
-    rosso_dur: int,
-    velocita_ms: float,
+    green_dur: int,
+    yellow_dur: int,
+    red_dur: int,
+    fallback_speed_ms: float,
     ped_start: int,
     ped_dur: int,
 ) -> None:
-    id_map = build_id_map(nodi, archi)
+    id_map = build_id_map(nodes, edges)
 
-    passaggi  = {oid: n for oid, n in nodi.items() if n.has_crossing}
-    semafori  = {oid: n for oid, n in nodi.items() if n.tipo == "semaforo" and not n.has_crossing}
-    vie       = {oid: n for oid, n in nodi.items() if n.tipo != "semaforo" and not n.has_crossing}
+    crossings     = {oid: n for oid, n in nodes.items() if n.has_crossing}
+    traffic_lights = {oid: n for oid, n in nodes.items() if n.node_type == "traffic_light" and not n.has_crossing}
+    streets       = {oid: n for oid, n in nodes.items() if n.node_type != "traffic_light" and not n.has_crossing}
 
-    start_candidates = {**vie, **semafori}
-    first_node = id_map[next(iter(start_candidates))] if start_candidates else id_map[next(iter(nodi))]
+    start_candidates = {**streets, **traffic_lights}
+    first_node = id_map[next(iter(start_candidates))] if start_candidates else id_map[next(iter(nodes))]
 
     # ── Objects ──────────────────────────────────────────────────────────────
-    via_ids = " ".join(id_map[oid] for oid in vie)
-    sem_ids = " ".join(id_map[oid] for oid in semafori)
-    ped_ids = " ".join(id_map[oid] for oid in passaggi)
+    st_ids  = " ".join(id_map[oid] for oid in streets)
+    tl_ids  = " ".join(id_map[oid] for oid in traffic_lights)
+    ped_ids = " ".join(id_map[oid] for oid in crossings)
 
     obj_lines = []
-    if via_ids:
-        obj_lines.append(f"    {via_ids} - via")
-    if sem_ids:
-        obj_lines.append(f"    {sem_ids} - semaforo")
+    if st_ids:
+        obj_lines.append(f"    {st_ids} - street")
+    if tl_ids:
+        obj_lines.append(f"    {tl_ids} - traffic-light")
     if ped_ids:
-        obj_lines.append(f"    {ped_ids} - passaggio")
-    obj_lines.append("    c1 - macchina")
+        obj_lines.append(f"    {ped_ids} - crossing")
+    obj_lines.append("    c1 - car")
     objects_block = "\n".join(obj_lines)
 
     # ── Init ─────────────────────────────────────────────────────────────────
     init: list[str] = []
 
-    # Adiacenze
-    init.append("; --- adiacenze ---")
-    for a in archi:
-        if a.u in nodi and a.v in nodi:
-            init.append(f"(adjacent {id_map[a.u]} {id_map[a.v]})")
+    # Adjacency
+    init.append("; --- adjacency ---")
+    for e in edges:
+        if e.u in nodes and e.v in nodes:
+            init.append(f"(adjacent {id_map[e.u]} {id_map[e.v]})")
 
-    # Semafori
-    init.append("\n    ; --- semafori ---")
-    for oid in semafori:
-        sid = id_map[oid]
-        init.append(f"(verde {sid})")
-        init.append(f"(= (phase-timer {sid}) 0)")
-        init.append(f"(= (verde-dur {sid}) {verde_dur})")
-        init.append(f"(= (giallo-dur {sid}) {giallo_dur})")
-        init.append(f"(= (rosso-dur {sid}) {rosso_dur})")
+    # Traffic lights
+    init.append("\n    ; --- traffic lights ---")
+    for oid in traffic_lights:
+        tid = id_map[oid]
+        init.append(f"(light-green {tid})")
+        init.append(f"(= (signal-timer {tid}) 0)")
+        init.append(f"(= (green-dur  {tid}) {green_dur})")
+        init.append(f"(= (yellow-dur {tid}) {yellow_dur})")
+        init.append(f"(= (red-dur    {tid}) {red_dur})")
 
-    # Distanze — usa lunghezza OSM reale se disponibile, altrimenti euclidea UTM
-    init.append("\n    ; --- distanze (m) ---")
+    # Arc distances — use real OSM length if available, else Euclidean UTM
+    init.append("\n    ; --- distances (m) ---")
     seen: set[tuple[int, int]] = set()
-    for a in archi:
-        pair = (a.u, a.v)
-        if pair not in seen and a.u in nodi and a.v in nodi:
+    for e in edges:
+        pair = (e.u, e.v)
+        if pair not in seen and e.u in nodes and e.v in nodes:
             seen.add(pair)
-            d = a.lunghezza_m if a.lunghezza_m > 0 else _dist(nodi[a.u], nodi[a.v])
-            init.append(f"(= (distance {id_map[a.u]} {id_map[a.v]}) {d})")
+            d = e.length_m if e.length_m > 0 else _dist(nodes[e.u], nodes[e.v])
+            init.append(f"(= (distance {id_map[e.u]} {id_map[e.v]}) {d})")
 
-    # Speed limit per arco
-    init.append("\n    ; --- limiti di velocità per arco (m/s) ---")
+    # Speed limit per arc
+    init.append("\n    ; --- speed limits per arc (m/s) ---")
     seen_sl: set[tuple[int, int]] = set()
-    for a in archi:
-        pair = (a.u, a.v)
-        if pair not in seen_sl and a.u in nodi and a.v in nodi:
+    for e in edges:
+        pair = (e.u, e.v)
+        if pair not in seen_sl and e.u in nodes and e.v in nodes:
             seen_sl.add(pair)
-            sl = a.speed_limit_ms if a.speed_limit_ms > 0 else round(a.velocita_ms, 3)
-            init.append(f"(= (speed-limit {id_map[a.u]} {id_map[a.v]}) {sl})")
+            sl = e.speed_limit_ms if e.speed_limit_ms > 0 else round(e.speed_ms, 3)
+            init.append(f"(= (speed-limit {id_map[e.u]} {id_map[e.v]}) {sl})")
 
-    # Passaggi pedonali — il nodo stesso è il passaggio
-    if passaggi:
-        init.append("\n    ; --- passaggi pedonali ---")
-        for oid in passaggi:
+    # Pedestrian crossings
+    if crossings:
+        init.append("\n    ; --- pedestrian crossings ---")
+        for oid in crossings:
             pid = id_map[oid]
             init.append(f"(= (ped-timer {pid}) 0)")
             init.append(f"(= (ped-start {pid}) {ped_start})")
-            init.append(f"(= (ped-duration {pid}) {ped_dur})")
+            init.append(f"(= (ped-dur   {pid}) {ped_dur})")
 
-    # Macchina c1
-    init.append("\n    ; --- macchina ---")
-    init.append(f"(at-car c1 {first_node})")
-    init.append(f"(= (current-speed c1) 0)")
-    init.append(f"(= (acceleration c1) 2)")
-    init.append(f"(= (deceleration c1) 4)")
-    init.append(f"(= (brake-distance c1) 25)")
-    init.append(f"(= (moved-distance c1) 0)")
+    # Car c1
+    init.append("\n    ; --- car ---")
+    init.append(f"(at c1 {first_node})")
+    init.append(f"(= (speed          c1)  0)")
+    init.append(f"(= (speed-cap      c1)  0)")
+    init.append(f"(= (accel          c1)  2)")
+    init.append(f"(= (decel          c1)  4)")
+    init.append(f"(= (brake-dist     c1) 25)")
+    init.append(f"(= (distance-moved c1)  0)")
+    init.append(f"(= (segment-dist   c1)  0)")
+    init.append(f"(= (brake-from     c1)  0)")
 
     init_block = "\n    ".join(init)
 
@@ -337,16 +338,16 @@ def scrivi_problem(
     {init_block}
   )
   (:goal (and
-    ; TODO: sostituire con nodo destinazione, es:
-    ; (at-car c1 <id-nodo-destinazione>)
+    ; TODO: replace with actual destination node, e.g.:
+    ; (at c1 <destination-node-id>)
   ))
 )
 """
     with open(path, "w", encoding="utf-8") as f:
         f.write(content)
-    print(f"Scritto: {path}")
-    print(f"  Via: {len(vie)}  |  Semafori: {len(semafori)}  |  Passaggi: {len(passaggi)}  |  Archi: {len(archi)}")
-    print(f"  c1 parte da: {first_node}")
+    print(f"Written: {path}")
+    print(f"  Streets: {len(streets)}  |  Traffic-lights: {len(traffic_lights)}  |  Crossings: {len(crossings)}  |  Edges: {len(edges)}")
+    print(f"  c1 starts at: {first_node}")
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -355,32 +356,31 @@ def scrivi_problem(
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="Genera PDDL problem da SUMO nod/edg XML"
+        description="Generate PDDL+ problem from SUMO nod/edg XML"
     )
     parser.add_argument("nod_xml",
-                        help="File .nod.xml (il .edg.xml viene cercato nella stessa cartella)")
+                        help="Path to .nod.xml (the matching .edg.xml is looked up in the same folder)")
     parser.add_argument("--graphml", default=None,
-                        help="File .graphml con attributi extra nodi (has_crossing, has_stop). "
-                             "Default: cerca mappa_arricchita.graphml nella stessa cartella.")
-    parser.add_argument("--verde",     type=int,   default=30,
-                        help="Durata fase verde in secondi (default: 30)")
-    parser.add_argument("--giallo",    type=int,   default=5,
-                        help="Durata fase giallo in secondi (default: 5)")
-    parser.add_argument("--rosso",     type=int,   default=30,
-                        help="Durata fase rosso in secondi (default: 30)")
-    parser.add_argument("--velocita",  type=float, default=8.33,
-                        help="Velocità fallback in m/s se graphml non disponibile (default: 8.33 = 30 km/h)")
+                        help="GraphML file with extra node attributes (has_crossing, has_stop, velocita_kph). "
+                             "Default: searches for mappa_arricchita.graphml in the same folder.")
+    parser.add_argument("--green",     type=int,   default=30,
+                        help="Green phase duration in seconds (default: 30)")
+    parser.add_argument("--yellow",    type=int,   default=5,
+                        help="Yellow phase duration in seconds (default: 5)")
+    parser.add_argument("--red",       type=int,   default=30,
+                        help="Red phase duration in seconds (default: 30)")
+    parser.add_argument("--speed",     type=float, default=8.33,
+                        help="Fallback speed limit in m/s when GraphML is unavailable (default: 8.33 = 30 km/h)")
     parser.add_argument("--ped-start", type=int,   default=30,
-                        help="Secondi dall'avvio simulazione prima che i pedoni inizino ad attraversare (default: 30)")
+                        help="Seconds from simulation start before pedestrians begin crossing (default: 30)")
     parser.add_argument("--ped-dur",   type=int,   default=15,
-                        help="Durata attraversamento pedonale in secondi (default: 15)")
+                        help="Pedestrian crossing duration in seconds (default: 15)")
     args = parser.parse_args()
 
     nod_path = args.nod_xml
     edg_path = nod_path.replace(".nod.xml", ".edg.xml")
     prefix   = os.path.basename(nod_path).replace(".nod.xml", "")
 
-    # cerca graphml nella stessa cartella se non specificato
     graphml_path = args.graphml
     if graphml_path is None:
         candidate = os.path.join(os.path.dirname(nod_path) or ".", "mappa_arricchita.graphml")
@@ -388,37 +388,37 @@ def main() -> None:
             graphml_path = candidate
 
     if not os.path.exists(nod_path):
-        raise FileNotFoundError(f"Non trovato: {nod_path}")
+        raise FileNotFoundError(f"Not found: {nod_path}")
     if not os.path.exists(edg_path):
-        raise FileNotFoundError(f"Non trovato: {edg_path}")
+        raise FileNotFoundError(f"Not found: {edg_path}")
 
-    print(f"Lettura nodi:  {nod_path}")
-    nodi = leggi_nodi(nod_path)
-    n_sem = sum(1 for n in nodi.values() if n.tipo == "semaforo")
-    print(f"  {len(nodi)} nodi  ({n_sem} semafori, {len(nodi)-n_sem} via)")
+    print(f"Reading nodes:  {nod_path}")
+    nodes = read_nodes(nod_path)
+    n_tl = sum(1 for n in nodes.values() if n.node_type == "traffic_light")
+    print(f"  {len(nodes)} nodes  ({n_tl} traffic-lights, {len(nodes)-n_tl} streets)")
 
-    print(f"Lettura archi: {edg_path}")
-    archi = leggi_archi(edg_path)
-    print(f"  {len(archi)} archi")
+    print(f"Reading edges: {edg_path}")
+    edges = read_edges(edg_path)
+    print(f"  {len(edges)} edges")
 
     if graphml_path:
-        print(f"Lettura graphml: {graphml_path}")
-        graphml_nodi, graphml_lungh, graphml_vel = leggi_graphml(graphml_path)
-        arricchisci_nodi(nodi, graphml_nodi)
-        n_aggiornati = arricchisci_archi(archi, graphml_lungh, graphml_vel)
-        n_cross = sum(1 for n in nodi.values() if n.has_crossing)
-        n_stop  = sum(1 for n in nodi.values() if n.has_stop)
-        n_vel   = sum(1 for a in archi if a.speed_limit_ms > 0)
-        print(f"  Attraversamenti pedonali: {n_cross}  |  Stop/give_way: {n_stop}")
-        print(f"  Lunghezze reali OSM: {n_aggiornati}/{len(archi)} archi aggiornati")
-        print(f"  Speed limit da graphml: {n_vel}/{len(archi)} archi")
+        print(f"Reading graphml: {graphml_path}")
+        graphml_nodes, graphml_lengths, graphml_speeds = read_graphml(graphml_path)
+        enrich_nodes(nodes, graphml_nodes)
+        n_updated = enrich_edges(edges, graphml_lengths, graphml_speeds)
+        n_cross = sum(1 for n in nodes.values() if n.has_crossing)
+        n_stop  = sum(1 for n in nodes.values() if n.has_stop)
+        n_speed = sum(1 for e in edges if e.speed_limit_ms > 0)
+        print(f"  Pedestrian crossings: {n_cross}  |  Stop/give-way: {n_stop}")
+        print(f"  Real OSM lengths: {n_updated}/{len(edges)} edges updated")
+        print(f"  Speed limits from graphml: {n_speed}/{len(edges)} edges")
     else:
-        print("Nessun graphml trovato — distanza euclidea, nessun passaggio pedonale.")
+        print("No graphml found — using Euclidean distances, no pedestrian crossings.")
 
     problem_path = f"{prefix}_problem.pddl"
-    scrivi_problem(
-        nodi, archi, prefix, problem_path,
-        args.verde, args.giallo, args.rosso, args.velocita,
+    write_problem(
+        nodes, edges, prefix, problem_path,
+        args.green, args.yellow, args.red, args.speed,
         args.ped_start, args.ped_dur,
     )
     print(f"\nDone → {problem_path}")

@@ -1,29 +1,39 @@
-(define (problem test-semaforo-verde)
+(define (problem test-green-light)
   (:domain urban-traffic)
+
+  ; Topology: st-a --(40m)--> tl1 --(30m)--> st-b
+  ; Traffic light starts green — car drives through without stopping.
   (:objects
-    s1 - semaforo
-    via-a via-b - via
-    auto1 - macchina
+    tl1 - traffic-light
+    st-a st-b - street
+    car1 - car
   )
+
   (:init
-    (adjacent via-a s1)
-    (adjacent s1 via-b)
-    (= (distance via-a s1) 40)
-    (= (distance s1 via-b) 30)
-    ; semaforo parte gia verde - nessuna attesa obbligatoria
-    (verde s1)
-    (= (phase-timer s1)  0)
-    (= (rosso-dur   s1) 10)
-    (= (verde-dur   s1) 60)
-    (= (giallo-dur  s1)  5)
-    (= (speed-limit via-a s1)  8.33)
-    (= (speed-limit s1 via-b)  8.33)
-    (at-car auto1 via-a)
-    (= (current-speed  auto1)  0)
-    (= (acceleration   auto1)  2)
-    (= (deceleration   auto1)  4)
-    (= (brake-distance auto1) 25)
-    (= (moved-distance auto1)  0)
+    (adjacent st-a tl1)
+    (adjacent tl1 st-b)
+    (= (distance    st-a tl1) 40)
+    (= (distance    tl1 st-b) 30)
+    (= (speed-limit st-a tl1)  8.33)
+    (= (speed-limit tl1 st-b)  8.33)
+
+    ; Traffic light starts green
+    (light-green tl1)
+    (= (signal-timer tl1)  0)
+    (= (red-dur      tl1) 10)
+    (= (green-dur    tl1) 60)
+    (= (yellow-dur   tl1)  5)
+
+    (at car1 st-a)
+    (= (speed          car1)  0)
+    (= (speed-cap      car1)  0)
+    (= (accel          car1)  2)
+    (= (decel          car1)  4)
+    (= (brake-dist     car1) 25)
+    (= (distance-moved car1)  0)
+    (= (segment-dist   car1)  0)
+    (= (brake-from     car1)  0)
   )
-  (:goal (at-car auto1 via-b))
+
+  (:goal (at car1 st-b))
 )

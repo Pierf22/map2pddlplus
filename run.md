@@ -13,8 +13,8 @@ python scripts/03_planner/runner.py pddl/domain/domain.pddl pddl/problems/proble
 ```
 runner.py
    │
-   ├─ reads domain.pddl  (PDDL+ domain: semafori, passaggi, macchina)
-   ├─ reads problem.pddl (topologia, distanze, timing pedoni, stato iniziale)
+   ├─ reads domain.pddl  (PDDL+ domain: traffic lights, crossings, car kinematics)
+   ├─ reads problem.pddl (road topology, distances, speed limits, pedestrian timing)
    │
    └─ invokes ENHSP-20
          java -jar tools/enhsp-20.jar
@@ -22,38 +22,46 @@ runner.py
               -f problem.pddl
               -onlyplan
               -s gbfs          ← Greedy Best First Search
-              -h blcost        ← euristica 1-0 (unica che funziona con attese obbligatorie PDDL+)
-              -d 1             ← discretizzazione temporale 1 secondo
+              -h blcost        ← 1-0 heuristic (only one that works with mandatory waits in PDDL+)
+              -d 1             ← time discretization: 1 second per step
 ```
 
-ENHSP risolve il problema PDDL+ con processi continui (velocità/accelerazione macchina, timer semafori, timer pedoni) ed eventi istantanei (cambio fase semaforo, inizio/fine attraversamento).
+ENHSP solves the PDDL+ problem with continuous processes (car speed/acceleration, signal timers, pedestrian timers) and instantaneous events (phase transitions, crossing start/end, car arrival).
 
 ## Output
 
 ```
 === PLAN ===
-  Step  1 [t=1]:  (startDriveFromVia auto1 via-start s-red)
-  Step  2 [t=10]: (startDriveFromSemaforo auto1 s-red via-mid)
-  Step  3 [t=14]: (startDriveFromVia auto1 via-mid p-cross)
-  Step  4 [t=28]: (startDriveFromPassaggio auto1 p-cross s-green)
-  Step  5 [t=44]: (startDriveFromSemaforo auto1 s-green via-end)
+  Step  1 [t= 1]:  (drive-from-street   car1  st-start  tl-red)
+  Step  2 [t=10]:  (drive-from-signal   car1  tl-red    st-mid)
+  Step  3 [t=14]:  (drive-from-street   car1  st-mid    ped-cross)
+  Step  4 [t=28]:  (drive-from-crossing car1  ped-cross tl-green)
+  Step  5 [t=44]:  (drive-from-signal   car1  tl-green  st-end)
 ============
 Total steps: 5
 ```
 
-Ogni riga è un'azione istantanea della macchina. Il tempo `t=N` è il secondo in cui l'azione scatta. Tra un'azione e l'altra i processi PDDL+ avanzano autonomamente (semafori ciclano, pedoni attraversano, la macchina accelera/frena).
+Each line is an instantaneous car action. The time `t=N` is the second at which the action fires. Between actions, PDDL+ processes advance autonomously (lights cycle, pedestrians cross, the car accelerates/brakes).
+
+## Drive Actions
+
+| Action | Preconditions |
+|--------|---------------|
+| `drive-from-street`   | car at a `street` node, edge exists |
+| `drive-from-signal`   | car at a `traffic-light` node, edge exists, **light is green** |
+| `drive-from-crossing` | car at a `crossing` node, edge exists, **no pedestrians active** |
 
 ## Problems Available
 
-| File | Descrizione |
+| File | Description |
 |---|---|
-| `pddl/problems/problem.pddl` | Esempio: via-start→s-red→via-mid→p-cross→s-green→via-end |
-| `pddl/problems/bologna_problem.pddl` | Rete reale Bologna (807 nodi, 8 semafori, 6 passaggi) |
-| `pddl/problems/test_minimal.pddl` | 2 nodi, nessun ostacolo |
-| `pddl/problems/test_semaforo_verde.pddl` | 1 semaforo già verde |
-| `pddl/problems/test_semaforo_rosso.pddl` | 1 semaforo rosso (attesa obbligatoria) |
+| `pddl/problems/problem.pddl` | Example: st-start→tl-red→st-mid→ped-cross→tl-green→st-end |
+| `pddl/problems/bologna_problem.pddl` | Real Bologna network (807 nodes, 8 traffic lights, 6 crossings) |
+| `pddl/problems/test_minimal.pddl` | 2 street nodes, no obstacles |
+| `pddl/problems/test_semaforo_verde.pddl` | 1 traffic light, starts green |
+| `pddl/problems/test_semaforo_rosso.pddl` | 1 traffic light, starts red (mandatory wait) |
 
-Esempio con un problema diverso:
+Run a specific problem:
 
 ```bash
 python scripts/03_planner/runner.py pddl/domain/domain.pddl pddl/problems/test_semaforo_rosso.pddl
@@ -61,27 +69,26 @@ python scripts/03_planner/runner.py pddl/domain/domain.pddl pddl/problems/test_s
 
 ## Override Heuristic / Delta
 
-Gli argomenti extra dopo i file vengono passati direttamente a ENHSP, sovrascrivendo i default:
+Extra arguments after the problem file are passed directly to ENHSP, overriding defaults:
 
 ```bash
-# Aumenta il delta a 2s (più veloce, meno preciso)
+# Increase delta to 2 s (faster search, less precise timing)
 python scripts/03_planner/runner.py pddl/domain/domain.pddl pddl/problems/problem.pddl -d 2
 
-# Forza euristica hadd (attenzione: può bloccarsi su attese obbligatorie)
+# Force hadd heuristic (warning: may stall on mandatory waits)
 python scripts/03_planner/runner.py pddl/domain/domain.pddl pddl/problems/problem.pddl -h hadd
 ```
 
-## Note su Euristica e Performance
+## Heuristic and Performance Notes
 
-- **`-h blcost`** (default): fa fallback a euristica 1-0, esplora sistematicamente. Funziona sempre ma non guida verso l'ottimo.
-- **`-h hadd`**: si blocca quando `h` rimane costante durante attese obbligatorie (semaforo rosso, pedone che attraversa) — la GBFS abbandona il ramo.
-- **`-d 1`** (default): granularità 1 secondo. Aumentare (es. `-d 2`) riduce lo spazio di stati ma può far saltare eventi.
+- **`-h blcost`** (default): falls back to 1-0 heuristic — explores systematically. Always finds a plan but does not guide toward shortest time.
+- **`-h hadd`**: stalls when `h` stays constant during mandatory waits (red light, active crossing) — GBFS abandons the branch.
+- **`-d 1`** (default): 1-second granularity. Increase (e.g. `-d 2`) to shrink the state space at the cost of possibly skipping events.
 
-## Rigenerare il Problema Bologna
+## Regenerate the Bologna Problem
 
 ```bash
-cd data/sumo_xml
-python ../../scripts/02_sumo_to_pddl/xml_to_pddl.py bologna.nod.xml \
-  --graphml ../graphml/mappa_arricchita.graphml
-mv bologna_problem.pddl ../../pddl/problems/
+python scripts/02_sumo_to_pddl/xml_to_pddl.py data/sumo_xml/bologna.nod.xml \
+  --graphml data/graphml/mappa_arricchita.graphml
+mv bologna_problem.pddl pddl/problems/
 ```

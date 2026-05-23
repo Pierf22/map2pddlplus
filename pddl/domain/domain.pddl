@@ -1,309 +1,329 @@
 (define (domain urban-traffic)
-  (:requirements :typing :fluents :time :negative-preconditions
-                 :timed-initial-literals)
+  (:requirements :typing :fluents :time :negative-preconditions)
 
+  ; ── TYPES ─────────────────────────────────────────────────────────────────
+  ; traffic-light, street, crossing are subtypes of node (graph vertices).
+  ; car is an independent type.
   (:types
-    semaforo via passaggio - nodo
-    macchina
+    traffic-light street crossing - node
+    car
   )
 
+  ; ── PREDICATES ────────────────────────────────────────────────────────────
   (:predicates
-    (adjacent        ?n1 - nodo ?n2 - nodo)
-    (verde           ?s - semaforo)
-    (giallo          ?s - semaforo)
-    (rosso           ?s - semaforo)
-    (at-car          ?c - macchina ?n - nodo)
-    (moving-car      ?c - macchina)
-    (moving-path-car ?c - macchina ?a - nodo ?b - nodo)
-    (ped-crossing    ?p - passaggio)
-    (ped-done        ?p - passaggio)
-    (decelerating    ?c - macchina)
+    (adjacent     ?a - node ?b - node)     ; directed road edge a→b
+
+    ; Traffic light phase — exactly one holds per light at any time
+    (light-green  ?s - traffic-light)
+    (light-yellow ?s - traffic-light)
+    (light-red    ?s - traffic-light)
+
+    ; Car state
+    (at           ?c - car  ?n - node)     ; car stopped at node n
+    (moving       ?c - car)                ; car is in motion on a segment
+    (heading-to   ?c - car  ?b - node)     ; current destination node
+    (decelerating ?c - car)                ; car is braking
+
+    ; Pedestrian crossing state
+    (ped-active   ?p - crossing)           ; pedestrians currently crossing
+    (ped-done     ?p - crossing)           ; crossing event has ended
   )
 
+  ; ── FUNCTIONS ─────────────────────────────────────────────────────────────
   (:functions
-    (phase-timer      ?s - semaforo)
-    (verde-dur        ?s - semaforo)
-    (giallo-dur       ?s - semaforo)
-    (rosso-dur        ?s - semaforo)
-    (current-speed    ?c - macchina)
-    (acceleration     ?c - macchina)
-    (deceleration     ?c - macchina)
-    (speed-limit      ?a - nodo ?b - nodo)
-    (distance         ?a - nodo ?b - nodo)
-    (moved-distance   ?c - macchina)
-    (ped-timer        ?p - passaggio)
-    (ped-start        ?p - passaggio)
-    (ped-duration     ?p - passaggio)
-    (brake-distance   ?c - macchina)
+    ; Traffic light timing
+    (signal-timer ?s - traffic-light)
+    (green-dur    ?s - traffic-light)
+    (yellow-dur   ?s - traffic-light)
+    (red-dur      ?s - traffic-light)
+
+    ; Road geometry (static — set in problem init)
+    (speed-limit  ?a - node ?b - node)    ; legal speed limit on arc a→b (m/s)
+    (distance     ?a - node ?b - node)    ; arc length a→b (m)
+
+    ; Car kinematics
+    (speed          ?c - car)             ; current speed (m/s)
+    (speed-cap      ?c - car)             ; speed limit for current segment (m/s)
+    (accel          ?c - car)             ; acceleration rate (m/s²)
+    (decel          ?c - car)             ; deceleration rate (m/s²)
+    (distance-moved ?c - car)             ; distance travelled on current segment (m)
+    (segment-dist   ?c - car)             ; total length of current segment (m)
+    (brake-from     ?c - car)             ; distance-moved threshold for braking
+    (brake-dist     ?c - car)             ; stopping distance (m)
+
+    ; Pedestrian crossing timing
+    (ped-timer  ?p - crossing)
+    (ped-start  ?p - crossing)            ; time pedestrians start crossing (s)
+    (ped-dur    ?p - crossing)            ; crossing duration (s)
   )
 
-  ; ---------------------------------------------------------------
-  ;  SEMAFORI
-  ; ---------------------------------------------------------------
+  ; ── TRAFFIC LIGHTS ────────────────────────────────────────────────────────
 
-  (:process tickTimer
-    :parameters (?s - semaforo)
+  ; Continuous timer — runs for every traffic light, unconditionally
+  (:process tick-signal
+    :parameters (?s - traffic-light)
     :precondition (and)
-    :effect (and (increase (phase-timer ?s) #t))
+    :effect (and (increase (signal-timer ?s) #t))
   )
 
-  (:event redToGreen
-    :parameters (?s - semaforo)
+  (:event red-to-green
+    :parameters (?s - traffic-light)
     :precondition (and
-      (rosso ?s)
-      (>= (phase-timer ?s) (rosso-dur ?s))
+      (light-red ?s)
+      (>= (signal-timer ?s) (red-dur ?s))
     )
     :effect (and
-      (not (rosso ?s))
-      (verde ?s)
-      (assign (phase-timer ?s) 0)
+      (not (light-red ?s))
+      (light-green ?s)
+      (assign (signal-timer ?s) 0)
     )
   )
 
-  (:event greenToYellow
-    :parameters (?s - semaforo)
+  (:event green-to-yellow
+    :parameters (?s - traffic-light)
     :precondition (and
-      (verde ?s)
-      (>= (phase-timer ?s) (verde-dur ?s))
+      (light-green ?s)
+      (>= (signal-timer ?s) (green-dur ?s))
     )
     :effect (and
-      (not (verde ?s))
-      (giallo ?s)
-      (assign (phase-timer ?s) 0)
+      (not (light-green ?s))
+      (light-yellow ?s)
+      (assign (signal-timer ?s) 0)
     )
   )
 
-  (:event yellowToRed
-    :parameters (?s - semaforo)
+  (:event yellow-to-red
+    :parameters (?s - traffic-light)
     :precondition (and
-      (giallo ?s)
-      (>= (phase-timer ?s) (giallo-dur ?s))
+      (light-yellow ?s)
+      (>= (signal-timer ?s) (yellow-dur ?s))
     )
     :effect (and
-      (not (giallo ?s))
-      (rosso ?s)
-      (assign (phase-timer ?s) 0)
+      (not (light-yellow ?s))
+      (light-red ?s)
+      (assign (signal-timer ?s) 0)
     )
   )
 
-  ; ---------------------------------------------------------------
-  ;  PASSAGGI PEDONALI
-  ; ---------------------------------------------------------------
+  ; ── PEDESTRIAN CROSSINGS ──────────────────────────────────────────────────
 
-  (:process tickPed
-    :parameters (?p - passaggio)
+  ; Pedestrian timer — runs until the crossing event has ended
+  (:process tick-crossing
+    :parameters (?p - crossing)
     :precondition (and (not (ped-done ?p)))
     :effect (and (increase (ped-timer ?p) #t))
   )
 
-  (:event pedStartCrossing
-    :parameters (?p - passaggio)
+  (:event ped-starts
+    :parameters (?p - crossing)
     :precondition (and
-      (not (ped-crossing ?p))
-      (not (ped-done    ?p))
+      (not (ped-active ?p))
+      (not (ped-done   ?p))
       (>= (ped-timer ?p) (ped-start ?p))
     )
-    :effect (and (ped-crossing ?p))
+    :effect (and (ped-active ?p))
   )
 
-  (:event pedEndCrossing
-    :parameters (?p - passaggio)
+  (:event ped-ends
+    :parameters (?p - crossing)
     :precondition (and
-      (ped-crossing ?p)
-      (>= (ped-timer ?p) (+ (ped-start ?p) (ped-duration ?p)))
+      (ped-active ?p)
+      (>= (ped-timer ?p) (+ (ped-start ?p) (ped-dur ?p)))
     )
     :effect (and
-      (not (ped-crossing ?p))
+      (not (ped-active ?p))
       (ped-done ?p)
     )
   )
 
-  ; ---------------------------------------------------------------
-  ;  MACCHINA – processi unificati
-  ; ---------------------------------------------------------------
+  ; ── CAR MOTION ────────────────────────────────────────────────────────────
 
-  ; accelera e avanza insieme
-  (:process drivingProcess
-    :parameters (?c - macchina)
+  ; Accelerate while below the segment speed limit.
+  ; Splits into two processes to avoid repeated event firings at the limit.
+  (:process accelerating
+    :parameters (?c - car)
     :precondition (and
-      (moving-car ?c)
+      (moving ?c)
       (not (decelerating ?c))
+      (< (speed ?c) (speed-cap ?c))
     )
     :effect (and
-      (increase (current-speed ?c)
-        (* #t (acceleration ?c)))
-      (increase (moved-distance ?c)
-        (* #t (current-speed ?c)))
+      (increase (speed ?c)          (* #t (accel ?c)))
+      (increase (distance-moved ?c) (* #t (speed ?c)))
     )
   )
 
-  ; frena e avanza insieme
-  (:process drivingDecelerateProcess
-    :parameters (?c - macchina)
+  ; Cruise at constant speed-cap (no acceleration, no speed events needed).
+  (:process cruising
+    :parameters (?c - car)
     :precondition (and
-      (moving-car ?c)
+      (moving ?c)
+      (not (decelerating ?c))
+      (>= (speed ?c) (speed-cap ?c))
+    )
+    :effect (and
+      (increase (distance-moved ?c) (* #t (speed-cap ?c)))
+    )
+  )
+
+  ; Brake: decelerate while speed > 0
+  (:process braking
+    :parameters (?c - car)
+    :precondition (and
+      (moving ?c)
       (decelerating ?c)
-      (> (current-speed ?c) 0)
+      (> (speed ?c) 0)
     )
     :effect (and
-      (decrease (current-speed ?c)
-        (* #t (deceleration ?c)))
-      (increase (moved-distance ?c)
-        (* #t (current-speed ?c)))
+      (decrease (speed ?c)          (* #t (decel ?c)))
+      (increase (distance-moved ?c) (* #t (speed ?c)))
     )
   )
 
-  ; raggiunto speed-limit dell'arco corrente → clamp
-  (:event reachedMaxSpeed
-    :parameters (?c - macchina ?a - nodo ?b - nodo)
-    :precondition (and
-      (moving-car ?c)
-      (moving-path-car ?c ?a ?b)
-      (not (decelerating ?c))
-      (>= (current-speed ?c) (speed-limit ?a ?b))
-    )
-    :effect (and
-      (assign (current-speed ?c) (speed-limit ?a ?b))
-    )
-  )
-
-  ; frena solo se il semaforo davanti è rosso o giallo
-  (:event startBrakingAtRed
-    :parameters (?c - macchina ?a - nodo ?b - semaforo)
-    :precondition (and
-      (moving-car ?c)
-      (moving-path-car ?c ?a ?b)
-      (not (decelerating ?c))
-      (not (verde ?b))
-      (>= (moved-distance ?c)
-          (- (distance ?a ?b) (brake-distance ?c)))
-    )
-    :effect (and
-      (decelerating ?c)
-    )
-  )
-
-  ; frena se il passaggio pedonale davanti è occupato
-  (:event startBrakingAtCrossing
-    :parameters (?c - macchina ?a - nodo ?b - passaggio)
-    :precondition (and
-      (moving-car ?c)
-      (moving-path-car ?c ?a ?b)
-      (not (decelerating ?c))
-      (ped-crossing ?b)
-      (>= (moved-distance ?c)
-          (- (distance ?a ?b) (brake-distance ?c)))
-    )
-    :effect (and
-      (decelerating ?c)
-    )
-  )
-
-  ; velocità non va sotto zero
-  (:event speedFloor
-    :parameters (?c - macchina)
+  ; Clamp speed to 0 when braking pushes it below zero
+  (:event speed-floor
+    :parameters (?c - car)
     :precondition (and
       (decelerating ?c)
-      (<= (current-speed ?c) 0)
+      (<= (speed ?c) 0)
     )
-    :effect (and
-      (assign (current-speed ?c) 0)
-    )
+    :effect (and (assign (speed ?c) 0))
   )
 
-  ; ---------------------------------------------------------------
-  ;  MACCHINA – azioni
-  ; ---------------------------------------------------------------
-
-  (:action startDriveFromVia
-    :parameters (?c - macchina ?a - via ?b - nodo)
+  ; Trigger braking when approaching a red or yellow traffic light.
+  ; Only needs (?c, ?b) — source node is not required because brake-from is
+  ; precomputed at drive start: brake-from = segment-dist - brake-dist.
+  (:event brake-for-red
+    :parameters (?c - car ?b - traffic-light)
     :precondition (and
-      (at-car ?c ?a)
+      (moving ?c)
+      (heading-to ?c ?b)
+      (not (decelerating ?c))
+      (not (light-green ?b))
+      (>= (distance-moved ?c) (brake-from ?c))
+    )
+    :effect (and (decelerating ?c))
+  )
+
+  ; Trigger braking when approaching an active pedestrian crossing
+  (:event brake-for-crossing
+    :parameters (?c - car ?b - crossing)
+    :precondition (and
+      (moving ?c)
+      (heading-to ?c ?b)
+      (not (decelerating ?c))
+      (ped-active ?b)
+      (>= (distance-moved ?c) (brake-from ?c))
+    )
+    :effect (and (decelerating ?c))
+  )
+
+  ; ── CAR ACTIONS ───────────────────────────────────────────────────────────
+  ; Each drive action precomputes segment-dist and brake-from so that
+  ; arrival and braking events need only the car and destination node as
+  ; parameters — reducing grounding from O(|node|²) to O(|node|).
+
+  ; Start driving from a plain street node
+  (:action drive-from-street
+    :parameters (?c - car ?a - street ?b - node)
+    :precondition (and
+      (at ?c ?a)
       (adjacent ?a ?b)
-      (not (moving-car ?c))
-      (not (moving-path-car ?c ?a ?b))
+      (not (moving ?c))
     )
     :effect (and
-      (not (at-car ?c ?a))
-      (moving-car ?c)
-      (moving-path-car ?c ?a ?b)
+      (not (at ?c ?a))
+      (moving ?c)
+      (heading-to ?c ?b)
       (not (decelerating ?c))
-      (assign (moved-distance ?c) 0)
-      (assign (current-speed ?c) 5)
+      (assign (distance-moved ?c) 0)
+      (assign (speed ?c)          5)
+      (assign (speed-cap ?c)      (speed-limit ?a ?b))
+      (assign (segment-dist ?c)   (distance    ?a ?b))
+      (assign (brake-from ?c)     (- (distance ?a ?b) (brake-dist ?c)))
     )
   )
 
-  (:action startDriveFromSemaforo
-    :parameters (?c - macchina ?a - semaforo ?b - nodo)
+  ; Start driving from a green traffic light
+  (:action drive-from-signal
+    :parameters (?c - car ?a - traffic-light ?b - node)
     :precondition (and
-      (at-car ?c ?a)
+      (at ?c ?a)
       (adjacent ?a ?b)
-      (not (moving-car ?c))
-      (not (moving-path-car ?c ?a ?b))
-      (verde ?a)
+      (not (moving ?c))
+      (light-green ?a)
     )
     :effect (and
-      (not (at-car ?c ?a))
-      (moving-car ?c)
-      (moving-path-car ?c ?a ?b)
+      (not (at ?c ?a))
+      (moving ?c)
+      (heading-to ?c ?b)
       (not (decelerating ?c))
-      (assign (moved-distance ?c) 0)
-      (assign (current-speed ?c) 5)
+      (assign (distance-moved ?c) 0)
+      (assign (speed ?c)          5)
+      (assign (speed-cap ?c)      (speed-limit ?a ?b))
+      (assign (segment-dist ?c)   (distance    ?a ?b))
+      (assign (brake-from ?c)     (- (distance ?a ?b) (brake-dist ?c)))
     )
   )
 
-  (:action startDriveFromPassaggio
-    :parameters (?c - macchina ?a - passaggio ?b - nodo)
+  ; Start driving from an unoccupied pedestrian crossing
+  (:action drive-from-crossing
+    :parameters (?c - car ?a - crossing ?b - node)
     :precondition (and
-      (at-car ?c ?a)
+      (at ?c ?a)
       (adjacent ?a ?b)
-      (not (moving-car ?c))
-      (not (moving-path-car ?c ?a ?b))
-      (not (ped-crossing ?a))
+      (not (moving ?c))
+      (not (ped-active ?a))
     )
     :effect (and
-      (not (at-car ?c ?a))
-      (moving-car ?c)
-      (moving-path-car ?c ?a ?b)
+      (not (at ?c ?a))
+      (moving ?c)
+      (heading-to ?c ?b)
       (not (decelerating ?c))
-      (assign (moved-distance ?c) 0)
-      (assign (current-speed ?c) 5)
+      (assign (distance-moved ?c) 0)
+      (assign (speed ?c)          5)
+      (assign (speed-cap ?c)      (speed-limit ?a ?b))
+      (assign (segment-dist ?c)   (distance    ?a ?b))
+      (assign (brake-from ?c)     (- (distance ?a ?b) (brake-dist ?c)))
     )
   )
 
-  (:event arrivedCar
-    :parameters (?c - macchina ?a - nodo ?b - nodo)
+  ; ── ARRIVAL EVENTS ────────────────────────────────────────────────────────
+
+  ; Car coasts into its destination (distance-moved reached segment-dist)
+  (:event car-arrives
+    :parameters (?c - car ?b - node)
     :precondition (and
-      (moving-car ?c)
-      (moving-path-car ?c ?a ?b)
-      (>= (moved-distance ?c) (distance ?a ?b))
+      (moving ?c)
+      (heading-to ?c ?b)
+      (>= (distance-moved ?c) (segment-dist ?c))
     )
     :effect (and
-      (at-car ?c ?b)
-      (not (moving-car ?c))
-      (not (moving-path-car ?c ?a ?b))
+      (at ?c ?b)
+      (not (moving ?c))
+      (not (heading-to ?c ?b))
       (not (decelerating ?c))
-      (assign (current-speed ?c) 0)
+      (assign (speed ?c) 0)
     )
   )
 
-  ; la macchina ha frenato fino a speed=0 entro brake-distance dalla destinazione → arriva al nodo
-  (:event arrivedCarStopped
-    :parameters (?c - macchina ?a - nodo ?b - nodo)
+  ; Car braked to a full stop within brake-dist of its destination
+  (:event car-arrives-braked
+    :parameters (?c - car ?b - node)
     :precondition (and
-      (moving-car ?c)
-      (moving-path-car ?c ?a ?b)
+      (moving ?c)
+      (heading-to ?c ?b)
       (decelerating ?c)
-      (<= (current-speed ?c) 0)
-      (>= (moved-distance ?c) (- (distance ?a ?b) (brake-distance ?c)))
+      (<= (speed ?c) 0)
+      (>= (distance-moved ?c) (brake-from ?c))
     )
     :effect (and
-      (at-car ?c ?b)
-      (not (moving-car ?c))
-      (not (moving-path-car ?c ?a ?b))
+      (at ?c ?b)
+      (not (moving ?c))
+      (not (heading-to ?c ?b))
       (not (decelerating ?c))
-      (assign (current-speed ?c) 0)
-      (assign (moved-distance ?c) 0)
+      (assign (speed ?c)          0)
+      (assign (distance-moved ?c) 0)
     )
   )
 
