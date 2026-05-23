@@ -28,6 +28,7 @@ import subprocess
 from pathlib import Path
 import osmnx as ox
 import pyproj
+import pandas as pd
 
 # Detect osmnx API version (2.x changed bbox arg order)
 try:
@@ -104,7 +105,11 @@ class Arco:
 def classifica_nodo(osmid: int, dati: dict) -> Nodo:
     highway = dati.get("highway", "")
     sc = int(dati.get("street_count", 0))
-    if highway == "traffic_signals":
+    
+    # We check both the explicit tag from enrichment and the basic highway tag
+    is_tl = dati.get("has_traffic_signal", False) or highway == "traffic_signals"
+    
+    if is_tl:
         tipo = "semaforo"
     elif sc >= 4:
         tipo = "incrocio_x"
@@ -202,32 +207,31 @@ G = ox.add_edge_travel_times(G)
 print("Aggiunta bearing (direzione) degli archi...")
 G = ox.add_edge_bearings(G)
 
+def safe_features_download(tags, **kwargs):
+    """Downloads features from OSMnx returning an empty GeoDataFrame on InsufficientResponseError."""
+    try:
+        if BBOX:
+            if _NEW_OX:
+                return ox.features_from_bbox((_west, _south, _east, _north), tags=tags)
+            else:
+                return ox.features_from_bbox(_north, _south, _east, _west, tags=tags)
+        elif RADIUS:
+            return ox.features_from_point(_centro, dist=RADIUS, tags=tags)
+        else:
+            return ox.features_from_place(PLACE, tags=tags)
+    except Exception:
+        # Returns an empty GeoDataFrame with expected structure if possible, or just empty
+        return pd.DataFrame()
+
 print("Download features extra (semafori, stop, rotatorie, attraversamenti)...")
-if BBOX:
-    if _NEW_OX:
-        _bb = (_west, _south, _east, _north)
-        semafori        = ox.features_from_bbox(_bb, tags={"highway": "traffic_signals"})
-        stop            = ox.features_from_bbox(_bb, tags={"highway": ["stop", "give_way"]})
-        rotatorie       = ox.features_from_bbox(_bb, tags={"junction": "roundabout"})
-        attraversamenti = ox.features_from_bbox(_bb, tags={"highway": "crossing"})
-    else:
-        semafori        = ox.features_from_bbox(_north, _south, _east, _west, tags={"highway": "traffic_signals"})
-        stop            = ox.features_from_bbox(_north, _south, _east, _west, tags={"highway": ["stop", "give_way"]})
-        rotatorie       = ox.features_from_bbox(_north, _south, _east, _west, tags={"junction": "roundabout"})
-        attraversamenti = ox.features_from_bbox(_north, _south, _east, _west, tags={"highway": "crossing"})
-elif RADIUS:
-    semafori        = ox.features_from_point(_centro, dist=RADIUS, tags={"highway": "traffic_signals"})
-    stop            = ox.features_from_point(_centro, dist=RADIUS, tags={"highway": ["stop", "give_way"]})
-    rotatorie       = ox.features_from_point(_centro, dist=RADIUS, tags={"junction": "roundabout"})
-    attraversamenti = ox.features_from_point(_centro, dist=RADIUS, tags={"highway": "crossing"})
-else:
-    semafori        = ox.features_from_place(PLACE, tags={"highway": "traffic_signals"})
-    stop            = ox.features_from_place(PLACE, tags={"highway": ["stop", "give_way"]})
-    rotatorie       = ox.features_from_place(PLACE, tags={"junction": "roundabout"})
-    attraversamenti = ox.features_from_place(PLACE, tags={"highway": "crossing"})
+semafori        = safe_features_download(tags={"highway": "traffic_signals"})
+stop            = safe_features_download(tags={"highway": ["stop", "give_way"]})
+rotatorie       = safe_features_download(tags={"junction": "roundabout"})
+attraversamenti = safe_features_download(tags={"highway": "crossing"})
 
 # ── FIX OSMnx 2.x: indice è (element_type, id), non (element_type, osmid) ───
 def get_ids(gdf) -> set:
+    if gdf.empty: return set()
     idx = gdf.index
     for level_name in ("id", "osmid"):
         try:
@@ -236,13 +240,36 @@ def get_ids(gdf) -> set:
             pass
     return set(idx.get_level_values(1))
 
+def get_signal_types(gdf) -> dict[int, str]:
+    """Returns a map of osmid -> traffic_signals tag value (blinker, signal, etc)."""
+    if gdf.empty or "traffic_signals" not in gdf.columns: return {}
+    res = {}
+    # Handle multi-index or single index
+    for idx, row in gdf.iterrows():
+        try:
+            # osmid is usually the second part of index or in 'osmid' column
+            osmid = idx[1] if isinstance(idx, tuple) else idx
+            if "osmid" in row and pd.notnull(row["osmid"]):
+                osmid = int(row["osmid"])
+            val = row["traffic_signals"] if pd.notnull(row["traffic_signals"]) else "signal"
+            res[osmid] = val
+        except Exception:
+            continue
+    return res
+
 print("Annotazione nodi...")
 semafori_ids    = get_ids(semafori)
+semafori_types  = get_signal_types(semafori)
 stop_ids        = get_ids(stop)
 attraversam_ids = get_ids(attraversamenti)
 
 for node, data in G.nodes(data=True):
-    data["has_traffic_signal"] = node in semafori_ids
+    # Logic: if it's a blinker, we don't treat it as a blocking traffic signal
+    sig_type = semafori_types.get(node, "signal")
+    is_real_signal = (node in semafori_ids) and (sig_type != "blinker")
+    
+    data["has_traffic_signal"] = is_real_signal
+    data["traffic_signal_type"] = sig_type if node in semafori_ids else None
     data["has_stop"]           = node in stop_ids
     data["has_crossing"]       = node in attraversam_ids
 
@@ -415,6 +442,11 @@ print("\nScrivo attributi arricchiti sul grafo...")
 for osmid, nodo in nodi.items():
     G.nodes[osmid]["tipo_nodo"]    = nodo.tipo
     G.nodes[osmid]["street_count"] = nodo.street_count
+    
+    # Persist the specific enrichment flags
+    G.nodes[osmid]["has_traffic_signal"] = nodi[osmid].tipo == "semaforo"
+    G.nodes[osmid]["has_stop"]           = G.nodes[osmid].get("has_stop", False)
+    G.nodes[osmid]["has_crossing"]       = G.nodes[osmid].get("has_crossing", False)
 
 for arco in archi:
     attrs = G.edges[arco.u, arco.v, arco.key]

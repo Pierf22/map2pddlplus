@@ -1,0 +1,4635 @@
+<?xml version='1.0' encoding='utf-8'?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd">
+  <key id="d35" for="edge" attr.name="width" attr.type="string" />
+  <key id="d34" for="edge" attr.name="tunnel" attr.type="string" />
+  <key id="d33" for="edge" attr.name="access" attr.type="string" />
+  <key id="d32" for="edge" attr.name="rotonda" attr.type="string" />
+  <key id="d31" for="edge" attr.name="corsie" attr.type="string" />
+  <key id="d30" for="edge" attr.name="senso_unico" attr.type="string" />
+  <key id="d29" for="edge" attr.name="tempo_s" attr.type="string" />
+  <key id="d28" for="edge" attr.name="velocita_kph" attr.type="string" />
+  <key id="d27" for="edge" attr.name="lunghezza_m" attr.type="string" />
+  <key id="d26" for="edge" attr.name="nome" attr.type="string" />
+  <key id="d25" for="edge" attr.name="is_roundabout" attr.type="string" />
+  <key id="d24" for="edge" attr.name="bearing" attr.type="string" />
+  <key id="d23" for="edge" attr.name="travel_time" attr.type="string" />
+  <key id="d22" for="edge" attr.name="speed_kph" attr.type="string" />
+  <key id="d21" for="edge" attr.name="geometry" attr.type="string" />
+  <key id="d20" for="edge" attr.name="length" attr.type="string" />
+  <key id="d19" for="edge" attr.name="reversed" attr.type="string" />
+  <key id="d18" for="edge" attr.name="oneway" attr.type="string" />
+  <key id="d17" for="edge" attr.name="name" attr.type="string" />
+  <key id="d16" for="edge" attr.name="maxspeed" attr.type="string" />
+  <key id="d15" for="edge" attr.name="lanes" attr.type="string" />
+  <key id="d14" for="edge" attr.name="highway" attr.type="string" />
+  <key id="d13" for="edge" attr.name="osmid" attr.type="string" />
+  <key id="d12" for="node" attr.name="highway" attr.type="string" />
+  <key id="d11" for="node" attr.name="tipo_nodo" attr.type="string" />
+  <key id="d10" for="node" attr.name="has_crossing" attr.type="string" />
+  <key id="d9" for="node" attr.name="has_stop" attr.type="string" />
+  <key id="d8" for="node" attr.name="traffic_signal_type" attr.type="string" />
+  <key id="d7" for="node" attr.name="has_traffic_signal" attr.type="string" />
+  <key id="d6" for="node" attr.name="street_count" attr.type="string" />
+  <key id="d5" for="node" attr.name="x" attr.type="string" />
+  <key id="d4" for="node" attr.name="y" attr.type="string" />
+  <key id="d3" for="graph" attr.name="simplified" attr.type="string" />
+  <key id="d2" for="graph" attr.name="crs" attr.type="string" />
+  <key id="d1" for="graph" attr.name="created_with" attr.type="string" />
+  <key id="d0" for="graph" attr.name="created_date" attr.type="string" />
+  <graph edgedefault="directed">
+    <node id="33344145">
+      <data key="d4">44.4976901</data>
+      <data key="d5">11.3503918</data>
+      <data key="d6">4</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">incrocio_x</data>
+    </node>
+    <node id="82550591">
+      <data key="d4">44.4942091</data>
+      <data key="d5">11.3464552</data>
+      <data key="d6">3</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">incrocio_t</data>
+    </node>
+    <node id="82550595">
+      <data key="d4">44.4914668</data>
+      <data key="d5">11.3464661</data>
+      <data key="d6">4</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">incrocio_x</data>
+    </node>
+    <node id="245980310">
+      <data key="d4">44.4976461</data>
+      <data key="d5">11.3490524</data>
+      <data key="d6">3</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">incrocio_t</data>
+    </node>
+    <node id="250704251">
+      <data key="d4">44.494268</data>
+      <data key="d5">11.3508053</data>
+      <data key="d6">3</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">incrocio_t</data>
+    </node>
+    <node id="250704262">
+      <data key="d4">44.4970505</data>
+      <data key="d5">11.350527</data>
+      <data key="d6">1</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">dead_end</data>
+    </node>
+    <node id="250704267">
+      <data key="d4">44.4975394</data>
+      <data key="d5">11.3484749</data>
+      <data key="d6">3</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">incrocio_t</data>
+    </node>
+    <node id="250704269">
+      <data key="d4">44.4973991</data>
+      <data key="d5">11.3475881</data>
+      <data key="d6">3</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">incrocio_t</data>
+    </node>
+    <node id="250704273">
+      <data key="d4">44.4985905</data>
+      <data key="d5">11.3463651</data>
+      <data key="d6">4</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">incrocio_x</data>
+    </node>
+    <node id="250704278">
+      <data key="d4">44.4968573</data>
+      <data key="d5">11.3471837</data>
+      <data key="d6">3</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">incrocio_t</data>
+    </node>
+    <node id="250704281">
+      <data key="d4">44.4958487</data>
+      <data key="d5">11.3495872</data>
+      <data key="d6">3</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">incrocio_t</data>
+    </node>
+    <node id="250734621">
+      <data key="d4">44.4958254</data>
+      <data key="d5">11.3370254</data>
+      <data key="d12">traffic_signals</data>
+      <data key="d6">4</data>
+      <data key="d7">True</data>
+      <data key="d8">signal</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">semaforo</data>
+    </node>
+    <node id="250735045">
+      <data key="d4">44.4913228</data>
+      <data key="d5">11.3401353</data>
+      <data key="d6">3</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">incrocio_t</data>
+    </node>
+    <node id="250762995">
+      <data key="d4">44.4944107</data>
+      <data key="d5">11.345394</data>
+      <data key="d6">3</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">incrocio_t</data>
+    </node>
+    <node id="250763103">
+      <data key="d4">44.4971685</data>
+      <data key="d5">11.3460865</data>
+      <data key="d6">4</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">incrocio_x</data>
+    </node>
+    <node id="250763125">
+      <data key="d4">44.4974172</data>
+      <data key="d5">11.3448349</data>
+      <data key="d6">3</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">incrocio_t</data>
+    </node>
+    <node id="250763126">
+      <data key="d4">44.4973458</data>
+      <data key="d5">11.3452602</data>
+      <data key="d6">3</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">incrocio_t</data>
+    </node>
+    <node id="250763181">
+      <data key="d4">44.4988272</data>
+      <data key="d5">11.3422581</data>
+      <data key="d6">3</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">incrocio_t</data>
+    </node>
+    <node id="250763182">
+      <data key="d4">44.4977388</data>
+      <data key="d5">11.3419593</data>
+      <data key="d6">3</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">incrocio_t</data>
+    </node>
+    <node id="250763184">
+      <data key="d4">44.496612</data>
+      <data key="d5">11.3416351</data>
+      <data key="d6">3</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">incrocio_t</data>
+    </node>
+    <node id="250763748">
+      <data key="d4">44.4937637</data>
+      <data key="d5">11.3506345</data>
+      <data key="d6">3</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">incrocio_t</data>
+    </node>
+    <node id="250763750">
+      <data key="d4">44.4928242</data>
+      <data key="d5">11.3500574</data>
+      <data key="d6">3</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">incrocio_t</data>
+    </node>
+    <node id="251152051">
+      <data key="d4">44.4937063</data>
+      <data key="d5">11.3464408</data>
+      <data key="d6">3</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">incrocio_t</data>
+    </node>
+    <node id="251844784">
+      <data key="d4">44.4931223</data>
+      <data key="d5">11.3492674</data>
+      <data key="d6">3</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">incrocio_t</data>
+    </node>
+    <node id="251844955">
+      <data key="d4">44.4944438</data>
+      <data key="d5">11.3492182</data>
+      <data key="d6">3</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">incrocio_t</data>
+    </node>
+    <node id="251845110">
+      <data key="d4">44.4913888</data>
+      <data key="d5">11.3441353</data>
+      <data key="d6">3</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">incrocio_t</data>
+    </node>
+    <node id="251845163">
+      <data key="d4">44.4912881</data>
+      <data key="d5">11.3417409</data>
+      <data key="d12">crossing</data>
+      <data key="d6">3</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">True</data>
+      <data key="d11">incrocio_t</data>
+    </node>
+    <node id="251845188">
+      <data key="d4">44.4915727</data>
+      <data key="d5">11.3390125</data>
+      <data key="d6">3</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">incrocio_t</data>
+    </node>
+    <node id="251845191">
+      <data key="d4">44.492113</data>
+      <data key="d5">11.3378376</data>
+      <data key="d6">3</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">incrocio_t</data>
+    </node>
+    <node id="251845681">
+      <data key="d4">44.4913675</data>
+      <data key="d5">11.3436781</data>
+      <data key="d6">3</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">incrocio_t</data>
+    </node>
+    <node id="251893003">
+      <data key="d4">44.4981434</data>
+      <data key="d5">11.3389866</data>
+      <data key="d6">3</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">incrocio_t</data>
+    </node>
+    <node id="251893174">
+      <data key="d4">44.4958227</data>
+      <data key="d5">11.3391183</data>
+      <data key="d6">3</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">incrocio_t</data>
+    </node>
+    <node id="251893273">
+      <data key="d4">44.4957424</data>
+      <data key="d5">11.3407557</data>
+      <data key="d6">1</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">dead_end</data>
+    </node>
+    <node id="251893725">
+      <data key="d4">44.4942803</data>
+      <data key="d5">11.337483</data>
+      <data key="d6">2</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">via</data>
+    </node>
+    <node id="251893842">
+      <data key="d4">44.4941259</data>
+      <data key="d5">11.3386545</data>
+      <data key="d6">3</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">incrocio_t</data>
+    </node>
+    <node id="251894262">
+      <data key="d4">44.4913805</data>
+      <data key="d5">11.3398699</data>
+      <data key="d6">3</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">incrocio_t</data>
+    </node>
+    <node id="252169103">
+      <data key="d4">44.4951582</data>
+      <data key="d5">11.3410057</data>
+      <data key="d6">3</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">incrocio_t</data>
+    </node>
+    <node id="252169115">
+      <data key="d4">44.4940594</data>
+      <data key="d5">11.3396254</data>
+      <data key="d6">3</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">incrocio_t</data>
+    </node>
+    <node id="252169510">
+      <data key="d4">44.4952652</data>
+      <data key="d5">11.3403472</data>
+      <data key="d12">traffic_signals</data>
+      <data key="d6">3</data>
+      <data key="d7">True</data>
+      <data key="d8">signal</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">semaforo</data>
+    </node>
+    <node id="252169518">
+      <data key="d4">44.494577</data>
+      <data key="d5">11.3408851</data>
+      <data key="d6">3</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">incrocio_t</data>
+    </node>
+    <node id="252169548">
+      <data key="d4">44.4946759</data>
+      <data key="d5">11.3401528</data>
+      <data key="d6">3</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">incrocio_t</data>
+    </node>
+    <node id="252169550">
+      <data key="d4">44.4938179</data>
+      <data key="d5">11.3410234</data>
+      <data key="d6">2</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">via</data>
+    </node>
+    <node id="252170907">
+      <data key="d4">44.4968611</data>
+      <data key="d5">11.3486675</data>
+      <data key="d6">3</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">incrocio_t</data>
+    </node>
+    <node id="252170910">
+      <data key="d4">44.4974498</data>
+      <data key="d5">11.3480483</data>
+      <data key="d6">4</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">incrocio_x</data>
+    </node>
+    <node id="252170912">
+      <data key="d4">44.4963697</data>
+      <data key="d5">11.348497</data>
+      <data key="d6">3</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">incrocio_t</data>
+    </node>
+    <node id="252171070">
+      <data key="d4">44.4944912</data>
+      <data key="d5">11.3481872</data>
+      <data key="d6">3</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">incrocio_t</data>
+    </node>
+    <node id="256551802">
+      <data key="d4">44.4977091</data>
+      <data key="d5">11.3379033</data>
+      <data key="d6">3</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">incrocio_t</data>
+    </node>
+    <node id="279205197">
+      <data key="d4">44.4951223</data>
+      <data key="d5">11.3456079</data>
+      <data key="d6">1</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">dead_end</data>
+    </node>
+    <node id="280145669">
+      <data key="d4">44.4921093</data>
+      <data key="d5">11.3463692</data>
+      <data key="d6">3</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">incrocio_t</data>
+    </node>
+    <node id="330339155">
+      <data key="d4">44.4913048</data>
+      <data key="d5">11.3484947</data>
+      <data key="d6">3</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">incrocio_t</data>
+    </node>
+    <node id="330886438">
+      <data key="d4">44.4927512</data>
+      <data key="d5">11.3391272</data>
+      <data key="d6">3</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">incrocio_t</data>
+    </node>
+    <node id="330886443">
+      <data key="d4">44.4925249</data>
+      <data key="d5">11.3412005</data>
+      <data key="d6">3</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">incrocio_t</data>
+    </node>
+    <node id="330886450">
+      <data key="d4">44.4929061</data>
+      <data key="d5">11.33827</data>
+      <data key="d6">3</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">incrocio_t</data>
+    </node>
+    <node id="334390576">
+      <data key="d4">44.494376</data>
+      <data key="d5">11.3499433</data>
+      <data key="d6">3</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">incrocio_t</data>
+    </node>
+    <node id="344155584">
+      <data key="d4">44.4969638</data>
+      <data key="d5">11.3436513</data>
+      <data key="d6">1</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">dead_end</data>
+    </node>
+    <node id="344155585">
+      <data key="d4">44.4968525</data>
+      <data key="d5">11.3443954</data>
+      <data key="d6">3</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">incrocio_t</data>
+    </node>
+    <node id="344155586">
+      <data key="d4">44.4965488</data>
+      <data key="d5">11.3459677</data>
+      <data key="d6">3</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">incrocio_t</data>
+    </node>
+    <node id="344258013">
+      <data key="d4">44.492791</data>
+      <data key="d5">11.3392447</data>
+      <data key="d6">3</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">incrocio_t</data>
+    </node>
+    <node id="346098382">
+      <data key="d4">44.4963232</data>
+      <data key="d5">11.3429933</data>
+      <data key="d6">1</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">dead_end</data>
+    </node>
+    <node id="356325982">
+      <data key="d4">44.4938647</data>
+      <data key="d5">11.3499204</data>
+      <data key="d6">3</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">incrocio_t</data>
+    </node>
+    <node id="361203701">
+      <data key="d4">44.4976314</data>
+      <data key="d5">11.3476123</data>
+      <data key="d6">3</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">incrocio_t</data>
+    </node>
+    <node id="361550894">
+      <data key="d4">44.495965</data>
+      <data key="d5">11.3458199</data>
+      <data key="d6">2</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">via</data>
+    </node>
+    <node id="361555608">
+      <data key="d4">44.4974526</data>
+      <data key="d5">11.3446182</data>
+      <data key="d6">3</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">incrocio_t</data>
+    </node>
+    <node id="361558536">
+      <data key="d4">44.4980878</data>
+      <data key="d5">11.3462847</data>
+      <data key="d6">3</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">incrocio_t</data>
+    </node>
+    <node id="361558764">
+      <data key="d4">44.4982615</data>
+      <data key="d5">11.3451422</data>
+      <data key="d6">4</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">incrocio_x</data>
+    </node>
+    <node id="361558771">
+      <data key="d4">44.4984487</data>
+      <data key="d5">11.3439442</data>
+      <data key="d6">4</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">incrocio_x</data>
+    </node>
+    <node id="361559309">
+      <data key="d4">44.4975455</data>
+      <data key="d5">11.3436926</data>
+      <data key="d6">3</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">incrocio_t</data>
+    </node>
+    <node id="361581025">
+      <data key="d4">44.4965383</data>
+      <data key="d5">11.3373602</data>
+      <data key="d6">3</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">incrocio_t</data>
+    </node>
+    <node id="361581158">
+      <data key="d4">44.4970959</data>
+      <data key="d5">11.3376755</data>
+      <data key="d6">3</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">incrocio_t</data>
+    </node>
+    <node id="361581282">
+      <data key="d4">44.4969546</data>
+      <data key="d5">11.3382731</data>
+      <data key="d6">3</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">incrocio_t</data>
+    </node>
+    <node id="365177765">
+      <data key="d4">44.4954763</data>
+      <data key="d5">11.3390005</data>
+      <data key="d6">4</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">incrocio_x</data>
+    </node>
+    <node id="365372527">
+      <data key="d4">44.4984546</data>
+      <data key="d5">11.3437831</data>
+      <data key="d6">1</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">dead_end</data>
+    </node>
+    <node id="368291653">
+      <data key="d4">44.4964763</data>
+      <data key="d5">11.337331</data>
+      <data key="d6">3</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">incrocio_t</data>
+    </node>
+    <node id="381473000">
+      <data key="d4">44.4926776</data>
+      <data key="d5">11.3404396</data>
+      <data key="d6">3</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">incrocio_t</data>
+    </node>
+    <node id="386231223">
+      <data key="d4">44.4920018</data>
+      <data key="d5">11.3391766</data>
+      <data key="d6">3</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">incrocio_t</data>
+    </node>
+    <node id="386234418">
+      <data key="d4">44.492217</data>
+      <data key="d5">11.3412077</data>
+      <data key="d6">1</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">dead_end</data>
+    </node>
+    <node id="386237323">
+      <data key="d4">44.493212</data>
+      <data key="d5">11.3393569</data>
+      <data key="d6">3</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">incrocio_t</data>
+    </node>
+    <node id="386243383">
+      <data key="d4">44.4939377</data>
+      <data key="d5">11.3407671</data>
+      <data key="d6">3</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">incrocio_t</data>
+    </node>
+    <node id="386243740">
+      <data key="d4">44.4947381</data>
+      <data key="d5">11.3401734</data>
+      <data key="d6">3</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">incrocio_t</data>
+    </node>
+    <node id="386243830">
+      <data key="d4">44.4952284</data>
+      <data key="d5">11.3396644</data>
+      <data key="d6">1</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">dead_end</data>
+    </node>
+    <node id="401125887">
+      <data key="d4">44.4985572</data>
+      <data key="d5">11.342183</data>
+      <data key="d6">2</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">via</data>
+    </node>
+    <node id="401131065">
+      <data key="d4">44.4976716</data>
+      <data key="d5">11.3425219</data>
+      <data key="d6">2</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">via</data>
+    </node>
+    <node id="401210381">
+      <data key="d4">44.4976547</data>
+      <data key="d5">11.3426976</data>
+      <data key="d6">2</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">via</data>
+    </node>
+    <node id="963078603">
+      <data key="d4">44.4937085</data>
+      <data key="d5">11.3477126</data>
+      <data key="d6">3</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">incrocio_t</data>
+    </node>
+    <node id="1620754667">
+      <data key="d4">44.4943442</data>
+      <data key="d5">11.3408317</data>
+      <data key="d6">3</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">incrocio_t</data>
+    </node>
+    <node id="1622342741">
+      <data key="d4">44.4967139</data>
+      <data key="d5">11.3450846</data>
+      <data key="d6">3</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">incrocio_t</data>
+    </node>
+    <node id="1648583146">
+      <data key="d4">44.496746</data>
+      <data key="d5">11.3488329</data>
+      <data key="d6">1</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">dead_end</data>
+    </node>
+    <node id="2414314164">
+      <data key="d4">44.4940689</data>
+      <data key="d5">11.339906</data>
+      <data key="d6">3</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">incrocio_t</data>
+    </node>
+    <node id="2414314168">
+      <data key="d4">44.4944477</data>
+      <data key="d5">11.3400776</data>
+      <data key="d6">3</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">incrocio_t</data>
+    </node>
+    <node id="2464898276">
+      <data key="d4">44.4959557</data>
+      <data key="d5">11.3506228</data>
+      <data key="d6">2</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">via</data>
+    </node>
+    <node id="2464898339">
+      <data key="d4">44.4961617</data>
+      <data key="d5">11.3504001</data>
+      <data key="d6">3</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">incrocio_t</data>
+    </node>
+    <node id="3164444347">
+      <data key="d4">44.4934041</data>
+      <data key="d5">11.3494888</data>
+      <data key="d6">2</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">via</data>
+    </node>
+    <node id="3368102959">
+      <data key="d4">44.4956597</data>
+      <data key="d5">11.3376998</data>
+      <data key="d6">3</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">incrocio_t</data>
+    </node>
+    <node id="3750458323">
+      <data key="d4">44.4913378</data>
+      <data key="d5">11.3429288</data>
+      <data key="d6">3</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">incrocio_t</data>
+    </node>
+    <node id="3750461825">
+      <data key="d4">44.4915714</data>
+      <data key="d5">11.3429353</data>
+      <data key="d6">1</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">dead_end</data>
+    </node>
+    <node id="4457864140">
+      <data key="d4">44.4968893</data>
+      <data key="d5">11.3375241</data>
+      <data key="d6">3</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">incrocio_t</data>
+    </node>
+    <node id="4457864161">
+      <data key="d4">44.4983177</data>
+      <data key="d5">11.3382711</data>
+      <data key="d6">3</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">incrocio_t</data>
+    </node>
+    <node id="4457864508">
+      <data key="d4">44.4984987</data>
+      <data key="d5">11.3382697</data>
+      <data key="d6">3</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">incrocio_t</data>
+    </node>
+    <node id="5840668762">
+      <data key="d4">44.4944573</data>
+      <data key="d5">11.3470474</data>
+      <data key="d6">1</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">dead_end</data>
+    </node>
+    <node id="5860365070">
+      <data key="d4">44.4920782</data>
+      <data key="d5">11.3459664</data>
+      <data key="d6">1</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">dead_end</data>
+    </node>
+    <node id="10979230975">
+      <data key="d4">44.4938226</data>
+      <data key="d5">11.3409896</data>
+      <data key="d6">3</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">incrocio_t</data>
+    </node>
+    <node id="12741635329">
+      <data key="d4">44.4977307</data>
+      <data key="d5">11.3379133</data>
+      <data key="d6">3</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">incrocio_t</data>
+    </node>
+    <node id="12741635330">
+      <data key="d4">44.497703</data>
+      <data key="d5">11.3378893</data>
+      <data key="d6">3</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">incrocio_t</data>
+    </node>
+    <node id="13152848855">
+      <data key="d4">44.494871</data>
+      <data key="d5">11.3395704</data>
+      <data key="d6">3</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">incrocio_t</data>
+    </node>
+    <node id="13410468708">
+      <data key="d4">44.4969623</data>
+      <data key="d5">11.3393725</data>
+      <data key="d6">3</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">incrocio_t</data>
+    </node>
+    <node id="13596739138">
+      <data key="d4">44.494704</data>
+      <data key="d5">11.3394121</data>
+      <data key="d6">1</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">False</data>
+      <data key="d11">dead_end</data>
+    </node>
+    <edge source="33344145" target="245980310" id="0">
+      <data key="d13">32242282</data>
+      <data key="d14">residential</data>
+      <data key="d15">1</data>
+      <data key="d16">30</data>
+      <data key="d17">Via delle Belle Arti</data>
+      <data key="d18">True</data>
+      <data key="d19">False</data>
+      <data key="d20">106.47202020326128</data>
+      <data key="d21">LINESTRING (11.3503918 44.4976901, 11.3499436 44.4976576, 11.3496406 44.4976492, 11.3493951 44.4976546, 11.3492793 44.4976553, 11.3491055 44.4976483, 11.3490852 44.4976475, 11.3490524 44.4976461)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">12.776642424391355</data>
+      <data key="d24">267.4</data>
+      <data key="d25">False</data>
+      <data key="d26">Via delle Belle Arti</data>
+      <data key="d27">106.47</data>
+      <data key="d28">30.0</data>
+      <data key="d29">12.78</data>
+      <data key="d30">True</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="33344145" target="250704262" id="0">
+      <data key="d13">1292447309</data>
+      <data key="d14">residential</data>
+      <data key="d16">30</data>
+      <data key="d17">Via del Guasto</data>
+      <data key="d18">False</data>
+      <data key="d19">False</data>
+      <data key="d20">71.94260793989925</data>
+      <data key="d21">LINESTRING (11.3503918 44.4976901, 11.3504022 44.4976476, 11.3504522 44.4974517, 11.3505052 44.4971675, 11.350527 44.4970505)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">8.63311295278791</data>
+      <data key="d24">171.4</data>
+      <data key="d25">False</data>
+      <data key="d26">Via del Guasto</data>
+      <data key="d27">71.94</data>
+      <data key="d28">30.0</data>
+      <data key="d29">8.63</data>
+      <data key="d30">False</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="82550591" target="963078603" id="0">
+      <data key="d13">11480374</data>
+      <data key="d14">tertiary</data>
+      <data key="d15">1</data>
+      <data key="d16">30</data>
+      <data key="d17">Strada Maggiore</data>
+      <data key="d18">True</data>
+      <data key="d19">False</data>
+      <data key="d20">114.60901346567539</data>
+      <data key="d21">LINESTRING (11.3464552 44.4942091, 11.3464928 44.4941803, 11.3465444 44.4941483, 11.3465961 44.4941241, 11.3466136 44.4941159, 11.346859 44.4940283, 11.3473119 44.4938566, 11.3476299 44.4937381, 11.3477126 44.4937085)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">13.753081615881046</data>
+      <data key="d24">119.2</data>
+      <data key="d25">False</data>
+      <data key="d26">Strada Maggiore</data>
+      <data key="d27">114.61</data>
+      <data key="d28">30.0</data>
+      <data key="d29">13.75</data>
+      <data key="d30">True</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="82550591" target="251152051" id="0">
+      <data key="d13">404729779</data>
+      <data key="d14">tertiary</data>
+      <data key="d15">1</data>
+      <data key="d16">30</data>
+      <data key="d17">Piazza della Mercanzia</data>
+      <data key="d18">True</data>
+      <data key="d19">False</data>
+      <data key="d20">56.30060189449724</data>
+      <data key="d21">LINESTRING (11.3464552 44.4942091, 11.3464758 44.4941573, 11.3464788 44.4941115, 11.3464704 44.4940673, 11.3464537 44.4939744, 11.3464488 44.4939386, 11.3464456 44.4938973, 11.3464408 44.4937063)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">6.7560722273396685</data>
+      <data key="d24">181.2</data>
+      <data key="d25">False</data>
+      <data key="d26">Piazza della Mercanzia</data>
+      <data key="d27">56.3</data>
+      <data key="d28">30.0</data>
+      <data key="d29">6.76</data>
+      <data key="d30">True</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="82550591" target="250762995" id="0">
+      <data key="d13">[1365353296, 82544186, 1310479995]</data>
+      <data key="d14">tertiary</data>
+      <data key="d15">3</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Francesco Rizzoli</data>
+      <data key="d18">False</data>
+      <data key="d19">True</data>
+      <data key="d20">87.9380905219673</data>
+      <data key="d21">LINESTRING (11.3464552 44.4942091, 11.3464274 44.4942313, 11.346395 44.4942486, 11.3463102 44.4942619, 11.3462692 44.4942683, 11.3459822 44.4943139, 11.3454396 44.4944032, 11.345394 44.4944107)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">10.552570862636076</data>
+      <data key="d24">284.9</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Francesco Rizzoli</data>
+      <data key="d27">87.94</data>
+      <data key="d28">30.0</data>
+      <data key="d29">10.55</data>
+      <data key="d30">False</data>
+      <data key="d31">3</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="82550595" target="251845110" id="0">
+      <data key="d13">[95408281, 363501340]</data>
+      <data key="d14">tertiary</data>
+      <data key="d15">2</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Luigi Carlo Farini</data>
+      <data key="d18">True</data>
+      <data key="d19">False</data>
+      <data key="d20">185.1830354215253</data>
+      <data key="d21">LINESTRING (11.3464661 44.4914668, 11.346283 44.4914656, 11.3462336 44.4914659, 11.3458863 44.4914677, 11.345749 44.4914662, 11.3455031 44.4914578, 11.3452648 44.4914454, 11.3449609 44.4914274, 11.3442138 44.4913913, 11.3441353 44.4913888)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">22.221964250583035</data>
+      <data key="d24">267.3</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Luigi Carlo Farini</data>
+      <data key="d27">185.18</data>
+      <data key="d28">30.0</data>
+      <data key="d29">22.22</data>
+      <data key="d30">True</data>
+      <data key="d31">2</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="245980310" target="250704267" id="0">
+      <data key="d13">1413457133</data>
+      <data key="d14">residential</data>
+      <data key="d15">1</data>
+      <data key="d16">30</data>
+      <data key="d17">Via delle Belle Arti</data>
+      <data key="d18">True</data>
+      <data key="d19">False</data>
+      <data key="d20">47.31507847307127</data>
+      <data key="d21">LINESTRING (11.3490524 44.4976461, 11.3485658 44.4975562, 11.3484749 44.4975394)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">5.677809416768552</data>
+      <data key="d24">255.5</data>
+      <data key="d25">False</data>
+      <data key="d26">Via delle Belle Arti</data>
+      <data key="d27">47.32</data>
+      <data key="d28">30.0</data>
+      <data key="d29">5.68</data>
+      <data key="d30">True</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="250704251" target="250763748" id="0">
+      <data key="d13">23189427</data>
+      <data key="d14">residential</data>
+      <data key="d15">1</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Guido Reni</data>
+      <data key="d18">True</data>
+      <data key="d19">False</data>
+      <data key="d20">57.736514601414</data>
+      <data key="d21">LINESTRING (11.3508053 44.494268, 11.3507519 44.4940947, 11.3507081 44.4939424, 11.3506924 44.4938961, 11.3506547 44.4938097, 11.3506345 44.4937637)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">6.92838175216968</data>
+      <data key="d24">193.6</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Guido Reni</data>
+      <data key="d27">57.74</data>
+      <data key="d28">30.0</data>
+      <data key="d29">6.93</data>
+      <data key="d30">True</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="250704251" target="334390576" id="0">
+      <data key="d13">455333847</data>
+      <data key="d33">yes</data>
+      <data key="d14">tertiary</data>
+      <data key="d15">1</data>
+      <data key="d16">30</data>
+      <data key="d17">Via San Vitale</data>
+      <data key="d18">True</data>
+      <data key="d19">False</data>
+      <data key="d20">69.42255316223073</data>
+      <data key="d21">LINESTRING (11.3508053 44.494268, 11.3503682 44.4943262, 11.3499433 44.494376)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">8.330706379467687</data>
+      <data key="d24">280.0</data>
+      <data key="d25">False</data>
+      <data key="d26">Via San Vitale</data>
+      <data key="d27">69.42</data>
+      <data key="d28">30.0</data>
+      <data key="d29">8.33</data>
+      <data key="d30">True</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="250704262" target="33344145" id="0">
+      <data key="d13">1292447309</data>
+      <data key="d14">residential</data>
+      <data key="d16">30</data>
+      <data key="d17">Via del Guasto</data>
+      <data key="d18">False</data>
+      <data key="d19">True</data>
+      <data key="d20">71.94260793989925</data>
+      <data key="d21">LINESTRING (11.350527 44.4970505, 11.3505052 44.4971675, 11.3504522 44.4974517, 11.3504022 44.4976476, 11.3503918 44.4976901)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">8.63311295278791</data>
+      <data key="d24">351.4</data>
+      <data key="d25">False</data>
+      <data key="d26">Via del Guasto</data>
+      <data key="d27">71.94</data>
+      <data key="d28">30.0</data>
+      <data key="d29">8.63</data>
+      <data key="d30">False</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="250704267" target="252170910" id="0">
+      <data key="d13">152026706</data>
+      <data key="d14">residential</data>
+      <data key="d16">30</data>
+      <data key="d17">Via delle Belle Arti</data>
+      <data key="d18">True</data>
+      <data key="d19">False</data>
+      <data key="d20">35.27145162695075</data>
+      <data key="d22">30.0</data>
+      <data key="d23">4.23257419523409</data>
+      <data key="d24">253.6</data>
+      <data key="d25">False</data>
+      <data key="d26">Via delle Belle Arti</data>
+      <data key="d27">35.27</data>
+      <data key="d28">30.0</data>
+      <data key="d29">4.23</data>
+      <data key="d30">True</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="250704269" target="361203701" id="0">
+      <data key="d13">32210267</data>
+      <data key="d14">residential</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Mentana</data>
+      <data key="d18">True</data>
+      <data key="d19">False</data>
+      <data key="d20">25.901831065131965</data>
+      <data key="d22">30.0</data>
+      <data key="d23">3.108219727815836</data>
+      <data key="d24">4.2</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Mentana</data>
+      <data key="d27">25.9</data>
+      <data key="d28">30.0</data>
+      <data key="d29">3.11</data>
+      <data key="d30">True</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="250704273" target="361558536" id="0">
+      <data key="d13">23189266</data>
+      <data key="d14">residential</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Guglielmo Oberdan</data>
+      <data key="d18">True</data>
+      <data key="d19">False</data>
+      <data key="d20">56.27764310278293</data>
+      <data key="d21">LINESTRING (11.3463651 44.4985905, 11.3463516 44.4984827, 11.346333 44.4983344, 11.3462847 44.4980878)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">6.753317172333952</data>
+      <data key="d24">186.5</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Guglielmo Oberdan</data>
+      <data key="d27">56.28</data>
+      <data key="d28">30.0</data>
+      <data key="d29">6.75</data>
+      <data key="d30">True</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="250704278" target="250704269" id="0">
+      <data key="d13">23218805</data>
+      <data key="d14">residential</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Mentana</data>
+      <data key="d18">True</data>
+      <data key="d19">False</data>
+      <data key="d20">68.25170121267537</data>
+      <data key="d22">30.0</data>
+      <data key="d23">8.190204145521045</data>
+      <data key="d24">28.0</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Mentana</data>
+      <data key="d27">68.25</data>
+      <data key="d28">30.0</data>
+      <data key="d29">8.19</data>
+      <data key="d30">True</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="250704278" target="252170912" id="0">
+      <data key="d13">23189293</data>
+      <data key="d14">residential</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Marsala</data>
+      <data key="d18">True</data>
+      <data key="d19">False</data>
+      <data key="d20">117.50678813327497</data>
+      <data key="d21">LINESTRING (11.3471837 44.4968573, 11.3473535 44.4967944, 11.3477123 44.4966659, 11.3482945 44.4964605, 11.348497 44.4963697)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">14.100814575992995</data>
+      <data key="d24">117.5</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Marsala</data>
+      <data key="d27">117.51</data>
+      <data key="d28">30.0</data>
+      <data key="d29">14.1</data>
+      <data key="d30">True</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="250704281" target="2464898339" id="0">
+      <data key="d13">32210009</data>
+      <data key="d14">residential</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Zamboni</data>
+      <data key="d18">True</data>
+      <data key="d19">False</data>
+      <data key="d20">73.27782355306384</data>
+      <data key="d21">LINESTRING (11.3495872 44.4958487, 11.3496541 44.4958752, 11.3501639 44.4960685, 11.3502844 44.4961148, 11.3503347 44.4961362, 11.3503591 44.4961466, 11.3504001 44.4961617)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">8.79333882636766</data>
+      <data key="d24">61.6</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Zamboni</data>
+      <data key="d27">73.28</data>
+      <data key="d28">30.0</data>
+      <data key="d29">8.79</data>
+      <data key="d30">True</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="250734621" target="368291653" id="0">
+      <data key="d13">23253102</data>
+      <data key="d14">tertiary</data>
+      <data key="d15">4</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Guglielmo Marconi</data>
+      <data key="d18">False</data>
+      <data key="d19">False</data>
+      <data key="d20">76.32935868186914</data>
+      <data key="d21">LINESTRING (11.3370254 44.4958254, 11.3371033 44.4959872, 11.3371189 44.4960216, 11.3371709 44.4961365, 11.337331 44.4964763)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">9.159523041824297</data>
+      <data key="d24">18.5</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Guglielmo Marconi</data>
+      <data key="d27">76.33</data>
+      <data key="d28">30.0</data>
+      <data key="d29">9.16</data>
+      <data key="d30">False</data>
+      <data key="d31">4</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="250734621" target="3368102959" id="0">
+      <data key="d13">[455371482, 1329637589]</data>
+      <data key="d14">tertiary</data>
+      <data key="d15">2</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Ugo Bassi</data>
+      <data key="d18">False</data>
+      <data key="d19">True</data>
+      <data key="d20">56.873578877145746</data>
+      <data key="d21">LINESTRING (11.3370254 44.4958254, 11.3370687 44.4958125, 11.3371292 44.4957933, 11.3371944 44.4957711, 11.337292 44.4957378, 11.3373331 44.495725, 11.3373746 44.4957135, 11.337425 44.495702, 11.3374769 44.4956925, 11.3375368 44.4956829, 11.3376998 44.4956597)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">6.82482946525749</data>
+      <data key="d24">109.0</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Ugo Bassi</data>
+      <data key="d27">56.87</data>
+      <data key="d28">30.0</data>
+      <data key="d29">6.82</data>
+      <data key="d30">False</data>
+      <data key="d31">2</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="250735045" target="251894262" id="0">
+      <data key="d13">23271717</data>
+      <data key="d14">tertiary</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Barberia</data>
+      <data key="d18">True</data>
+      <data key="d19">False</data>
+      <data key="d20">22.234314719606942</data>
+      <data key="d21">LINESTRING (11.3401353 44.4913228, 11.3399549 44.4913479, 11.3398699 44.4913805)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">2.668117766352833</data>
+      <data key="d24">286.9</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Barberia</data>
+      <data key="d27">22.23</data>
+      <data key="d28">30.0</data>
+      <data key="d29">2.67</data>
+      <data key="d30">True</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="250762995" target="252169103" id="0">
+      <data key="d13">[32479333, 435019924, 453786037, 1462072666, 619534527]</data>
+      <data key="d14">tertiary</data>
+      <data key="d15">2</data>
+      <data key="d16">30</data>
+      <data key="d17">['Via Francesco Rizzoli', 'Via Ugo Bassi']</data>
+      <data key="d18">False</data>
+      <data key="d19">True</data>
+      <data key="d20">357.89163358930335</data>
+      <data key="d21">LINESTRING (11.345394 44.4944107, 11.3453865 44.4944119, 11.3453146 44.4944231, 11.3451054 44.4944579, 11.3450067 44.4944744, 11.344767 44.4945114, 11.3442447 44.494593, 11.344085 44.4946187, 11.3439286 44.4946442, 11.3436235 44.4946958, 11.343436 44.4947274, 11.3428876 44.494825, 11.3427016 44.4948584, 11.3425884 44.4948808, 11.3424593 44.4949039, 11.3424131 44.4949112, 11.342332 44.4949233, 11.3422512 44.4949365, 11.3421576 44.4949538, 11.3417629 44.4950268, 11.3412591 44.4951155, 11.341062 44.4951493, 11.3410057 44.4951582)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">42.946996030716406</data>
+      <data key="d24">283.4</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Francesco Rizzoli|Via Ugo Bassi</data>
+      <data key="d27">357.89</data>
+      <data key="d28">30.0</data>
+      <data key="d29">42.95</data>
+      <data key="d30">False</data>
+      <data key="d31">2</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="250762995" target="82550591" id="0">
+      <data key="d13">[1365353296, 82544186, 1310479995]</data>
+      <data key="d14">tertiary</data>
+      <data key="d15">3</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Francesco Rizzoli</data>
+      <data key="d18">False</data>
+      <data key="d19">False</data>
+      <data key="d20">87.9380905219673</data>
+      <data key="d21">LINESTRING (11.345394 44.4944107, 11.3454396 44.4944032, 11.3459822 44.4943139, 11.3462692 44.4942683, 11.3463102 44.4942619, 11.346395 44.4942486, 11.3464274 44.4942313, 11.3464552 44.4942091)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">10.552570862636076</data>
+      <data key="d24">104.9</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Francesco Rizzoli</data>
+      <data key="d27">87.94</data>
+      <data key="d28">30.0</data>
+      <data key="d29">10.55</data>
+      <data key="d30">False</data>
+      <data key="d31">3</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="250763103" target="250704278" id="0">
+      <data key="d13">23189293</data>
+      <data key="d14">residential</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Marsala</data>
+      <data key="d18">True</data>
+      <data key="d19">False</data>
+      <data key="d20">94.19749216061777</data>
+      <data key="d21">LINESTRING (11.3460865 44.4971685, 11.3461356 44.4971609, 11.3465835 44.4970726, 11.3466174 44.4970656, 11.3466954 44.4970419, 11.3471837 44.4968573)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">11.303699059274134</data>
+      <data key="d24">111.7</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Marsala</data>
+      <data key="d27">94.2</data>
+      <data key="d28">30.0</data>
+      <data key="d29">11.3</data>
+      <data key="d30">True</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="250763103" target="344155586" id="0">
+      <data key="d13">[32241968, 893144097]</data>
+      <data key="d14">residential</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Guglielmo Oberdan</data>
+      <data key="d18">False</data>
+      <data key="d19">False</data>
+      <data key="d20">69.54980188328241</data>
+      <data key="d21">LINESTRING (11.3460865 44.4971685, 11.346006 44.4967374, 11.3460009 44.4967121, 11.3459919 44.496668, 11.3459765 44.4965921, 11.3459677 44.4965488)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">8.34597622599389</data>
+      <data key="d24">187.8</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Guglielmo Oberdan</data>
+      <data key="d27">69.55</data>
+      <data key="d28">30.0</data>
+      <data key="d29">8.35</data>
+      <data key="d30">False</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="250763125" target="361558764" id="0">
+      <data key="d13">23189260</data>
+      <data key="d14">residential</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Piella</data>
+      <data key="d18">True</data>
+      <data key="d19">False</data>
+      <data key="d20">97.24250937208414</data>
+      <data key="d21">LINESTRING (11.3448349 44.4974172, 11.3448473 44.4974405, 11.344931 44.4975976, 11.3449544 44.4976444, 11.3449994 44.4977576, 11.3450296 44.4978479, 11.3450807 44.4980229, 11.3451422 44.4982615)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">11.669101124650098</data>
+      <data key="d24">14.6</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Piella</data>
+      <data key="d27">97.24</data>
+      <data key="d28">30.0</data>
+      <data key="d29">11.67</data>
+      <data key="d30">True</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="250763125" target="250763126" id="0">
+      <data key="d13">455333853</data>
+      <data key="d14">residential</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Marsala</data>
+      <data key="d18">True</data>
+      <data key="d19">False</data>
+      <data key="d20">34.65393746039056</data>
+      <data key="d21">LINESTRING (11.3448349 44.4974172, 11.3448562 44.4974134, 11.3452602 44.4973458)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">4.158472495246867</data>
+      <data key="d24">103.2</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Marsala</data>
+      <data key="d27">34.65</data>
+      <data key="d28">30.0</data>
+      <data key="d29">4.16</data>
+      <data key="d30">True</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="250763126" target="1622342741" id="0">
+      <data key="d13">32241874</data>
+      <data key="d14">residential</data>
+      <data key="d15">1</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Albiroli</data>
+      <data key="d18">True</data>
+      <data key="d19">False</data>
+      <data key="d20">71.65051310000028</data>
+      <data key="d21">LINESTRING (11.3452602 44.4973458, 11.3452302 44.4972239, 11.3451692 44.4969921, 11.3451484 44.4969086, 11.3450967 44.4967509, 11.3450846 44.4967139)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">8.598061572000034</data>
+      <data key="d24">191.2</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Albiroli</data>
+      <data key="d27">71.65</data>
+      <data key="d28">30.0</data>
+      <data key="d29">8.6</data>
+      <data key="d30">True</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="250763126" target="250763103" id="0">
+      <data key="d13">455333853</data>
+      <data key="d14">residential</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Marsala</data>
+      <data key="d18">True</data>
+      <data key="d19">False</data>
+      <data key="d20">68.51598031454931</data>
+      <data key="d21">LINESTRING (11.3452602 44.4973458, 11.3453028 44.4973422, 11.3453458 44.4973354, 11.3455955 44.4972839, 11.3460404 44.4971783, 11.3460865 44.4971685)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">8.221917637745918</data>
+      <data key="d24">106.7</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Marsala</data>
+      <data key="d27">68.52</data>
+      <data key="d28">30.0</data>
+      <data key="d29">8.22</data>
+      <data key="d30">True</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="250763181" target="401125887" id="0">
+      <data key="d13">[1226454897, 32479262]</data>
+      <data key="d14">residential</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Galliera</data>
+      <data key="d18">False</data>
+      <data key="d19">False</data>
+      <data key="d20">30.608455561538065</data>
+      <data key="d15">2</data>
+      <data key="d21">LINESTRING (11.3422581 44.4988272, 11.3422516 44.4988028, 11.3422333 44.4987337, 11.342183 44.4985572)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">3.673014667384568</data>
+      <data key="d24">191.2</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Galliera</data>
+      <data key="d27">30.61</data>
+      <data key="d28">30.0</data>
+      <data key="d29">3.67</data>
+      <data key="d30">False</data>
+      <data key="d31">2</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="250763182" target="250763184" id="0">
+      <data key="d13">34559292</data>
+      <data key="d14">residential</data>
+      <data key="d15">1</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Galliera</data>
+      <data key="d18">True</data>
+      <data key="d19">False</data>
+      <data key="d20">128.07064904678072</data>
+      <data key="d21">LINESTRING (11.3419593 44.4977388, 11.3417518 44.4971623, 11.3417371 44.4970999, 11.3416351 44.496612)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">15.368477885613688</data>
+      <data key="d24">191.6</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Galliera</data>
+      <data key="d27">128.07</data>
+      <data key="d28">30.0</data>
+      <data key="d29">15.37</data>
+      <data key="d30">True</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="250763182" target="401131065" id="0">
+      <data key="d13">1458721354</data>
+      <data key="d14">residential</data>
+      <data key="d15">1</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Volturno</data>
+      <data key="d18">True</data>
+      <data key="d19">False</data>
+      <data key="d20">45.244232846581596</data>
+      <data key="d21">LINESTRING (11.3419593 44.4977388, 11.342009 44.4977323, 11.3420389 44.4977292, 11.3420536 44.4977277, 11.3425219 44.4976716)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">5.429307941589792</data>
+      <data key="d24">99.5</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Volturno</data>
+      <data key="d27">45.24</data>
+      <data key="d28">30.0</data>
+      <data key="d29">5.43</data>
+      <data key="d30">True</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="250763184" target="13410468708" id="0">
+      <data key="d13">34560140</data>
+      <data key="d14">residential</data>
+      <data key="d15">1</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Parigi</data>
+      <data key="d18">True</data>
+      <data key="d19">False</data>
+      <data key="d20">190.02767215569193</data>
+      <data key="d21">LINESTRING (11.3416351 44.496612, 11.3415758 44.4965723, 11.3415132 44.4965531, 11.3413008 44.4965606, 11.341203 44.4965591, 11.3411136 44.4965582, 11.3410453 44.4965563, 11.3409744 44.496564, 11.3408815 44.4965798, 11.3407262 44.496643, 11.3406229 44.4966781, 11.340331 44.4967281, 11.3402976 44.4967342, 11.3398907 44.4968047, 11.3394393 44.4969331, 11.3393725 44.4969623)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">22.803320658683035</data>
+      <data key="d24">282.2</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Parigi</data>
+      <data key="d27">190.03</data>
+      <data key="d28">30.0</data>
+      <data key="d29">22.8</data>
+      <data key="d30">True</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="250763184" target="346098382" id="0">
+      <data key="d13">[148843978, 1462039839]</data>
+      <data key="d14">residential</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Alessandro Manzoni</data>
+      <data key="d18">True</data>
+      <data key="d19">False</data>
+      <data key="d20">112.52955510291564</data>
+      <data key="d21">LINESTRING (11.3416351 44.496612, 11.3417177 44.496599, 11.3417373 44.4965943, 11.3421 44.4965285, 11.3425351 44.4964343, 11.3428526 44.4963507, 11.34287 44.4963461, 11.3428924 44.4963411, 11.3429288 44.4963329, 11.3429701 44.4963267, 11.3429933 44.4963232)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">13.503546612349878</data>
+      <data key="d24">106.6</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Alessandro Manzoni</data>
+      <data key="d27">112.53</data>
+      <data key="d28">30.0</data>
+      <data key="d29">13.5</data>
+      <data key="d30">True</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="250763748" target="250763750" id="0">
+      <data key="d13">23189427</data>
+      <data key="d14">residential</data>
+      <data key="d15">1</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Guido Reni</data>
+      <data key="d18">True</data>
+      <data key="d19">False</data>
+      <data key="d20">114.697181465021</data>
+      <data key="d21">LINESTRING (11.3506345 44.4937637, 11.3506085 44.4937125, 11.3505809 44.4936663, 11.3504741 44.4935181, 11.3503705 44.4933857, 11.3502465 44.4932377, 11.3502162 44.4931994, 11.3501902 44.4931535, 11.3500574 44.4928242)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">13.76366177580252</data>
+      <data key="d24">203.7</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Guido Reni</data>
+      <data key="d27">114.7</data>
+      <data key="d28">30.0</data>
+      <data key="d29">13.76</data>
+      <data key="d30">True</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="250763748" target="356325982" id="0">
+      <data key="d13">31826010</data>
+      <data key="d14">residential</data>
+      <data key="d16">30</data>
+      <data key="d17">Vicolo Fantuzzi</data>
+      <data key="d18">True</data>
+      <data key="d19">False</data>
+      <data key="d20">58.11452407961227</data>
+      <data key="d21">LINESTRING (11.3506345 44.4937637, 11.3504739 44.4938099, 11.3504318 44.4938188, 11.3501368 44.4938499, 11.3499204 44.4938647)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">6.973742889553473</data>
+      <data key="d24">281.2</data>
+      <data key="d25">False</data>
+      <data key="d26">Vicolo Fantuzzi</data>
+      <data key="d27">58.11</data>
+      <data key="d28">30.0</data>
+      <data key="d29">6.97</data>
+      <data key="d30">True</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="251152051" target="250762995" id="0">
+      <data key="d13">[23218488, 23218487]</data>
+      <data key="d14">residential</data>
+      <data key="d16">30</data>
+      <data key="d17">['Via Caprarie', 'Via Calzolerie']</data>
+      <data key="d18">True</data>
+      <data key="d19">False</data>
+      <data key="d20">157.08795528675785</data>
+      <data key="d21">LINESTRING (11.3464408 44.4937063, 11.3463668 44.493712, 11.3462606 44.4937271, 11.3461301 44.493745, 11.3452698 44.4938777, 11.3452489 44.4938868, 11.345232 44.4938978, 11.3452351 44.4939201, 11.345253 44.4939735, 11.3453064 44.4941324, 11.3453617 44.49431, 11.3453828 44.4943756, 11.345394 44.4944107)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">18.85055463441094</data>
+      <data key="d24">313.3</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Caprarie|Via Calzolerie</data>
+      <data key="d27">157.09</data>
+      <data key="d28">30.0</data>
+      <data key="d29">18.85</data>
+      <data key="d30">True</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="251152051" target="280145669" id="0">
+      <data key="d13">[1217721982, 148845127]</data>
+      <data key="d14">tertiary</data>
+      <data key="d15">1</data>
+      <data key="d16">30</data>
+      <data key="d17">['Piazza della Mercanzia', 'Via Castiglione']</data>
+      <data key="d18">True</data>
+      <data key="d19">False</data>
+      <data key="d20">178.1170632060096</data>
+      <data key="d21">LINESTRING (11.3464408 44.4937063, 11.3464375 44.4936274, 11.3464362 44.4935973, 11.3464341 44.4933791, 11.3464191 44.4931556, 11.3463903 44.4929685, 11.3463639 44.4927595, 11.3463396 44.4925836, 11.3463297 44.4924065, 11.3463376 44.4922923, 11.3463521 44.4921915, 11.3463692 44.4921093)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">21.37404758472115</data>
+      <data key="d24">181.8</data>
+      <data key="d25">False</data>
+      <data key="d26">Piazza della Mercanzia|Via Castiglione</data>
+      <data key="d27">178.12</data>
+      <data key="d28">30.0</data>
+      <data key="d29">21.37</data>
+      <data key="d30">True</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="251844784" target="3164444347" id="0">
+      <data key="d13">23271660</data>
+      <data key="d14">residential</data>
+      <data key="d15">2</data>
+      <data key="d16">30</data>
+      <data key="d17">Piazza San Michele</data>
+      <data key="d18">False</data>
+      <data key="d19">True</data>
+      <data key="d20">35.94648428902282</data>
+      <data key="d21">LINESTRING (11.3492674 44.4931223, 11.3493042 44.4931711, 11.3494614 44.4933769, 11.3494888 44.4934041)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">4.3135781146827386</data>
+      <data key="d24">29.3</data>
+      <data key="d25">False</data>
+      <data key="d26">Piazza San Michele</data>
+      <data key="d27">35.95</data>
+      <data key="d28">30.0</data>
+      <data key="d29">4.31</data>
+      <data key="d30">False</data>
+      <data key="d31">2</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="251844784" target="250763750" id="0">
+      <data key="d13">1424190006</data>
+      <data key="d14">tertiary</data>
+      <data key="d15">1</data>
+      <data key="d16">30</data>
+      <data key="d17">Strada Maggiore</data>
+      <data key="d18">True</data>
+      <data key="d19">False</data>
+      <data key="d20">70.8894748293384</data>
+      <data key="d21">LINESTRING (11.3492674 44.4931223, 11.349528 44.493024, 11.3498587 44.4928992, 11.3500574 44.4928242)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">8.506736979520609</data>
+      <data key="d24">117.9</data>
+      <data key="d25">False</data>
+      <data key="d26">Strada Maggiore</data>
+      <data key="d27">70.89</data>
+      <data key="d28">30.0</data>
+      <data key="d29">8.51</data>
+      <data key="d30">True</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="251844955" target="252171070" id="0">
+      <data key="d13">238688596</data>
+      <data key="d14">tertiary</data>
+      <data key="d15">1</data>
+      <data key="d16">30</data>
+      <data key="d17">Via San Vitale</data>
+      <data key="d18">False</data>
+      <data key="d19">False</data>
+      <data key="d20">81.94602955340719</data>
+      <data key="d21">LINESTRING (11.3492182 44.4944438, 11.3484511 44.4944794, 11.3481872 44.4944912)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">9.833523546408863</data>
+      <data key="d24">273.7</data>
+      <data key="d25">False</data>
+      <data key="d26">Via San Vitale</data>
+      <data key="d27">81.95</data>
+      <data key="d28">30.0</data>
+      <data key="d29">9.83</data>
+      <data key="d30">False</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="251844955" target="250704281" id="0">
+      <data key="d13">[1228467736, 455333851, 897095372]</data>
+      <data key="d14">residential</data>
+      <data key="d16">30</data>
+      <data key="d17">['Via Benedetto XIV', 'Via Zamboni']</data>
+      <data key="d18">True</data>
+      <data key="d19">False</data>
+      <data key="d20">200.01829028185375</data>
+      <data key="d21">LINESTRING (11.3492182 44.4944438, 11.3492198 44.4944848, 11.3492268 44.4947447, 11.3491902 44.4949814, 11.3491028 44.4951697, 11.3490836 44.4951953, 11.3489681 44.4953493, 11.3488821 44.4954609, 11.3488367 44.4955248, 11.3488138 44.4955534, 11.349368 44.4957629, 11.3495872 44.4958487)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">24.00219483382245</data>
+      <data key="d24">10.6</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Benedetto XIV|Via Zamboni</data>
+      <data key="d27">200.02</data>
+      <data key="d28">30.0</data>
+      <data key="d29">24.0</data>
+      <data key="d30">True</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="251845110" target="251845681" id="0">
+      <data key="d13">132262793</data>
+      <data key="d14">tertiary</data>
+      <data key="d15">2</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Luigi Carlo Farini</data>
+      <data key="d18">True</data>
+      <data key="d19">False</data>
+      <data key="d20">36.3431251517739</data>
+      <data key="d22">30.0</data>
+      <data key="d23">4.361175018212868</data>
+      <data key="d24">266.3</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Luigi Carlo Farini</data>
+      <data key="d27">36.34</data>
+      <data key="d28">30.0</data>
+      <data key="d29">4.36</data>
+      <data key="d30">True</data>
+      <data key="d31">2</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="251845163" target="250735045" id="0">
+      <data key="d13">23271710</data>
+      <data key="d14">tertiary</data>
+      <data key="d15">1</data>
+      <data key="d16">30</data>
+      <data key="d17">Via de' Carbonesi</data>
+      <data key="d18">True</data>
+      <data key="d19">False</data>
+      <data key="d20">127.59068220264895</data>
+      <data key="d21">LINESTRING (11.3417409 44.4912881, 11.3416447 44.4912868, 11.3411608 44.4912804, 11.3408185 44.4912791, 11.3405463 44.491293, 11.3401985 44.4913184, 11.3401353 44.4913228)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">15.310881864317873</data>
+      <data key="d24">271.7</data>
+      <data key="d25">False</data>
+      <data key="d26">Via de' Carbonesi</data>
+      <data key="d27">127.59</data>
+      <data key="d28">30.0</data>
+      <data key="d29">15.31</data>
+      <data key="d30">True</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="251845163" target="3750458323" id="0">
+      <data key="d13">33489760</data>
+      <data key="d14">tertiary</data>
+      <data key="d15">2</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Luigi Carlo Farini</data>
+      <data key="d18">True</data>
+      <data key="d19">False</data>
+      <data key="d20">94.39893879902209</data>
+      <data key="d21">LINESTRING (11.3417409 44.4912881, 11.3418572 44.4912915, 11.3422533 44.4913032, 11.3427956 44.491331, 11.3429288 44.4913378)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">11.32787265588265</data>
+      <data key="d24">86.6</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Luigi Carlo Farini</data>
+      <data key="d27">94.4</data>
+      <data key="d28">30.0</data>
+      <data key="d29">11.33</data>
+      <data key="d30">True</data>
+      <data key="d31">2</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="251845188" target="386231223" id="0">
+      <data key="d13">33758430</data>
+      <data key="d14">residential</data>
+      <data key="d16">30</data>
+      <data key="d17">Vicolo Gangaiolo</data>
+      <data key="d18">True</data>
+      <data key="d19">False</data>
+      <data key="d20">49.71963591925334</data>
+      <data key="d21">LINESTRING (11.3390125 44.4915727, 11.3390437 44.4916363, 11.3390708 44.4916914, 11.3390853 44.4917322, 11.339103 44.4917848, 11.3391305 44.4918518, 11.3391569 44.491916, 11.3391751 44.491954, 11.3391807 44.4919789, 11.3391766 44.4920018)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">5.966356310310402</data>
+      <data key="d24">15.3</data>
+      <data key="d25">False</data>
+      <data key="d26">Vicolo Gangaiolo</data>
+      <data key="d27">49.72</data>
+      <data key="d28">30.0</data>
+      <data key="d29">5.97</data>
+      <data key="d30">True</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="251845188" target="251845191" id="0">
+      <data key="d13">95408277</data>
+      <data key="d14">tertiary</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Barberia</data>
+      <data key="d18">True</data>
+      <data key="d19">False</data>
+      <data key="d20">111.64028886025838</data>
+      <data key="d21">LINESTRING (11.3390125 44.4915727, 11.3388829 44.4916102, 11.3387299 44.4916598, 11.3386086 44.4917094, 11.3383794 44.4918136, 11.3382313 44.4918872, 11.3379337 44.4920405, 11.3378625 44.4920887, 11.3378522 44.4920987, 11.3378376 44.492113)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">13.396834663231006</data>
+      <data key="d24">302.8</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Barberia</data>
+      <data key="d27">111.64</data>
+      <data key="d28">30.0</data>
+      <data key="d29">13.4</data>
+      <data key="d30">True</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="251893003" target="361581282" id="0">
+      <data key="d13">[23276040, 1187613133, 32242885]</data>
+      <data key="d14">residential</data>
+      <data key="d16">30</data>
+      <data key="d17">['Via San Gervasio', 'Via Giovanni Battista Morgagni', 'Via Maggia']</data>
+      <data key="d18">True</data>
+      <data key="d19">False</data>
+      <data key="d20">149.85510848780962</data>
+      <data key="d21">LINESTRING (11.3389866 44.4981434, 11.3388974 44.4979494, 11.3388842 44.4979208, 11.3387559 44.497642, 11.3387119 44.4975462, 11.3386878 44.4974939, 11.338584 44.4972682, 11.3385737 44.4972515, 11.33856 44.4972416, 11.3385434 44.4972364, 11.3384764 44.4972284, 11.338465 44.4972271, 11.3384168 44.4972217, 11.3383986 44.4972144, 11.3383862 44.4971986, 11.3382731 44.4969546)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">17.982613018537155</data>
+      <data key="d24">203.2</data>
+      <data key="d25">False</data>
+      <data key="d26">Via San Gervasio|Via Giovanni Battista Morgagni|Via Maggia</data>
+      <data key="d27">149.86</data>
+      <data key="d28">30.0</data>
+      <data key="d29">17.98</data>
+      <data key="d30">True</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="251893174" target="365177765" id="0">
+      <data key="d13">23276047</data>
+      <data key="d14">residential</data>
+      <data key="d15">2</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Nazario Sauro</data>
+      <data key="d18">False</data>
+      <data key="d19">True</data>
+      <data key="d20">39.636832194383125</data>
+      <data key="d21">LINESTRING (11.3391183 44.4958227, 11.3391065 44.4957844, 11.3390587 44.4956482, 11.3390387 44.4955913, 11.339011 44.4955077, 11.3390005 44.4954763)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">4.756419863325975</data>
+      <data key="d24">193.6</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Nazario Sauro</data>
+      <data key="d27">39.64</data>
+      <data key="d28">30.0</data>
+      <data key="d29">4.76</data>
+      <data key="d30">False</data>
+      <data key="d31">2</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="251893174" target="251893273" id="0">
+      <data key="d13">23276054</data>
+      <data key="d14">residential</data>
+      <data key="d15">2</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Monte Grappa</data>
+      <data key="d18">False</data>
+      <data key="d19">False</data>
+      <data key="d20">130.2639881298938</data>
+      <data key="d21">LINESTRING (11.3391183 44.4958227, 11.339188 44.4958127, 11.3392374 44.4958084, 11.3393636 44.495799, 11.3398225 44.4957773, 11.3402343 44.4957654, 11.3406846 44.4957487, 11.3407557 44.4957424)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">15.631678575587255</data>
+      <data key="d24">93.9</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Monte Grappa</data>
+      <data key="d27">130.26</data>
+      <data key="d28">30.0</data>
+      <data key="d29">15.63</data>
+      <data key="d30">False</data>
+      <data key="d31">2</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="251893174" target="13410468708" id="0">
+      <data key="d13">33832067</data>
+      <data key="d14">residential</data>
+      <data key="d15">1</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Nazario Sauro</data>
+      <data key="d18">True</data>
+      <data key="d19">False</data>
+      <data key="d20">128.38427296573812</data>
+      <data key="d21">LINESTRING (11.3391183 44.4958227, 11.3391221 44.4958805, 11.3391258 44.4959055, 11.3392164 44.4962839, 11.3393695 44.4969243, 11.3393725 44.4969623)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">15.406112755888575</data>
+      <data key="d24">9.0</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Nazario Sauro</data>
+      <data key="d27">128.38</data>
+      <data key="d28">30.0</data>
+      <data key="d29">15.41</data>
+      <data key="d30">True</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="251893273" target="251893174" id="0">
+      <data key="d13">23276054</data>
+      <data key="d14">residential</data>
+      <data key="d15">2</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Monte Grappa</data>
+      <data key="d18">False</data>
+      <data key="d19">True</data>
+      <data key="d20">130.2639881298938</data>
+      <data key="d21">LINESTRING (11.3407557 44.4957424, 11.3406846 44.4957487, 11.3402343 44.4957654, 11.3398225 44.4957773, 11.3393636 44.495799, 11.3392374 44.4958084, 11.339188 44.4958127, 11.3391183 44.4958227)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">15.631678575587255</data>
+      <data key="d24">273.9</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Monte Grappa</data>
+      <data key="d27">130.26</data>
+      <data key="d28">30.0</data>
+      <data key="d29">15.63</data>
+      <data key="d30">False</data>
+      <data key="d31">2</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="251893842" target="365177765" id="0">
+      <data key="d13">23276104</data>
+      <data key="d14">residential</data>
+      <data key="d15">1</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Cesare Battisti</data>
+      <data key="d18">True</data>
+      <data key="d19">False</data>
+      <data key="d20">152.66375337122122</data>
+      <data key="d21">LINESTRING (11.3386545 44.4941259, 11.3387427 44.494503, 11.3387873 44.4946639, 11.3388781 44.4950436, 11.338956 44.4953183, 11.3389744 44.4953832, 11.3389906 44.495443, 11.3390005 44.4954763)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">18.319650404546547</data>
+      <data key="d24">10.4</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Cesare Battisti</data>
+      <data key="d27">152.66</data>
+      <data key="d28">30.0</data>
+      <data key="d29">18.32</data>
+      <data key="d30">True</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="251893842" target="252169115" id="0">
+      <data key="d13">23296863</data>
+      <data key="d14">residential</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Quattro Novembre</data>
+      <data key="d18">False</data>
+      <data key="d19">False</data>
+      <data key="d20">77.86690095358362</data>
+      <data key="d21">LINESTRING (11.3386545 44.4941259, 11.3387864 44.4941441, 11.3396254 44.4940594)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">9.344028114430035</data>
+      <data key="d24">95.5</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Quattro Novembre</data>
+      <data key="d27">77.87</data>
+      <data key="d28">30.0</data>
+      <data key="d29">9.34</data>
+      <data key="d30">False</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="251893842" target="330886450" id="0">
+      <data key="d13">33759886</data>
+      <data key="d14">residential</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Cesare Battisti</data>
+      <data key="d18">True</data>
+      <data key="d19">False</data>
+      <data key="d20">139.04595501778283</data>
+      <data key="d21">LINESTRING (11.3386545 44.4941259, 11.3384486 44.4935253, 11.33827 44.4929061)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">16.68551460213394</data>
+      <data key="d24">192.7</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Cesare Battisti</data>
+      <data key="d27">139.05</data>
+      <data key="d28">30.0</data>
+      <data key="d29">16.69</data>
+      <data key="d30">True</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="251894262" target="251845188" id="0">
+      <data key="d13">95408277</data>
+      <data key="d14">tertiary</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Barberia</data>
+      <data key="d18">True</data>
+      <data key="d19">False</data>
+      <data key="d20">71.30133661255553</data>
+      <data key="d21">LINESTRING (11.3398699 44.4913805, 11.3397826 44.4914038, 11.339596 44.4914439, 11.3390125 44.4915727)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">8.556160393506664</data>
+      <data key="d24">287.4</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Barberia</data>
+      <data key="d27">71.3</data>
+      <data key="d28">30.0</data>
+      <data key="d29">8.56</data>
+      <data key="d30">True</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="252169103" target="252169518" id="0">
+      <data key="d13">11480268</data>
+      <data key="d14">residential</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Giacomo Venezian</data>
+      <data key="d18">True</data>
+      <data key="d19">False</data>
+      <data key="d20">65.33067592120739</data>
+      <data key="d21">LINESTRING (11.3410057 44.4951582, 11.3410019 44.4951397, 11.340993 44.4950972, 11.3409904 44.4950846, 11.3409777 44.4950234, 11.3409376 44.49483, 11.3408851 44.494577)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">7.839681110544888</data>
+      <data key="d24">188.4</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Giacomo Venezian</data>
+      <data key="d27">65.33</data>
+      <data key="d28">30.0</data>
+      <data key="d29">7.84</data>
+      <data key="d30">True</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="252169103" target="250762995" id="0">
+      <data key="d13">[32479333, 435019924, 453786037, 1462072666, 619534527]</data>
+      <data key="d14">tertiary</data>
+      <data key="d15">2</data>
+      <data key="d16">30</data>
+      <data key="d17">['Via Francesco Rizzoli', 'Via Ugo Bassi']</data>
+      <data key="d18">False</data>
+      <data key="d19">False</data>
+      <data key="d20">357.89163358930347</data>
+      <data key="d21">LINESTRING (11.3410057 44.4951582, 11.341062 44.4951493, 11.3412591 44.4951155, 11.3417629 44.4950268, 11.3421576 44.4949538, 11.3422512 44.4949365, 11.342332 44.4949233, 11.3424131 44.4949112, 11.3424593 44.4949039, 11.3425884 44.4948808, 11.3427016 44.4948584, 11.3428876 44.494825, 11.343436 44.4947274, 11.3436235 44.4946958, 11.3439286 44.4946442, 11.344085 44.4946187, 11.3442447 44.494593, 11.344767 44.4945114, 11.3450067 44.4944744, 11.3451054 44.4944579, 11.3453146 44.4944231, 11.3453865 44.4944119, 11.345394 44.4944107)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">42.94699603071642</data>
+      <data key="d24">103.4</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Francesco Rizzoli|Via Ugo Bassi</data>
+      <data key="d27">357.89</data>
+      <data key="d28">30.0</data>
+      <data key="d29">42.95</data>
+      <data key="d30">False</data>
+      <data key="d31">2</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="252169103" target="252169510" id="0">
+      <data key="d13">974953349</data>
+      <data key="d14">tertiary</data>
+      <data key="d15">2</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Ugo Bassi</data>
+      <data key="d18">False</data>
+      <data key="d19">False</data>
+      <data key="d20">53.56888557367972</data>
+      <data key="d21">LINESTRING (11.3410057 44.4951582, 11.3407294 44.4952043, 11.3405543 44.4952321, 11.3405492 44.4952329, 11.3404552 44.4952484, 11.3403472 44.4952652)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">6.4282662688415675</data>
+      <data key="d24">282.8</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Ugo Bassi</data>
+      <data key="d27">53.57</data>
+      <data key="d28">30.0</data>
+      <data key="d29">6.43</data>
+      <data key="d30">False</data>
+      <data key="d31">2</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="252169115" target="2414314164" id="0">
+      <data key="d13">23296863</data>
+      <data key="d14">residential</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Quattro Novembre</data>
+      <data key="d18">False</data>
+      <data key="d19">False</data>
+      <data key="d20">22.70037100098874</data>
+      <data key="d21">LINESTRING (11.3396254 44.4940594, 11.3398145 44.4940489, 11.3398249 44.4940483, 11.339906 44.4940689)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">2.7240445201186487</data>
+      <data key="d24">87.3</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Quattro Novembre</data>
+      <data key="d27">22.7</data>
+      <data key="d28">30.0</data>
+      <data key="d29">2.72</data>
+      <data key="d30">False</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="252169115" target="251893842" id="0">
+      <data key="d13">23296863</data>
+      <data key="d14">residential</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Quattro Novembre</data>
+      <data key="d18">False</data>
+      <data key="d19">True</data>
+      <data key="d20">77.86690095358362</data>
+      <data key="d21">LINESTRING (11.3396254 44.4940594, 11.3387864 44.4941441, 11.3386545 44.4941259)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">9.344028114430035</data>
+      <data key="d24">275.5</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Quattro Novembre</data>
+      <data key="d27">77.87</data>
+      <data key="d28">30.0</data>
+      <data key="d29">9.34</data>
+      <data key="d30">False</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="252169510" target="365177765" id="0">
+      <data key="d13">205409334</data>
+      <data key="d14">tertiary</data>
+      <data key="d15">2</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Ugo Bassi</data>
+      <data key="d18">False</data>
+      <data key="d19">False</data>
+      <data key="d20">109.3744600421912</data>
+      <data key="d21">LINESTRING (11.3403472 44.4952652, 11.3400664 44.4953095, 11.3395609 44.4953835, 11.3393605 44.4954148, 11.3392305 44.4954361, 11.3391767 44.4954449, 11.3390005 44.4954763)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">13.124935205062945</data>
+      <data key="d24">282.4</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Ugo Bassi</data>
+      <data key="d27">109.37</data>
+      <data key="d28">30.0</data>
+      <data key="d29">13.12</data>
+      <data key="d30">False</data>
+      <data key="d31">2</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="252169510" target="252169103" id="0">
+      <data key="d13">974953349</data>
+      <data key="d14">tertiary</data>
+      <data key="d15">2</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Ugo Bassi</data>
+      <data key="d18">False</data>
+      <data key="d19">True</data>
+      <data key="d20">53.56888557367972</data>
+      <data key="d21">LINESTRING (11.3403472 44.4952652, 11.3404552 44.4952484, 11.3405492 44.4952329, 11.3405543 44.4952321, 11.3407294 44.4952043, 11.3410057 44.4951582)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">6.4282662688415675</data>
+      <data key="d24">102.8</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Ugo Bassi</data>
+      <data key="d27">53.57</data>
+      <data key="d28">30.0</data>
+      <data key="d29">6.43</data>
+      <data key="d30">False</data>
+      <data key="d31">2</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="252169518" target="1620754667" id="0">
+      <data key="d13">11480268</data>
+      <data key="d14">residential</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Giacomo Venezian</data>
+      <data key="d18">True</data>
+      <data key="d19">False</data>
+      <data key="d20">26.2612040861964</data>
+      <data key="d21">LINESTRING (11.3408851 44.494577, 11.3408479 44.4943975, 11.3408411 44.4943648, 11.3408317 44.4943442)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">3.151344490343568</data>
+      <data key="d24">189.3</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Giacomo Venezian</data>
+      <data key="d27">26.26</data>
+      <data key="d28">30.0</data>
+      <data key="d29">3.15</data>
+      <data key="d30">True</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="252169548" target="386243740" id="0">
+      <data key="d13">23296886</data>
+      <data key="d14">residential</data>
+      <data key="d15">1</data>
+      <data key="d16">30</data>
+      <data key="d17">Via della Zecca</data>
+      <data key="d18">True</data>
+      <data key="d19">False</data>
+      <data key="d20">7.10671628767977</data>
+      <data key="d22">30.0</data>
+      <data key="d23">0.8528059545215725</data>
+      <data key="d24">13.3</data>
+      <data key="d25">False</data>
+      <data key="d26">Via della Zecca</data>
+      <data key="d27">7.11</data>
+      <data key="d28">30.0</data>
+      <data key="d29">0.85</data>
+      <data key="d30">True</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="252169548" target="252169518" id="0">
+      <data key="d13">[364872800, 23296893, 364872798]</data>
+      <data key="d14">residential</data>
+      <data key="d16">30</data>
+      <data key="d17">Via dei Terribilia</data>
+      <data key="d18">True</data>
+      <data key="d19">False</data>
+      <data key="d20">59.12330652285337</data>
+      <data key="d34">yes</data>
+      <data key="d21">LINESTRING (11.3401528 44.4946759, 11.3404331 44.4946345, 11.3404863 44.4946266, 11.3408851 44.494577)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">7.094796782742405</data>
+      <data key="d24">100.7</data>
+      <data key="d25">False</data>
+      <data key="d26">Via dei Terribilia</data>
+      <data key="d27">59.12</data>
+      <data key="d28">30.0</data>
+      <data key="d29">7.09</data>
+      <data key="d30">True</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="252169550" target="10979230975" id="0">
+      <data key="d13">33759873</data>
+      <data key="d14">residential</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Quattro Novembre</data>
+      <data key="d18">False</data>
+      <data key="d19">True</data>
+      <data key="d20">2.7314238051372604</data>
+      <data key="d22">30.0</data>
+      <data key="d23">0.32777085661647126</data>
+      <data key="d24">281.0</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Quattro Novembre</data>
+      <data key="d27">2.73</data>
+      <data key="d28">30.0</data>
+      <data key="d29">0.33</data>
+      <data key="d30">False</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="252170907" target="252170912" id="0">
+      <data key="d13">23297041</data>
+      <data key="d14">residential</data>
+      <data key="d16">30</data>
+      <data key="d17">Vicolo de' Facchini</data>
+      <data key="d18">True</data>
+      <data key="d19">False</data>
+      <data key="d20">56.2963401077233</data>
+      <data key="d21">LINESTRING (11.3486675 44.4968611, 11.3486284 44.4967411, 11.3485884 44.4966171, 11.348497 44.4963697)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">6.755560812926796</data>
+      <data key="d24">193.9</data>
+      <data key="d25">False</data>
+      <data key="d26">Vicolo de' Facchini</data>
+      <data key="d27">56.3</data>
+      <data key="d28">30.0</data>
+      <data key="d29">6.76</data>
+      <data key="d30">True</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="252170907" target="252170910" id="0">
+      <data key="d13">32210317</data>
+      <data key="d14">residential</data>
+      <data key="d16">30</data>
+      <data key="d17">Vicolo de' Facchini</data>
+      <data key="d18">False</data>
+      <data key="d19">False</data>
+      <data key="d20">82.61679524632137</data>
+      <data key="d21">LINESTRING (11.3486675 44.4968611, 11.3485125 44.4969764, 11.3483457 44.4970951, 11.3481308 44.4973465, 11.3480967 44.4974103, 11.3480483 44.4974498)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">9.914015429558566</data>
+      <data key="d24">323.1</data>
+      <data key="d25">False</data>
+      <data key="d26">Vicolo de' Facchini</data>
+      <data key="d27">82.62</data>
+      <data key="d28">30.0</data>
+      <data key="d29">9.91</data>
+      <data key="d30">False</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="252170907" target="1648583146" id="0">
+      <data key="d13">32210317</data>
+      <data key="d14">residential</data>
+      <data key="d16">30</data>
+      <data key="d17">Vicolo de' Facchini</data>
+      <data key="d18">False</data>
+      <data key="d19">True</data>
+      <data key="d20">18.33492162090235</data>
+      <data key="d21">LINESTRING (11.3486675 44.4968611, 11.3487443 44.4968044, 11.3488329 44.496746)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">2.2001905945082822</data>
+      <data key="d24">134.3</data>
+      <data key="d25">False</data>
+      <data key="d26">Vicolo de' Facchini</data>
+      <data key="d27">18.33</data>
+      <data key="d28">30.0</data>
+      <data key="d29">2.2</data>
+      <data key="d30">False</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="252170910" target="250704269" id="0">
+      <data key="d13">152026706</data>
+      <data key="d14">residential</data>
+      <data key="d16">30</data>
+      <data key="d17">Via delle Belle Arti</data>
+      <data key="d18">True</data>
+      <data key="d19">False</data>
+      <data key="d20">36.93285729908096</data>
+      <data key="d22">30.0</data>
+      <data key="d23">4.431942875889716</data>
+      <data key="d24">261.2</data>
+      <data key="d25">False</data>
+      <data key="d26">Via delle Belle Arti</data>
+      <data key="d27">36.93</data>
+      <data key="d28">30.0</data>
+      <data key="d29">4.43</data>
+      <data key="d30">True</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="252170910" target="252170907" id="0">
+      <data key="d13">32210317</data>
+      <data key="d14">residential</data>
+      <data key="d16">30</data>
+      <data key="d17">Vicolo de' Facchini</data>
+      <data key="d18">False</data>
+      <data key="d19">True</data>
+      <data key="d20">82.61679524632137</data>
+      <data key="d21">LINESTRING (11.3480483 44.4974498, 11.3480967 44.4974103, 11.3481308 44.4973465, 11.3483457 44.4970951, 11.3485125 44.4969764, 11.3486675 44.4968611)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">9.914015429558566</data>
+      <data key="d24">143.1</data>
+      <data key="d25">False</data>
+      <data key="d26">Vicolo de' Facchini</data>
+      <data key="d27">82.62</data>
+      <data key="d28">30.0</data>
+      <data key="d29">9.91</data>
+      <data key="d30">False</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="252170912" target="250704281" id="0">
+      <data key="d13">1371158207</data>
+      <data key="d14">residential</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Marsala</data>
+      <data key="d18">True</data>
+      <data key="d19">False</data>
+      <data key="d20">104.76166672765795</data>
+      <data key="d21">LINESTRING (11.348497 44.4963697, 11.3485729 44.4963365, 11.3492291 44.4960746, 11.349444 44.4959582, 11.3495427 44.4958856, 11.3495631 44.495869, 11.3495872 44.4958487)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">12.571400007318955</data>
+      <data key="d24">123.8</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Marsala</data>
+      <data key="d27">104.76</data>
+      <data key="d28">30.0</data>
+      <data key="d29">12.57</data>
+      <data key="d30">True</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="252171070" target="963078603" id="0">
+      <data key="d13">23297057</data>
+      <data key="d14">living_street</data>
+      <data key="d16">10</data>
+      <data key="d17">Via Castel Tialto</data>
+      <data key="d18">True</data>
+      <data key="d19">False</data>
+      <data key="d20">95.53880626918266</data>
+      <data key="d21">LINESTRING (11.3481872 44.4944912, 11.3481838 44.4944674, 11.3481742 44.4944009, 11.3481119 44.4942672, 11.3480116 44.4941156, 11.3478635 44.4938986, 11.3478067 44.4938331, 11.3477126 44.4937085)</data>
+      <data key="d22">10.0</data>
+      <data key="d23">34.39397025690575</data>
+      <data key="d24">203.4</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Castel Tialto</data>
+      <data key="d27">95.54</data>
+      <data key="d28">10.0</data>
+      <data key="d29">34.39</data>
+      <data key="d30">True</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="252171070" target="5840668762" id="0">
+      <data key="d13">238688596</data>
+      <data key="d14">tertiary</data>
+      <data key="d15">1</data>
+      <data key="d16">30</data>
+      <data key="d17">Via San Vitale</data>
+      <data key="d18">False</data>
+      <data key="d19">False</data>
+      <data key="d20">90.49107513675894</data>
+      <data key="d21">LINESTRING (11.3481872 44.4944912, 11.3479755 44.4944884, 11.3473491 44.494469, 11.3471073 44.4944596, 11.3470649 44.494458, 11.3470474 44.4944573)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">10.858929016411073</data>
+      <data key="d24">267.6</data>
+      <data key="d25">False</data>
+      <data key="d26">Via San Vitale</data>
+      <data key="d27">90.49</data>
+      <data key="d28">30.0</data>
+      <data key="d29">10.86</data>
+      <data key="d30">False</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="252171070" target="251844955" id="0">
+      <data key="d13">238688596</data>
+      <data key="d14">tertiary</data>
+      <data key="d15">1</data>
+      <data key="d16">30</data>
+      <data key="d17">Via San Vitale</data>
+      <data key="d18">False</data>
+      <data key="d19">True</data>
+      <data key="d20">81.94602955340719</data>
+      <data key="d21">LINESTRING (11.3481872 44.4944912, 11.3484511 44.4944794, 11.3492182 44.4944438)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">9.833523546408863</data>
+      <data key="d24">93.7</data>
+      <data key="d25">False</data>
+      <data key="d26">Via San Vitale</data>
+      <data key="d27">81.95</data>
+      <data key="d28">30.0</data>
+      <data key="d29">9.83</data>
+      <data key="d30">False</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="256551802" target="12741635330" id="0">
+      <data key="d13">448811299</data>
+      <data key="d14">tertiary</data>
+      <data key="d15">1</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Guglielmo Marconi</data>
+      <data key="d18">True</data>
+      <data key="d19">False</data>
+      <data key="d20">1.3011639045322962</data>
+      <data key="d22">30.0</data>
+      <data key="d23">0.15613966854387554</data>
+      <data key="d24">238.6</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Guglielmo Marconi</data>
+      <data key="d27">1.3</data>
+      <data key="d28">30.0</data>
+      <data key="d29">0.16</data>
+      <data key="d30">True</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="256551802" target="12741635329" id="0">
+      <data key="d13">1376128866</data>
+      <data key="d14">tertiary</data>
+      <data key="d15">4</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Guglielmo Marconi</data>
+      <data key="d18">False</data>
+      <data key="d19">False</data>
+      <data key="d20">2.5293804530281405</data>
+      <data key="d22">30.0</data>
+      <data key="d23">0.30352565436337686</data>
+      <data key="d24">18.3</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Guglielmo Marconi</data>
+      <data key="d27">2.53</data>
+      <data key="d28">30.0</data>
+      <data key="d29">0.3</data>
+      <data key="d30">False</data>
+      <data key="d31">4</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="279205197" target="361550894" id="0">
+      <data key="d13">32210113</data>
+      <data key="d14">residential</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Guglielmo Oberdan</data>
+      <data key="d18">True</data>
+      <data key="d19">False</data>
+      <data key="d20">95.22530712938092</data>
+      <data key="d21">LINESTRING (11.3456079 44.4951223, 11.3456353 44.4952468, 11.3456913 44.4955077, 11.3457403 44.4956761, 11.3458199 44.495965)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">11.42703685552571</data>
+      <data key="d24">10.2</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Guglielmo Oberdan</data>
+      <data key="d27">95.23</data>
+      <data key="d28">30.0</data>
+      <data key="d29">11.43</data>
+      <data key="d30">True</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="280145669" target="82550595" id="0">
+      <data key="d13">148845127</data>
+      <data key="d14">tertiary</data>
+      <data key="d15">1</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Castiglione</data>
+      <data key="d18">True</data>
+      <data key="d19">False</data>
+      <data key="d20">72.4701188527601</data>
+      <data key="d21">LINESTRING (11.3463692 44.4921093, 11.3463932 44.4919953, 11.3464081 44.4918864, 11.3464133 44.4916677, 11.346417 44.4916045, 11.3464189 44.4915709, 11.3464199 44.4915511, 11.3464358 44.4915027, 11.3464661 44.4914668)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">8.696414262331212</data>
+      <data key="d24">173.9</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Castiglione</data>
+      <data key="d27">72.47</data>
+      <data key="d28">30.0</data>
+      <data key="d29">8.7</data>
+      <data key="d30">True</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="280145669" target="5860365070" id="0">
+      <data key="d13">690870242</data>
+      <data key="d14">residential</data>
+      <data key="d16">30</data>
+      <data key="d17">Piazza del Francia</data>
+      <data key="d18">False</data>
+      <data key="d19">True</data>
+      <data key="d20">32.320371788646135</data>
+      <data key="d21">LINESTRING (11.3463692 44.4921093, 11.3463088 44.4920975, 11.3462882 44.4920915, 11.3461831 44.4920829, 11.3459664 44.4920782)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">3.8784446146375364</data>
+      <data key="d24">263.8</data>
+      <data key="d25">False</data>
+      <data key="d26">Piazza del Francia</data>
+      <data key="d27">32.32</data>
+      <data key="d28">30.0</data>
+      <data key="d29">3.88</data>
+      <data key="d30">False</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="330339155" target="82550595" id="0">
+      <data key="d13">23271701</data>
+      <data key="d14">tertiary</data>
+      <data key="d15">2</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Luigi Carlo Farini</data>
+      <data key="d18">True</data>
+      <data key="d19">False</data>
+      <data key="d20">162.35020335335392</data>
+      <data key="d21">LINESTRING (11.3484947 44.4913048, 11.3484665 44.4913102, 11.3483167 44.4913373, 11.3481524 44.4913583, 11.3479527 44.4913832, 11.347631 44.4914188, 11.347393 44.491439, 11.347206 44.4914504, 11.3469631 44.4914597, 11.3467795 44.4914651, 11.3466822 44.4914665, 11.3466219 44.4914674, 11.3464661 44.4914668)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">19.482024402402473</data>
+      <data key="d24">276.4</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Luigi Carlo Farini</data>
+      <data key="d27">162.35</data>
+      <data key="d28">30.0</data>
+      <data key="d29">19.48</data>
+      <data key="d30">True</data>
+      <data key="d31">2</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="330886438" target="344258013" id="0">
+      <data key="d13">30044974</data>
+      <data key="d14">residential</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Santa Margherita</data>
+      <data key="d18">True</data>
+      <data key="d19">False</data>
+      <data key="d20">10.64708727768636</data>
+      <data key="d21">LINESTRING (11.3391272 44.4927512, 11.3391617 44.4927539, 11.3391886 44.4927599, 11.3392069 44.4927674, 11.3392447 44.492791)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">1.2776504733223633</data>
+      <data key="d24">64.6</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Santa Margherita</data>
+      <data key="d27">10.65</data>
+      <data key="d28">30.0</data>
+      <data key="d29">1.28</data>
+      <data key="d30">True</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="330886443" target="252169550" id="0">
+      <data key="d13">[33759594, 32242675]</data>
+      <data key="d14">residential</data>
+      <data key="d16">30</data>
+      <data key="d17">["Via de' Fusari", 'Via Quattro Novembre']</data>
+      <data key="d18">True</data>
+      <data key="d19">False</data>
+      <data key="d20">196.41147983654886</data>
+      <data key="d15">1</data>
+      <data key="d21">LINESTRING (11.3412005 44.4925249, 11.3413055 44.4927226, 11.3413155 44.4927367, 11.3413422 44.4927624, 11.3413523 44.4927758, 11.3413732 44.4928147, 11.341422 44.4929167, 11.3414401 44.4929475, 11.3414529 44.492969, 11.3414777 44.4930127, 11.3415097 44.4930842, 11.3415323 44.4931344, 11.3415545 44.4931896, 11.341614 44.4933673, 11.3416677 44.4935298, 11.3416747 44.4935482, 11.3416856 44.4935675, 11.3417416 44.4936446, 11.3417506 44.4936596, 11.3417531 44.4936729, 11.3417455 44.4936853, 11.3417293 44.4936954, 11.3415644 44.4937304, 11.3413359 44.4937682, 11.3411816 44.4937929, 11.3410234 44.4938179)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">23.569377580385865</data>
+      <data key="d24">354.4</data>
+      <data key="d25">False</data>
+      <data key="d26">Via de' Fusari|Via Quattro Novembre</data>
+      <data key="d27">196.41</data>
+      <data key="d28">30.0</data>
+      <data key="d29">23.57</data>
+      <data key="d30">True</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="330886443" target="386234418" id="0">
+      <data key="d13">33758861</data>
+      <data key="d14">residential</data>
+      <data key="d16">30</data>
+      <data key="d17">Piazza de' Celestini</data>
+      <data key="d18">False</data>
+      <data key="d19">False</data>
+      <data key="d20">37.19639359221998</data>
+      <data key="d21">LINESTRING (11.3412005 44.4925249, 11.3411913 44.4924677, 11.3411949 44.4924324, 11.3412033 44.4923983, 11.3412145 44.492367, 11.3412287 44.492341, 11.3412427 44.4923169, 11.3412561 44.4922927, 11.3412578 44.4922655, 11.3412546 44.4922486, 11.3412417 44.4922259, 11.3412077 44.492217)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">4.463567231066397</data>
+      <data key="d24">179.0</data>
+      <data key="d25">False</data>
+      <data key="d26">Piazza de' Celestini</data>
+      <data key="d27">37.2</data>
+      <data key="d28">30.0</data>
+      <data key="d29">4.46</data>
+      <data key="d30">False</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="330886450" target="330886438" id="0">
+      <data key="d13">30044974</data>
+      <data key="d14">residential</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Santa Margherita</data>
+      <data key="d18">True</data>
+      <data key="d19">False</data>
+      <data key="d20">70.2483607450994</data>
+      <data key="d21">LINESTRING (11.33827 44.4929061, 11.3383256 44.4928869, 11.3391272 44.4927512)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">8.429803289411929</data>
+      <data key="d24">104.2</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Santa Margherita</data>
+      <data key="d27">70.25</data>
+      <data key="d28">30.0</data>
+      <data key="d29">8.43</data>
+      <data key="d30">True</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="330886450" target="251845191" id="0">
+      <data key="d13">33759886</data>
+      <data key="d14">residential</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Cesare Battisti</data>
+      <data key="d18">True</data>
+      <data key="d19">False</data>
+      <data key="d20">94.81727611497773</data>
+      <data key="d21">LINESTRING (11.33827 44.4929061, 11.3381183 44.4925741, 11.3379977 44.4923495, 11.3379356 44.4922417, 11.3378775 44.4921654, 11.3378376 44.492113)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">11.378073133797328</data>
+      <data key="d24">201.3</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Cesare Battisti</data>
+      <data key="d27">94.82</data>
+      <data key="d28">30.0</data>
+      <data key="d29">11.38</data>
+      <data key="d30">True</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="334390576" target="251844955" id="0">
+      <data key="d13">455333847</data>
+      <data key="d33">yes</data>
+      <data key="d14">tertiary</data>
+      <data key="d15">1</data>
+      <data key="d16">30</data>
+      <data key="d17">Via San Vitale</data>
+      <data key="d18">True</data>
+      <data key="d19">False</data>
+      <data key="d20">58.007667346518545</data>
+      <data key="d21">LINESTRING (11.3499433 44.494376, 11.3494202 44.4944271, 11.3492182 44.4944438)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">6.960920081582225</data>
+      <data key="d24">277.5</data>
+      <data key="d25">False</data>
+      <data key="d26">Via San Vitale</data>
+      <data key="d27">58.01</data>
+      <data key="d28">30.0</data>
+      <data key="d29">6.96</data>
+      <data key="d30">True</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="344155585" target="344155584" id="0">
+      <data key="d13">32241701</data>
+      <data key="d14">residential</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Goito</data>
+      <data key="d18">True</data>
+      <data key="d19">False</data>
+      <data key="d20">60.52972193266512</data>
+      <data key="d21">LINESTRING (11.3443954 44.4968525, 11.3440401 44.496917, 11.3436869 44.4969667, 11.343661 44.4969669, 11.3436513 44.4969638)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">7.263566631919814</data>
+      <data key="d24">281.8</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Goito</data>
+      <data key="d27">60.53</data>
+      <data key="d28">30.0</data>
+      <data key="d29">7.26</data>
+      <data key="d30">True</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="344155585" target="361555608" id="0">
+      <data key="d13">32241963</data>
+      <data key="d14">residential</data>
+      <data key="d16">30</data>
+      <data key="d17">Via del Fico</data>
+      <data key="d18">True</data>
+      <data key="d19">False</data>
+      <data key="d20">69.03474501576045</data>
+      <data key="d21">LINESTRING (11.3443954 44.4968525, 11.3445285 44.4971952, 11.3445916 44.4973737, 11.3446182 44.4974526)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">8.284169401891253</data>
+      <data key="d24">14.8</data>
+      <data key="d25">False</data>
+      <data key="d26">Via del Fico</data>
+      <data key="d27">69.03</data>
+      <data key="d28">30.0</data>
+      <data key="d29">8.28</data>
+      <data key="d30">True</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="344155586" target="1622342741" id="0">
+      <data key="d13">32241701</data>
+      <data key="d14">residential</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Goito</data>
+      <data key="d18">True</data>
+      <data key="d19">False</data>
+      <data key="d20">72.40857238630086</data>
+      <data key="d22">30.0</data>
+      <data key="d23">8.689028686356103</data>
+      <data key="d24">284.7</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Goito</data>
+      <data key="d27">72.41</data>
+      <data key="d28">30.0</data>
+      <data key="d29">8.69</data>
+      <data key="d30">True</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="344155586" target="361550894" id="0">
+      <data key="d13">32241968</data>
+      <data key="d14">residential</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Guglielmo Oberdan</data>
+      <data key="d18">False</data>
+      <data key="d19">False</data>
+      <data key="d20">65.96570086142552</data>
+      <data key="d21">LINESTRING (11.3459677 44.4965488, 11.3458928 44.4962545, 11.3458199 44.495965)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">7.915884103371062</data>
+      <data key="d24">190.2</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Guglielmo Oberdan</data>
+      <data key="d27">65.97</data>
+      <data key="d28">30.0</data>
+      <data key="d29">7.92</data>
+      <data key="d30">False</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="344155586" target="250763103" id="0">
+      <data key="d13">[32241968, 893144097]</data>
+      <data key="d14">residential</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Guglielmo Oberdan</data>
+      <data key="d18">False</data>
+      <data key="d19">True</data>
+      <data key="d20">69.54980188328241</data>
+      <data key="d21">LINESTRING (11.3459677 44.4965488, 11.3459765 44.4965921, 11.3459919 44.496668, 11.3460009 44.4967121, 11.346006 44.4967374, 11.3460865 44.4971685)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">8.34597622599389</data>
+      <data key="d24">7.8</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Guglielmo Oberdan</data>
+      <data key="d27">69.55</data>
+      <data key="d28">30.0</data>
+      <data key="d29">8.35</data>
+      <data key="d30">False</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="344258013" target="386237323" id="0">
+      <data key="d13">30959664</data>
+      <data key="d14">residential</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Volto Santo</data>
+      <data key="d18">True</data>
+      <data key="d19">False</data>
+      <data key="d20">47.65157732774411</data>
+      <data key="d22">30.0</data>
+      <data key="d23">5.718189279329294</data>
+      <data key="d24">10.8</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Volto Santo</data>
+      <data key="d27">47.65</data>
+      <data key="d28">30.0</data>
+      <data key="d29">5.72</data>
+      <data key="d30">True</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="344258013" target="381473000" id="0">
+      <data key="d13">30044974</data>
+      <data key="d14">residential</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Santa Margherita</data>
+      <data key="d18">True</data>
+      <data key="d19">False</data>
+      <data key="d20">95.84585059515551</data>
+      <data key="d21">LINESTRING (11.3392447 44.492791, 11.3400054 44.4926912, 11.3403625 44.4926842, 11.3404396 44.4926776)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">11.501502071418662</data>
+      <data key="d24">97.6</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Santa Margherita</data>
+      <data key="d27">95.85</data>
+      <data key="d28">30.0</data>
+      <data key="d29">11.5</data>
+      <data key="d30">True</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="356325982" target="334390576" id="0">
+      <data key="d13">31826010</data>
+      <data key="d14">residential</data>
+      <data key="d16">30</data>
+      <data key="d17">Vicolo Fantuzzi</data>
+      <data key="d18">True</data>
+      <data key="d19">False</data>
+      <data key="d20">64.57396966768832</data>
+      <data key="d21">LINESTRING (11.3499204 44.4938647, 11.3498349 44.4938718, 11.3498168 44.4938817, 11.3498146 44.493893, 11.3499433 44.494376)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">7.748876360122598</data>
+      <data key="d24">1.8</data>
+      <data key="d25">False</data>
+      <data key="d26">Vicolo Fantuzzi</data>
+      <data key="d27">64.57</data>
+      <data key="d28">30.0</data>
+      <data key="d29">7.75</data>
+      <data key="d30">True</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="361203701" target="252170910" id="0">
+      <data key="d13">32210289</data>
+      <data key="d14">residential</data>
+      <data key="d16">30</data>
+      <data key="d17">Vicolo de' Facchini</data>
+      <data key="d18">True</data>
+      <data key="d19">False</data>
+      <data key="d20">42.17942707067598</data>
+      <data key="d21">LINESTRING (11.3476123 44.4976314, 11.3476553 44.4976264, 11.3477771 44.4976037, 11.3479247 44.4975663, 11.3479578 44.4975374, 11.3480072 44.4974802, 11.3480483 44.4974498)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">5.061531248481117</data>
+      <data key="d24">120.3</data>
+      <data key="d25">False</data>
+      <data key="d26">Vicolo de' Facchini</data>
+      <data key="d27">42.18</data>
+      <data key="d28">30.0</data>
+      <data key="d29">5.06</data>
+      <data key="d30">True</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="361550894" target="344155586" id="0">
+      <data key="d13">32241968</data>
+      <data key="d14">residential</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Guglielmo Oberdan</data>
+      <data key="d18">False</data>
+      <data key="d19">True</data>
+      <data key="d20">65.96570086142552</data>
+      <data key="d21">LINESTRING (11.3458199 44.495965, 11.3458928 44.4962545, 11.3459677 44.4965488)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">7.915884103371062</data>
+      <data key="d24">10.2</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Guglielmo Oberdan</data>
+      <data key="d27">65.97</data>
+      <data key="d28">30.0</data>
+      <data key="d29">7.92</data>
+      <data key="d30">False</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="361555608" target="250763125" id="0">
+      <data key="d13">455333853</data>
+      <data key="d14">residential</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Marsala</data>
+      <data key="d18">True</data>
+      <data key="d19">False</data>
+      <data key="d20">17.63903599455469</data>
+      <data key="d21">LINESTRING (11.3446182 44.4974526, 11.3447848 44.4974273, 11.3448349 44.4974172)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">2.1166843193465628</data>
+      <data key="d24">102.9</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Marsala</data>
+      <data key="d27">17.64</data>
+      <data key="d28">30.0</data>
+      <data key="d29">2.12</data>
+      <data key="d30">True</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="361558536" target="361558764" id="0">
+      <data key="d13">32242048</data>
+      <data key="d14">residential</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Bertiera</data>
+      <data key="d18">True</data>
+      <data key="d19">False</data>
+      <data key="d20">92.65004724878003</data>
+      <data key="d22">30.0</data>
+      <data key="d23">11.118005669853604</data>
+      <data key="d24">282.0</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Bertiera</data>
+      <data key="d27">92.65</data>
+      <data key="d28">30.0</data>
+      <data key="d29">11.12</data>
+      <data key="d30">True</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="361558536" target="250763103" id="0">
+      <data key="d13">[1370904449, 1429726066]</data>
+      <data key="d14">residential</data>
+      <data key="d15">1</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Guglielmo Oberdan</data>
+      <data key="d18">True</data>
+      <data key="d19">False</data>
+      <data key="d20">103.42603155504025</data>
+      <data key="d21">LINESTRING (11.3462847 44.4980878, 11.3462336 44.4978432, 11.3461463 44.4974546, 11.3461215 44.4973443, 11.3460865 44.4971685)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">12.411123786604831</data>
+      <data key="d24">188.7</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Guglielmo Oberdan</data>
+      <data key="d27">103.43</data>
+      <data key="d28">30.0</data>
+      <data key="d29">12.41</data>
+      <data key="d30">True</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="361558764" target="361558771" id="0">
+      <data key="d13">32242048</data>
+      <data key="d14">residential</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Bertiera</data>
+      <data key="d18">True</data>
+      <data key="d19">False</data>
+      <data key="d20">97.31940593136346</data>
+      <data key="d21">LINESTRING (11.3451422 44.4982615, 11.3447376 44.4983315, 11.344199 44.4984198, 11.3439809 44.498446, 11.3439442 44.4984487)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">11.678328711763616</data>
+      <data key="d24">282.4</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Bertiera</data>
+      <data key="d27">97.32</data>
+      <data key="d28">30.0</data>
+      <data key="d29">11.68</data>
+      <data key="d30">True</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="361558771" target="365372527" id="0">
+      <data key="d13">149940089</data>
+      <data key="d14">residential</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Bertiera</data>
+      <data key="d18">False</data>
+      <data key="d19">True</data>
+      <data key="d20">12.794002749266907</data>
+      <data key="d22">30.0</data>
+      <data key="d23">1.535280329912029</data>
+      <data key="d24">272.9</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Bertiera</data>
+      <data key="d27">12.79</data>
+      <data key="d28">30.0</data>
+      <data key="d29">1.54</data>
+      <data key="d30">False</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="361558771" target="361559309" id="0">
+      <data key="d13">32242076</data>
+      <data key="d14">residential</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Malcontenti</data>
+      <data key="d18">True</data>
+      <data key="d19">False</data>
+      <data key="d20">102.39567566321392</data>
+      <data key="d21">LINESTRING (11.3439442 44.4984487, 11.3439022 44.4982994, 11.3438205 44.4980095, 11.3437017 44.4975821, 11.3436926 44.4975455)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">12.287481079585671</data>
+      <data key="d24">191.2</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Malcontenti</data>
+      <data key="d27">102.4</data>
+      <data key="d28">30.0</data>
+      <data key="d29">12.29</data>
+      <data key="d30">True</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="361559309" target="361555608" id="0">
+      <data key="d13">455333853</data>
+      <data key="d14">residential</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Marsala</data>
+      <data key="d18">True</data>
+      <data key="d19">False</data>
+      <data key="d20">74.15936446047321</data>
+      <data key="d21">LINESTRING (11.3436926 44.4975455, 11.3437687 44.497538, 11.3440359 44.4975166, 11.3441542 44.4975066, 11.3444956 44.4974691, 11.3446182 44.4974526)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">8.899123735256785</data>
+      <data key="d24">98.0</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Marsala</data>
+      <data key="d27">74.16</data>
+      <data key="d28">30.0</data>
+      <data key="d29">8.9</data>
+      <data key="d30">True</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="361581025" target="4457864140" id="0">
+      <data key="d13">448811300</data>
+      <data key="d14">tertiary</data>
+      <data key="d15">4</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Guglielmo Marconi</data>
+      <data key="d18">False</data>
+      <data key="d19">False</data>
+      <data key="d20">41.13760605565793</data>
+      <data key="d21">LINESTRING (11.3373602 44.4965383, 11.3373897 44.4966007, 11.3374231 44.4966717, 11.337434 44.4966948, 11.3375241 44.4968893)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">4.936512726678951</data>
+      <data key="d24">18.4</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Guglielmo Marconi</data>
+      <data key="d27">41.14</data>
+      <data key="d28">30.0</data>
+      <data key="d29">4.94</data>
+      <data key="d30">False</data>
+      <data key="d31">4</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="361581025" target="368291653" id="0">
+      <data key="d13">448811300</data>
+      <data key="d14">tertiary</data>
+      <data key="d15">4</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Guglielmo Marconi</data>
+      <data key="d18">False</data>
+      <data key="d19">True</data>
+      <data key="d20">7.272715110676177</data>
+      <data key="d21">LINESTRING (11.3373602 44.4965383, 11.3373372 44.4964894, 11.337331 44.4964763)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">0.8727258132811413</data>
+      <data key="d24">198.6</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Guglielmo Marconi</data>
+      <data key="d27">7.27</data>
+      <data key="d28">30.0</data>
+      <data key="d29">0.87</data>
+      <data key="d30">False</data>
+      <data key="d31">4</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="361581158" target="256551802" id="0">
+      <data key="d13">80655879</data>
+      <data key="d14">tertiary</data>
+      <data key="d15">3</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Guglielmo Marconi</data>
+      <data key="d18">True</data>
+      <data key="d19">False</data>
+      <data key="d20">71.14566813844586</data>
+      <data key="d21">LINESTRING (11.3376755 44.4970959, 11.3377512 44.4972609, 11.3378119 44.4973931, 11.3378857 44.4975541, 11.3378952 44.4975748, 11.337914 44.4976584, 11.3379033 44.4977091)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">8.537480176613503</data>
+      <data key="d24">14.8</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Guglielmo Marconi</data>
+      <data key="d27">71.15</data>
+      <data key="d28">30.0</data>
+      <data key="d29">8.54</data>
+      <data key="d30">True</data>
+      <data key="d31">3</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="361581282" target="361581025" id="0">
+      <data key="d13">[32242909, 32242885]</data>
+      <data key="d14">residential</data>
+      <data key="d16">30</data>
+      <data key="d17">['Via Belvedere', 'Via San Gervasio']</data>
+      <data key="d18">True</data>
+      <data key="d19">False</data>
+      <data key="d20">119.88653032501387</data>
+      <data key="d15">1</data>
+      <data key="d21">LINESTRING (11.3382731 44.4969546, 11.3380258 44.4964213, 11.3380123 44.4963965, 11.3380012 44.4963913, 11.337987 44.4963931, 11.3379361 44.4964046, 11.3375649 44.4964914, 11.3375019 44.4965062, 11.3373602 44.4965383)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">14.386383639001664</data>
+      <data key="d24">237.4</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Belvedere|Via San Gervasio</data>
+      <data key="d27">119.89</data>
+      <data key="d28">30.0</data>
+      <data key="d29">14.39</data>
+      <data key="d30">True</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="361581282" target="361581158" id="0">
+      <data key="d13">32242923</data>
+      <data key="d14">residential</data>
+      <data key="d15">1</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Augusto Majani</data>
+      <data key="d18">True</data>
+      <data key="d19">False</data>
+      <data key="d20">49.934664476733616</data>
+      <data key="d21">LINESTRING (11.3382731 44.4969546, 11.3377634 44.4970745, 11.3377391 44.4970804, 11.3376755 44.4970959)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">5.992159737208034</data>
+      <data key="d24">288.3</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Augusto Majani</data>
+      <data key="d27">49.93</data>
+      <data key="d28">30.0</data>
+      <data key="d29">5.99</data>
+      <data key="d30">True</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="365177765" target="251893174" id="0">
+      <data key="d13">23276047</data>
+      <data key="d14">residential</data>
+      <data key="d15">2</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Nazario Sauro</data>
+      <data key="d18">False</data>
+      <data key="d19">False</data>
+      <data key="d20">39.63683219438313</data>
+      <data key="d21">LINESTRING (11.3390005 44.4954763, 11.339011 44.4955077, 11.3390387 44.4955913, 11.3390587 44.4956482, 11.3391065 44.4957844, 11.3391183 44.4958227)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">4.756419863325976</data>
+      <data key="d24">13.6</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Nazario Sauro</data>
+      <data key="d27">39.64</data>
+      <data key="d28">30.0</data>
+      <data key="d29">4.76</data>
+      <data key="d30">False</data>
+      <data key="d31">2</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="365177765" target="3368102959" id="0">
+      <data key="d13">32942500</data>
+      <data key="d14">tertiary</data>
+      <data key="d15">2</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Ugo Bassi</data>
+      <data key="d18">False</data>
+      <data key="d19">False</data>
+      <data key="d20">105.16709197140143</data>
+      <data key="d21">LINESTRING (11.3390005 44.4954763, 11.3389238 44.4954888, 11.3388468 44.4955006, 11.338799 44.4955072, 11.3384916 44.4955495, 11.3382121 44.4955873, 11.3376998 44.4956597)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">12.620051036568173</data>
+      <data key="d24">281.2</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Ugo Bassi</data>
+      <data key="d27">105.17</data>
+      <data key="d28">30.0</data>
+      <data key="d29">12.62</data>
+      <data key="d30">False</data>
+      <data key="d31">2</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="365177765" target="252169510" id="0">
+      <data key="d13">205409334</data>
+      <data key="d14">tertiary</data>
+      <data key="d15">2</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Ugo Bassi</data>
+      <data key="d18">False</data>
+      <data key="d19">True</data>
+      <data key="d20">109.3744600421912</data>
+      <data key="d21">LINESTRING (11.3390005 44.4954763, 11.3391767 44.4954449, 11.3392305 44.4954361, 11.3393605 44.4954148, 11.3395609 44.4953835, 11.3400664 44.4953095, 11.3403472 44.4952652)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">13.124935205062945</data>
+      <data key="d24">102.4</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Ugo Bassi</data>
+      <data key="d27">109.37</data>
+      <data key="d28">30.0</data>
+      <data key="d29">13.12</data>
+      <data key="d30">False</data>
+      <data key="d31">2</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="365372527" target="361558771" id="0">
+      <data key="d13">149940089</data>
+      <data key="d14">residential</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Bertiera</data>
+      <data key="d18">False</data>
+      <data key="d19">False</data>
+      <data key="d20">12.794002749266907</data>
+      <data key="d22">30.0</data>
+      <data key="d23">1.535280329912029</data>
+      <data key="d24">92.9</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Bertiera</data>
+      <data key="d27">12.79</data>
+      <data key="d28">30.0</data>
+      <data key="d29">1.54</data>
+      <data key="d30">False</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="368291653" target="250734621" id="0">
+      <data key="d13">23253102</data>
+      <data key="d14">tertiary</data>
+      <data key="d15">4</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Guglielmo Marconi</data>
+      <data key="d18">False</data>
+      <data key="d19">True</data>
+      <data key="d20">76.32935868186914</data>
+      <data key="d21">LINESTRING (11.337331 44.4964763, 11.3371709 44.4961365, 11.3371189 44.4960216, 11.3371033 44.4959872, 11.3370254 44.4958254)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">9.159523041824297</data>
+      <data key="d24">198.5</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Guglielmo Marconi</data>
+      <data key="d27">76.33</data>
+      <data key="d28">30.0</data>
+      <data key="d29">9.16</data>
+      <data key="d30">False</data>
+      <data key="d31">4</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="368291653" target="361581025" id="0">
+      <data key="d13">448811300</data>
+      <data key="d14">tertiary</data>
+      <data key="d15">4</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Guglielmo Marconi</data>
+      <data key="d18">False</data>
+      <data key="d19">False</data>
+      <data key="d20">7.272715110676177</data>
+      <data key="d21">LINESTRING (11.337331 44.4964763, 11.3373372 44.4964894, 11.3373602 44.4965383)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">0.8727258132811413</data>
+      <data key="d24">18.6</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Guglielmo Marconi</data>
+      <data key="d27">7.27</data>
+      <data key="d28">30.0</data>
+      <data key="d29">0.87</data>
+      <data key="d30">False</data>
+      <data key="d31">4</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="381473000" target="330886443" id="0">
+      <data key="d13">30044974</data>
+      <data key="d14">residential</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Santa Margherita</data>
+      <data key="d18">True</data>
+      <data key="d19">False</data>
+      <data key="d20">62.88447810036133</data>
+      <data key="d21">LINESTRING (11.3404396 44.4926776, 11.3406375 44.4926572, 11.3407834 44.4926246, 11.340954 44.4925864, 11.3412005 44.4925249)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">7.546137372043359</data>
+      <data key="d24">105.7</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Santa Margherita</data>
+      <data key="d27">62.88</data>
+      <data key="d28">30.0</data>
+      <data key="d29">7.55</data>
+      <data key="d30">True</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="381473000" target="386231223" id="0">
+      <data key="d13">[33758587, 30853431]</data>
+      <data key="d14">residential</data>
+      <data key="d16">30</data>
+      <data key="d17">["Via Val D'Aposa", "Via de' Griffoni"]</data>
+      <data key="d18">True</data>
+      <data key="d19">False</data>
+      <data key="d20">176.2723994883872</data>
+      <data key="d21">LINESTRING (11.3404396 44.4926776, 11.3401653 44.4919218, 11.3400976 44.4918119, 11.33966 44.4918872, 11.3391766 44.4920018)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">21.152687938606466</data>
+      <data key="d24">233.1</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Val D'Aposa|Via de' Griffoni</data>
+      <data key="d27">176.27</data>
+      <data key="d28">30.0</data>
+      <data key="d29">21.15</data>
+      <data key="d30">True</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="386231223" target="330886438" id="0">
+      <data key="d13">30853431</data>
+      <data key="d14">residential</data>
+      <data key="d16">30</data>
+      <data key="d17">Via de' Griffoni</data>
+      <data key="d18">True</data>
+      <data key="d19">False</data>
+      <data key="d20">107.62114540477592</data>
+      <data key="d21">LINESTRING (11.3391766 44.4920018, 11.3388035 44.4921117, 11.3391272 44.4927512)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">12.91453744857311</data>
+      <data key="d24">357.3</data>
+      <data key="d25">False</data>
+      <data key="d26">Via de' Griffoni</data>
+      <data key="d27">107.62</data>
+      <data key="d28">30.0</data>
+      <data key="d29">12.91</data>
+      <data key="d30">True</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="386234418" target="330886443" id="0">
+      <data key="d13">33758861</data>
+      <data key="d14">residential</data>
+      <data key="d16">30</data>
+      <data key="d17">Piazza de' Celestini</data>
+      <data key="d18">False</data>
+      <data key="d19">True</data>
+      <data key="d20">37.196393592219984</data>
+      <data key="d21">LINESTRING (11.3412077 44.492217, 11.3412417 44.4922259, 11.3412546 44.4922486, 11.3412578 44.4922655, 11.3412561 44.4922927, 11.3412427 44.4923169, 11.3412287 44.492341, 11.3412145 44.492367, 11.3412033 44.4923983, 11.3411949 44.4924324, 11.3411913 44.4924677, 11.3412005 44.4925249)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">4.463567231066398</data>
+      <data key="d24">359.0</data>
+      <data key="d25">False</data>
+      <data key="d26">Piazza de' Celestini</data>
+      <data key="d27">37.2</data>
+      <data key="d28">30.0</data>
+      <data key="d29">4.46</data>
+      <data key="d30">False</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="386237323" target="252169115" id="0">
+      <data key="d13">[30959664, 1157709755, 1157709982]</data>
+      <data key="d14">residential</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Volto Santo</data>
+      <data key="d18">True</data>
+      <data key="d19">False</data>
+      <data key="d20">96.61381624538629</data>
+      <data key="d21">LINESTRING (11.3393569 44.493212, 11.3394503 44.4934964, 11.3395149 44.4936833, 11.3396254 44.4940594)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">11.593657949446355</data>
+      <data key="d24">12.7</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Volto Santo</data>
+      <data key="d27">96.61</data>
+      <data key="d28">30.0</data>
+      <data key="d29">11.59</data>
+      <data key="d30">True</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="386243383" target="10979230975" id="0">
+      <data key="d13">33759873</data>
+      <data key="d14">residential</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Quattro Novembre</data>
+      <data key="d18">False</data>
+      <data key="d19">False</data>
+      <data key="d20">25.92018551408044</data>
+      <data key="d21">LINESTRING (11.3407671 44.4939377, 11.3407589 44.4938944, 11.3407741 44.4938723, 11.3408022 44.4938534, 11.3408633 44.4938413, 11.3409896 44.4938226)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">3.110422261689653</data>
+      <data key="d24">125.9</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Quattro Novembre</data>
+      <data key="d27">25.92</data>
+      <data key="d28">30.0</data>
+      <data key="d29">3.11</data>
+      <data key="d30">False</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="386243383" target="1620754667" id="0">
+      <data key="d13">451606948</data>
+      <data key="d14">residential</data>
+      <data key="d16">30</data>
+      <data key="d17">Piazza Franklin Delano Roosvelt</data>
+      <data key="d18">True</data>
+      <data key="d19">False</data>
+      <data key="d20">46.07371264361786</data>
+      <data key="d21">LINESTRING (11.3407671 44.4939377, 11.3408021 44.494095, 11.3408338 44.4942348, 11.3408508 44.4943165, 11.3408317 44.4943442)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">5.528845517234144</data>
+      <data key="d24">6.5</data>
+      <data key="d25">False</data>
+      <data key="d26">Piazza Franklin Delano Roosvelt</data>
+      <data key="d27">46.07</data>
+      <data key="d28">30.0</data>
+      <data key="d29">5.53</data>
+      <data key="d30">True</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="386243740" target="252169510" id="0">
+      <data key="d13">23296886</data>
+      <data key="d14">residential</data>
+      <data key="d15">1</data>
+      <data key="d16">30</data>
+      <data key="d17">Via della Zecca</data>
+      <data key="d18">True</data>
+      <data key="d19">False</data>
+      <data key="d20">60.21025332170108</data>
+      <data key="d21">LINESTRING (11.3401734 44.4947381, 11.3403083 44.4951472, 11.34032 44.4951826, 11.3403408 44.4952459, 11.3403472 44.4952652)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">7.22523039860413</data>
+      <data key="d24">13.2</data>
+      <data key="d25">False</data>
+      <data key="d26">Via della Zecca</data>
+      <data key="d27">60.21</data>
+      <data key="d28">30.0</data>
+      <data key="d29">7.23</data>
+      <data key="d30">True</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="386243740" target="13152848855" id="0">
+      <data key="d13">33759750</data>
+      <data key="d14">residential</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Francesco Rismondo</data>
+      <data key="d18">False</data>
+      <data key="d19">False</data>
+      <data key="d20">50.710853108606955</data>
+      <data key="d21">LINESTRING (11.3401734 44.4947381, 11.3395847 44.494853, 11.3395704 44.494871)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">6.085302373032835</data>
+      <data key="d24">287.2</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Francesco Rismondo</data>
+      <data key="d27">50.71</data>
+      <data key="d28">30.0</data>
+      <data key="d29">6.09</data>
+      <data key="d30">False</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="386243830" target="13152848855" id="0">
+      <data key="d13">35861214</data>
+      <data key="d14">residential</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Giovanni Livraghi</data>
+      <data key="d18">False</data>
+      <data key="d19">True</data>
+      <data key="d20">40.43445711301713</data>
+      <data key="d22">30.0</data>
+      <data key="d23">4.852134853562056</data>
+      <data key="d24">190.6</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Giovanni Livraghi</data>
+      <data key="d27">40.43</data>
+      <data key="d28">30.0</data>
+      <data key="d29">4.85</data>
+      <data key="d30">False</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="401125887" target="250763181" id="0">
+      <data key="d13">[1226454897, 32479262]</data>
+      <data key="d14">residential</data>
+      <data key="d15">2</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Galliera</data>
+      <data key="d18">False</data>
+      <data key="d19">True</data>
+      <data key="d20">30.608455561538065</data>
+      <data key="d21">LINESTRING (11.342183 44.4985572, 11.3422333 44.4987337, 11.3422516 44.4988028, 11.3422581 44.4988272)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">3.673014667384568</data>
+      <data key="d24">11.2</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Galliera</data>
+      <data key="d27">30.61</data>
+      <data key="d28">30.0</data>
+      <data key="d29">3.67</data>
+      <data key="d30">False</data>
+      <data key="d31">2</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="401125887" target="250763182" id="0">
+      <data key="d13">34559292</data>
+      <data key="d14">residential</data>
+      <data key="d15">1</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Galliera</data>
+      <data key="d18">True</data>
+      <data key="d19">False</data>
+      <data key="d20">92.72752048084807</data>
+      <data key="d21">LINESTRING (11.342183 44.4985572, 11.3420685 44.4981358, 11.3420059 44.4978848, 11.3419593 44.4977388)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">11.12730245770177</data>
+      <data key="d24">191.0</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Galliera</data>
+      <data key="d27">92.73</data>
+      <data key="d28">30.0</data>
+      <data key="d29">11.13</data>
+      <data key="d30">True</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="401131065" target="401210381" id="0">
+      <data key="d13">1458721353</data>
+      <data key="d14">residential</data>
+      <data key="d15">1</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Volturno</data>
+      <data key="d18">False</data>
+      <data key="d19">False</data>
+      <data key="d20">14.06145086924109</data>
+      <data key="d22">30.0</data>
+      <data key="d23">1.6873741043089308</data>
+      <data key="d24">97.7</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Volturno</data>
+      <data key="d27">14.06</data>
+      <data key="d28">30.0</data>
+      <data key="d29">1.69</data>
+      <data key="d30">False</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="401210381" target="401131065" id="0">
+      <data key="d13">1458721353</data>
+      <data key="d14">residential</data>
+      <data key="d15">1</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Volturno</data>
+      <data key="d18">False</data>
+      <data key="d19">True</data>
+      <data key="d20">14.06145086924109</data>
+      <data key="d22">30.0</data>
+      <data key="d23">1.6873741043089308</data>
+      <data key="d24">277.7</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Volturno</data>
+      <data key="d27">14.06</data>
+      <data key="d28">30.0</data>
+      <data key="d29">1.69</data>
+      <data key="d30">False</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="401210381" target="361559309" id="0">
+      <data key="d13">[455333853, 23189390]</data>
+      <data key="d14">residential</data>
+      <data key="d15">1</data>
+      <data key="d16">30</data>
+      <data key="d17">['Via Volturno', 'Via Marsala']</data>
+      <data key="d18">True</data>
+      <data key="d19">False</data>
+      <data key="d20">79.8664063437349</data>
+      <data key="d21">LINESTRING (11.3426976 44.4976547, 11.3432442 44.4976022, 11.3432697 44.4975997, 11.3433409 44.4975911, 11.3433603 44.4975884, 11.3433799 44.4975855, 11.3434747 44.4975723, 11.3436926 44.4975455)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">9.583968761248187</data>
+      <data key="d24">98.7</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Volturno|Via Marsala</data>
+      <data key="d27">79.87</data>
+      <data key="d28">30.0</data>
+      <data key="d29">9.58</data>
+      <data key="d30">True</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="963078603" target="251844784" id="0">
+      <data key="d13">[1424190006, 11480374]</data>
+      <data key="d14">tertiary</data>
+      <data key="d15">1</data>
+      <data key="d16">30</data>
+      <data key="d17">Strada Maggiore</data>
+      <data key="d18">True</data>
+      <data key="d19">False</data>
+      <data key="d20">139.49755034353512</data>
+      <data key="d21">LINESTRING (11.3477126 44.4937085, 11.3479078 44.4936388, 11.347994 44.4936049, 11.3483069 44.4934848, 11.3488905 44.4932646, 11.3492674 44.4931223)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">16.739706041224213</data>
+      <data key="d24">117.9</data>
+      <data key="d25">False</data>
+      <data key="d26">Strada Maggiore</data>
+      <data key="d27">139.5</data>
+      <data key="d28">30.0</data>
+      <data key="d29">16.74</data>
+      <data key="d30">True</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="1620754667" target="2414314168" id="0">
+      <data key="d13">[233088656, 451606950]</data>
+      <data key="d14">residential</data>
+      <data key="d16">30</data>
+      <data key="d17">Piazza Franklin Delano Roosvelt</data>
+      <data key="d18">True</data>
+      <data key="d19">False</data>
+      <data key="d20">60.91076421663584</data>
+      <data key="d21">LINESTRING (11.3408317 44.4943442, 11.3406113 44.4943751, 11.3403252 44.4944137, 11.3400776 44.4944477)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">7.3092917059963005</data>
+      <data key="d24">280.9</data>
+      <data key="d25">False</data>
+      <data key="d26">Piazza Franklin Delano Roosvelt</data>
+      <data key="d27">60.91</data>
+      <data key="d28">30.0</data>
+      <data key="d29">7.31</data>
+      <data key="d30">True</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="1622342741" target="344155585" id="0">
+      <data key="d13">32241701</data>
+      <data key="d14">residential</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Goito</data>
+      <data key="d18">True</data>
+      <data key="d19">False</data>
+      <data key="d20">56.80577306788422</data>
+      <data key="d21">LINESTRING (11.3450846 44.4967139, 11.3450493 44.4967203, 11.3447356 44.4967788, 11.3443954 44.4968525)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">6.816692768146106</data>
+      <data key="d24">285.7</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Goito</data>
+      <data key="d27">56.81</data>
+      <data key="d28">30.0</data>
+      <data key="d29">6.82</data>
+      <data key="d30">True</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="1648583146" target="252170907" id="0">
+      <data key="d13">32210317</data>
+      <data key="d14">residential</data>
+      <data key="d16">30</data>
+      <data key="d17">Vicolo de' Facchini</data>
+      <data key="d18">False</data>
+      <data key="d19">False</data>
+      <data key="d20">18.33492162090235</data>
+      <data key="d21">LINESTRING (11.3488329 44.496746, 11.3487443 44.4968044, 11.3486675 44.4968611)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">2.2001905945082822</data>
+      <data key="d24">314.3</data>
+      <data key="d25">False</data>
+      <data key="d26">Vicolo de' Facchini</data>
+      <data key="d27">18.33</data>
+      <data key="d28">30.0</data>
+      <data key="d29">2.2</data>
+      <data key="d30">False</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="2414314164" target="252169115" id="0">
+      <data key="d13">23296863</data>
+      <data key="d14">residential</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Quattro Novembre</data>
+      <data key="d18">False</data>
+      <data key="d19">True</data>
+      <data key="d20">22.70037100098874</data>
+      <data key="d21">LINESTRING (11.339906 44.4940689, 11.3398249 44.4940483, 11.3398145 44.4940489, 11.3396254 44.4940594)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">2.7240445201186487</data>
+      <data key="d24">267.3</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Quattro Novembre</data>
+      <data key="d27">22.7</data>
+      <data key="d28">30.0</data>
+      <data key="d29">2.72</data>
+      <data key="d30">False</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="2414314164" target="386243383" id="0">
+      <data key="d13">324229291</data>
+      <data key="d14">residential</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Quattro Novembre</data>
+      <data key="d18">True</data>
+      <data key="d19">False</data>
+      <data key="d20">70.11021188367218</data>
+      <data key="d21">LINESTRING (11.339906 44.4940689, 11.3399822 44.4940723, 11.3402276 44.494037, 11.3406712 44.4939532, 11.3407671 44.4939377)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">8.413225426040663</data>
+      <data key="d24">102.1</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Quattro Novembre</data>
+      <data key="d27">70.11</data>
+      <data key="d28">30.0</data>
+      <data key="d29">8.41</data>
+      <data key="d30">True</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="2414314168" target="2414314164" id="0">
+      <data key="d13">451606949</data>
+      <data key="d14">residential</data>
+      <data key="d16">30</data>
+      <data key="d17">Piazza Franklin Delano Roosvelt</data>
+      <data key="d18">True</data>
+      <data key="d19">False</data>
+      <data key="d20">44.26522896258312</data>
+      <data key="d22">30.0</data>
+      <data key="d23">5.311827475509975</data>
+      <data key="d24">197.9</data>
+      <data key="d25">False</data>
+      <data key="d26">Piazza Franklin Delano Roosvelt</data>
+      <data key="d27">44.27</data>
+      <data key="d28">30.0</data>
+      <data key="d29">5.31</data>
+      <data key="d30">True</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="2414314168" target="252169548" id="0">
+      <data key="d13">23296886</data>
+      <data key="d14">residential</data>
+      <data key="d15">1</data>
+      <data key="d16">30</data>
+      <data key="d17">Via della Zecca</data>
+      <data key="d18">True</data>
+      <data key="d19">False</data>
+      <data key="d20">26.066330732447007</data>
+      <data key="d21">LINESTRING (11.3400776 44.4944477, 11.3400974 44.4945077, 11.3401307 44.4946087, 11.3401528 44.4946759)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">3.127959687893641</data>
+      <data key="d24">13.2</data>
+      <data key="d25">False</data>
+      <data key="d26">Via della Zecca</data>
+      <data key="d27">26.07</data>
+      <data key="d28">30.0</data>
+      <data key="d29">3.13</data>
+      <data key="d30">True</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="2464898276" target="2464898339" id="0">
+      <data key="d13">[23218632, 260478261]</data>
+      <data key="d14">living_street</data>
+      <data key="d16">['10', '30']</data>
+      <data key="d17">['Via Giuseppe Petroni', 'Piazza Giuseppe Verdi']</data>
+      <data key="d18">False</data>
+      <data key="d34">building_passage</data>
+      <data key="d19">True</data>
+      <data key="d20">28.928365099103214</data>
+      <data key="d21">LINESTRING (11.3506228 44.4959557, 11.3505729 44.4959995, 11.3504238 44.4961391, 11.3504001 44.4961617)</data>
+      <data key="d22">20.0</data>
+      <data key="d23">5.207105717838578</data>
+      <data key="d24">322.4</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Giuseppe Petroni|Piazza Giuseppe Verdi</data>
+      <data key="d27">28.93</data>
+      <data key="d28">20.0</data>
+      <data key="d29">5.21</data>
+      <data key="d30">False</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="2464898339" target="250704267" id="0">
+      <data key="d13">[1182346482, 23218804, 239393663]</data>
+      <data key="d14">living_street</data>
+      <data key="d16">30</data>
+      <data key="d17">["Via de' Castagnoli", 'Largo Respighi']</data>
+      <data key="d18">True</data>
+      <data key="d19">False</data>
+      <data key="d20">217.6650830822791</data>
+      <data key="d21">LINESTRING (11.3504001 44.4961617, 11.3503705 44.496188, 11.3502827 44.4962742, 11.350184 44.4963626, 11.350087 44.4964491, 11.3500237 44.4965036, 11.3499781 44.4965392, 11.3499355 44.4965681, 11.3498791 44.4966016, 11.3497242 44.4966839, 11.3495822 44.4967571, 11.3495003 44.496797, 11.3493971 44.4968474, 11.3493597 44.4968663, 11.3493126 44.4968917, 11.3491067 44.4970221, 11.3490662 44.4970498, 11.3489569 44.4971386, 11.34875 44.4973073, 11.3485464 44.4974786, 11.348527 44.4974951, 11.3484749 44.4975394)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">26.119809969873494</data>
+      <data key="d24">315.1</data>
+      <data key="d25">False</data>
+      <data key="d26">Via de' Castagnoli|Largo Respighi</data>
+      <data key="d27">217.67</data>
+      <data key="d28">30.0</data>
+      <data key="d29">26.12</data>
+      <data key="d30">True</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="2464898339" target="2464898276" id="0">
+      <data key="d13">[23218632, 260478261]</data>
+      <data key="d14">living_street</data>
+      <data key="d16">['10', '30']</data>
+      <data key="d17">['Piazza Giuseppe Verdi', 'Via Giuseppe Petroni']</data>
+      <data key="d18">False</data>
+      <data key="d19">False</data>
+      <data key="d20">28.92836509910321</data>
+      <data key="d34">building_passage</data>
+      <data key="d21">LINESTRING (11.3504001 44.4961617, 11.3504238 44.4961391, 11.3505729 44.4959995, 11.3506228 44.4959557)</data>
+      <data key="d22">20.0</data>
+      <data key="d23">5.207105717838577</data>
+      <data key="d24">142.4</data>
+      <data key="d25">False</data>
+      <data key="d26">Piazza Giuseppe Verdi|Via Giuseppe Petroni</data>
+      <data key="d27">28.93</data>
+      <data key="d28">20.0</data>
+      <data key="d29">5.21</data>
+      <data key="d30">False</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="3164444347" target="251844784" id="0">
+      <data key="d13">23271660</data>
+      <data key="d14">residential</data>
+      <data key="d15">2</data>
+      <data key="d16">30</data>
+      <data key="d17">Piazza San Michele</data>
+      <data key="d18">False</data>
+      <data key="d19">False</data>
+      <data key="d20">35.94648428902282</data>
+      <data key="d21">LINESTRING (11.3494888 44.4934041, 11.3494614 44.4933769, 11.3493042 44.4931711, 11.3492674 44.4931223)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">4.3135781146827386</data>
+      <data key="d24">209.3</data>
+      <data key="d25">False</data>
+      <data key="d26">Piazza San Michele</data>
+      <data key="d27">35.95</data>
+      <data key="d28">30.0</data>
+      <data key="d29">4.31</data>
+      <data key="d30">False</data>
+      <data key="d31">2</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="3164444347" target="356325982" id="0">
+      <data key="d13">30326493</data>
+      <data key="d14">residential</data>
+      <data key="d15">1</data>
+      <data key="d16">30</data>
+      <data key="d17">Via de' Leprosetti</data>
+      <data key="d18">True</data>
+      <data key="d19">False</data>
+      <data key="d20">62.250327325446484</data>
+      <data key="d21">LINESTRING (11.3494888 44.4934041, 11.3496455 44.4935226, 11.3496734 44.4935448, 11.3496943 44.493565, 11.3498896 44.493798, 11.3499063 44.4938238, 11.3499204 44.4938647)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">7.470039279053578</data>
+      <data key="d24">33.8</data>
+      <data key="d25">False</data>
+      <data key="d26">Via de' Leprosetti</data>
+      <data key="d27">62.25</data>
+      <data key="d28">30.0</data>
+      <data key="d29">7.47</data>
+      <data key="d30">True</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="3368102959" target="251893725" id="0">
+      <data key="d13">31501819</data>
+      <data key="d14">residential</data>
+      <data key="d15">1</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Alfredo Testoni</data>
+      <data key="d18">True</data>
+      <data key="d19">False</data>
+      <data key="d20">154.4455241351556</data>
+      <data key="d21">LINESTRING (11.3376998 44.4956597, 11.3376937 44.4956262, 11.3376835 44.4955658, 11.3376626 44.4954246, 11.3376335 44.4951827, 11.3376313 44.4951341, 11.337629 44.4950991, 11.3376265 44.4950689, 11.3375984 44.494824, 11.3375857 44.4947592, 11.3375475 44.4945934, 11.3375222 44.4944736, 11.3374939 44.4943419, 11.337483 44.4942803)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">18.533462896218673</data>
+      <data key="d24">186.4</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Alfredo Testoni</data>
+      <data key="d27">154.45</data>
+      <data key="d28">30.0</data>
+      <data key="d29">18.53</data>
+      <data key="d30">True</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="3368102959" target="365177765" id="0">
+      <data key="d13">32942500</data>
+      <data key="d14">tertiary</data>
+      <data key="d15">2</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Ugo Bassi</data>
+      <data key="d18">False</data>
+      <data key="d19">True</data>
+      <data key="d20">105.16709197140143</data>
+      <data key="d21">LINESTRING (11.3376998 44.4956597, 11.3382121 44.4955873, 11.3384916 44.4955495, 11.338799 44.4955072, 11.3388468 44.4955006, 11.3389238 44.4954888, 11.3390005 44.4954763)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">12.620051036568173</data>
+      <data key="d24">101.2</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Ugo Bassi</data>
+      <data key="d27">105.17</data>
+      <data key="d28">30.0</data>
+      <data key="d29">12.62</data>
+      <data key="d30">False</data>
+      <data key="d31">2</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="3368102959" target="250734621" id="0">
+      <data key="d13">[455371482, 1329637589]</data>
+      <data key="d14">tertiary</data>
+      <data key="d15">2</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Ugo Bassi</data>
+      <data key="d18">False</data>
+      <data key="d19">False</data>
+      <data key="d20">56.873578877145746</data>
+      <data key="d21">LINESTRING (11.3376998 44.4956597, 11.3375368 44.4956829, 11.3374769 44.4956925, 11.337425 44.495702, 11.3373746 44.4957135, 11.3373331 44.495725, 11.337292 44.4957378, 11.3371944 44.4957711, 11.3371292 44.4957933, 11.3370687 44.4958125, 11.3370254 44.4958254)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">6.82482946525749</data>
+      <data key="d24">289.0</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Ugo Bassi</data>
+      <data key="d27">56.87</data>
+      <data key="d28">30.0</data>
+      <data key="d29">6.82</data>
+      <data key="d30">False</data>
+      <data key="d31">2</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="3750458323" target="251845681" id="0">
+      <data key="d13">453786040</data>
+      <data key="d14">tertiary</data>
+      <data key="d15">2</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Luigi Carlo Farini</data>
+      <data key="d18">True</data>
+      <data key="d19">False</data>
+      <data key="d20">59.53005239980197</data>
+      <data key="d21">LINESTRING (11.3429288 44.4913378, 11.3429627 44.4913381, 11.3434485 44.4913581, 11.3436679 44.4913671, 11.3436781 44.4913675)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">7.143606287976237</data>
+      <data key="d24">86.8</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Luigi Carlo Farini</data>
+      <data key="d27">59.53</data>
+      <data key="d28">30.0</data>
+      <data key="d29">7.14</data>
+      <data key="d30">True</data>
+      <data key="d31">2</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="3750458323" target="3750461825" id="0">
+      <data key="d13">971638052</data>
+      <data key="d14">residential</data>
+      <data key="d16">10</data>
+      <data key="d17">Piazza Luigi Galvani</data>
+      <data key="d18">False</data>
+      <data key="d19">False</data>
+      <data key="d20">25.993146682398024</data>
+      <data key="d21">LINESTRING (11.3429288 44.4913378, 11.3429276 44.4913763, 11.3429272 44.4913875, 11.3429261 44.4914142, 11.3429267 44.491424, 11.3429329 44.4915294, 11.3429353 44.4915714)</data>
+      <data key="d22">10.0</data>
+      <data key="d23">9.357532805663288</data>
+      <data key="d24">1.1</data>
+      <data key="d25">False</data>
+      <data key="d26">Piazza Luigi Galvani</data>
+      <data key="d27">25.99</data>
+      <data key="d28">10.0</data>
+      <data key="d29">9.36</data>
+      <data key="d30">False</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="3750461825" target="3750458323" id="0">
+      <data key="d13">971638052</data>
+      <data key="d14">residential</data>
+      <data key="d16">10</data>
+      <data key="d17">Piazza Luigi Galvani</data>
+      <data key="d18">False</data>
+      <data key="d19">True</data>
+      <data key="d20">25.993146682398024</data>
+      <data key="d21">LINESTRING (11.3429353 44.4915714, 11.3429329 44.4915294, 11.3429267 44.491424, 11.3429261 44.4914142, 11.3429272 44.4913875, 11.3429276 44.4913763, 11.3429288 44.4913378)</data>
+      <data key="d22">10.0</data>
+      <data key="d23">9.357532805663288</data>
+      <data key="d24">181.1</data>
+      <data key="d25">False</data>
+      <data key="d26">Piazza Luigi Galvani</data>
+      <data key="d27">25.99</data>
+      <data key="d28">10.0</data>
+      <data key="d29">9.36</data>
+      <data key="d30">False</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="4457864140" target="361581025" id="0">
+      <data key="d13">448811300</data>
+      <data key="d14">tertiary</data>
+      <data key="d15">4</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Guglielmo Marconi</data>
+      <data key="d18">False</data>
+      <data key="d19">True</data>
+      <data key="d20">41.13760605565794</data>
+      <data key="d21">LINESTRING (11.3375241 44.4968893, 11.337434 44.4966948, 11.3374231 44.4966717, 11.3373897 44.4966007, 11.3373602 44.4965383)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">4.936512726678953</data>
+      <data key="d24">198.4</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Guglielmo Marconi</data>
+      <data key="d27">41.14</data>
+      <data key="d28">30.0</data>
+      <data key="d29">4.94</data>
+      <data key="d30">False</data>
+      <data key="d31">4</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="4457864140" target="361581158" id="0">
+      <data key="d13">[479678264, 80655879]</data>
+      <data key="d14">tertiary</data>
+      <data key="d15">3</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Guglielmo Marconi</data>
+      <data key="d18">True</data>
+      <data key="d19">False</data>
+      <data key="d20">26.559314237253773</data>
+      <data key="d21">LINESTRING (11.3375241 44.4968893, 11.3375934 44.4969342, 11.3376273 44.4969935, 11.3376358 44.4970094, 11.3376755 44.4970959)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">3.1871177084704527</data>
+      <data key="d24">27.6</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Guglielmo Marconi</data>
+      <data key="d27">26.56</data>
+      <data key="d28">30.0</data>
+      <data key="d29">3.19</data>
+      <data key="d30">True</data>
+      <data key="d31">3</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="4457864161" target="251893003" id="0">
+      <data key="d13">33832065</data>
+      <data key="d14">residential</data>
+      <data key="d15">1</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Giuseppe Grabinski</data>
+      <data key="d18">True</data>
+      <data key="d19">False</data>
+      <data key="d20">59.96639990985517</data>
+      <data key="d21">LINESTRING (11.3382711 44.4983177, 11.3383272 44.498304, 11.3386223 44.4982321, 11.3389225 44.498159, 11.3389866 44.4981434)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">7.19596798918262</data>
+      <data key="d24">108.9</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Giuseppe Grabinski</data>
+      <data key="d27">59.97</data>
+      <data key="d28">30.0</data>
+      <data key="d29">7.2</data>
+      <data key="d30">True</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="4457864161" target="4457864508" id="0">
+      <data key="d13">448811297</data>
+      <data key="d14">tertiary</data>
+      <data key="d15">1</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Guglielmo Marconi</data>
+      <data key="d18">True</data>
+      <data key="d35">4</data>
+      <data key="d19">False</data>
+      <data key="d20">20.218511885204407</data>
+      <data key="d21">LINESTRING (11.3382711 44.4983177, 11.3382767 44.4983371, 11.3382806 44.4984182, 11.3382697 44.4984987)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">2.426221426224529</data>
+      <data key="d24">359.7</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Guglielmo Marconi</data>
+      <data key="d27">20.22</data>
+      <data key="d28">30.0</data>
+      <data key="d29">2.43</data>
+      <data key="d30">True</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="4457864508" target="12741635329" id="0">
+      <data key="d13">448811302</data>
+      <data key="d14">tertiary</data>
+      <data key="d15">3</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Guglielmo Marconi</data>
+      <data key="d18">True</data>
+      <data key="d19">False</data>
+      <data key="d20">91.10814517613876</data>
+      <data key="d21">LINESTRING (11.3382697 44.4984987, 11.3382134 44.498442, 11.3381636 44.4983746, 11.3381491 44.4983521, 11.3380157 44.4980659, 11.3379783 44.4979856, 11.3379139 44.4978475, 11.337909 44.4978285, 11.3379133 44.4977307)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">10.932977421136652</data>
+      <data key="d24">198.3</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Guglielmo Marconi</data>
+      <data key="d27">91.11</data>
+      <data key="d28">30.0</data>
+      <data key="d29">10.93</data>
+      <data key="d30">True</data>
+      <data key="d31">3</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="5840668762" target="252171070" id="0">
+      <data key="d13">238688596</data>
+      <data key="d14">tertiary</data>
+      <data key="d15">1</data>
+      <data key="d16">30</data>
+      <data key="d17">Via San Vitale</data>
+      <data key="d18">False</data>
+      <data key="d19">True</data>
+      <data key="d20">90.49107513675894</data>
+      <data key="d21">LINESTRING (11.3470474 44.4944573, 11.3470649 44.494458, 11.3471073 44.4944596, 11.3473491 44.494469, 11.3479755 44.4944884, 11.3481872 44.4944912)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">10.858929016411073</data>
+      <data key="d24">87.6</data>
+      <data key="d25">False</data>
+      <data key="d26">Via San Vitale</data>
+      <data key="d27">90.49</data>
+      <data key="d28">30.0</data>
+      <data key="d29">10.86</data>
+      <data key="d30">False</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="5860365070" target="280145669" id="0">
+      <data key="d13">690870242</data>
+      <data key="d14">residential</data>
+      <data key="d16">30</data>
+      <data key="d17">Piazza del Francia</data>
+      <data key="d18">False</data>
+      <data key="d19">False</data>
+      <data key="d20">32.32037178864614</data>
+      <data key="d21">LINESTRING (11.3459664 44.4920782, 11.3461831 44.4920829, 11.3462882 44.4920915, 11.3463088 44.4920975, 11.3463692 44.4921093)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">3.878444614637537</data>
+      <data key="d24">83.8</data>
+      <data key="d25">False</data>
+      <data key="d26">Piazza del Francia</data>
+      <data key="d27">32.32</data>
+      <data key="d28">30.0</data>
+      <data key="d29">3.88</data>
+      <data key="d30">False</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="10979230975" target="252169550" id="0">
+      <data key="d13">33759873</data>
+      <data key="d14">residential</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Quattro Novembre</data>
+      <data key="d18">False</data>
+      <data key="d19">False</data>
+      <data key="d20">2.7314238051372604</data>
+      <data key="d22">30.0</data>
+      <data key="d23">0.32777085661647126</data>
+      <data key="d24">101.0</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Quattro Novembre</data>
+      <data key="d27">2.73</data>
+      <data key="d28">30.0</data>
+      <data key="d29">0.33</data>
+      <data key="d30">False</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="10979230975" target="386237323" id="0">
+      <data key="d13">[33759616, 1217408613, 33759121, 1217408626, 1217408627]</data>
+      <data key="d14">residential</data>
+      <data key="d16">30</data>
+      <data key="d17">["Vicolo Sant'Arcangelo", 'Piazza Galileo Galilei']</data>
+      <data key="d18">True</data>
+      <data key="d19">False</data>
+      <data key="d20">200.132971225278</data>
+      <data key="d34">building_passage</data>
+      <data key="d21">LINESTRING (11.3409896 44.4938226, 11.3409742 44.4937736, 11.340896 44.4934962, 11.3407888 44.4931039, 11.3407797 44.4930862, 11.3407638 44.4930767, 11.3407464 44.4930693, 11.3407233 44.4930615, 11.3406977 44.4930537, 11.3406481 44.4930413, 11.3405986 44.4930316, 11.3405535 44.4930261, 11.3405306 44.4930264, 11.34051 44.4930279, 11.3404963 44.49303, 11.3404555 44.4930363, 11.3394804 44.4931896, 11.3393853 44.493207, 11.3393569 44.493212)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">24.015956547033362</data>
+      <data key="d24">242.3</data>
+      <data key="d25">False</data>
+      <data key="d26">Vicolo Sant'Arcangelo|Piazza Galileo Galilei</data>
+      <data key="d27">200.13</data>
+      <data key="d28">30.0</data>
+      <data key="d29">24.02</data>
+      <data key="d30">True</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="10979230975" target="386243383" id="0">
+      <data key="d13">33759873</data>
+      <data key="d14">residential</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Quattro Novembre</data>
+      <data key="d18">False</data>
+      <data key="d19">True</data>
+      <data key="d20">25.92018551408044</data>
+      <data key="d21">LINESTRING (11.3409896 44.4938226, 11.3408633 44.4938413, 11.3408022 44.4938534, 11.3407741 44.4938723, 11.3407589 44.4938944, 11.3407671 44.4939377)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">3.110422261689653</data>
+      <data key="d24">305.9</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Quattro Novembre</data>
+      <data key="d27">25.92</data>
+      <data key="d28">30.0</data>
+      <data key="d29">3.11</data>
+      <data key="d30">False</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="12741635329" target="256551802" id="0">
+      <data key="d13">1376128866</data>
+      <data key="d14">tertiary</data>
+      <data key="d15">4</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Guglielmo Marconi</data>
+      <data key="d18">False</data>
+      <data key="d19">True</data>
+      <data key="d20">2.5293804530281405</data>
+      <data key="d22">30.0</data>
+      <data key="d23">0.30352565436337686</data>
+      <data key="d24">198.3</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Guglielmo Marconi</data>
+      <data key="d27">2.53</data>
+      <data key="d28">30.0</data>
+      <data key="d29">0.3</data>
+      <data key="d30">False</data>
+      <data key="d31">4</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="12741635329" target="4457864161" id="0">
+      <data key="d13">448811297</data>
+      <data key="d14">tertiary</data>
+      <data key="d15">1</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Guglielmo Marconi</data>
+      <data key="d18">True</data>
+      <data key="d35">4</data>
+      <data key="d19">False</data>
+      <data key="d20">72.59499620365524</data>
+      <data key="d21">LINESTRING (11.3379133 44.4977307, 11.3379221 44.4977362, 11.3380271 44.4978015, 11.3380374 44.4978131, 11.3382557 44.4982852, 11.3382711 44.4983177)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">8.71139954443863</data>
+      <data key="d24">23.5</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Guglielmo Marconi</data>
+      <data key="d27">72.59</data>
+      <data key="d28">30.0</data>
+      <data key="d29">8.71</data>
+      <data key="d30">True</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="12741635330" target="4457864140" id="0">
+      <data key="d13">1376128869</data>
+      <data key="d14">tertiary</data>
+      <data key="d15">1</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Guglielmo Marconi</data>
+      <data key="d18">True</data>
+      <data key="d19">False</data>
+      <data key="d20">98.383475147131</data>
+      <data key="d21">LINESTRING (11.3378893 44.497703, 11.3378345 44.497677, 11.337768 44.4976063, 11.3377641 44.4975988, 11.3377576 44.4975848, 11.3375092 44.4970466, 11.3375022 44.4970279, 11.3374875 44.4969618, 11.3375241 44.4968893)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">11.80601701765572</data>
+      <data key="d24">197.8</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Guglielmo Marconi</data>
+      <data key="d27">98.38</data>
+      <data key="d28">30.0</data>
+      <data key="d29">11.81</data>
+      <data key="d30">True</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="13152848855" target="386243830" id="0">
+      <data key="d13">35861214</data>
+      <data key="d14">residential</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Giovanni Livraghi</data>
+      <data key="d18">False</data>
+      <data key="d19">False</data>
+      <data key="d20">40.43445711301713</data>
+      <data key="d22">30.0</data>
+      <data key="d23">4.852134853562056</data>
+      <data key="d24">10.6</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Giovanni Livraghi</data>
+      <data key="d27">40.43</data>
+      <data key="d28">30.0</data>
+      <data key="d29">4.85</data>
+      <data key="d30">False</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="13152848855" target="13596739138" id="0">
+      <data key="d13">35861214</data>
+      <data key="d14">residential</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Giovanni Livraghi</data>
+      <data key="d18">False</data>
+      <data key="d19">True</data>
+      <data key="d20">22.41605556038004</data>
+      <data key="d22">30.0</data>
+      <data key="d23">2.6899266672456053</data>
+      <data key="d24">214.1</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Giovanni Livraghi</data>
+      <data key="d27">22.42</data>
+      <data key="d28">30.0</data>
+      <data key="d29">2.69</data>
+      <data key="d30">False</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="13152848855" target="386243740" id="0">
+      <data key="d13">33759750</data>
+      <data key="d14">residential</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Francesco Rismondo</data>
+      <data key="d18">False</data>
+      <data key="d19">True</data>
+      <data key="d20">50.710853108606955</data>
+      <data key="d21">LINESTRING (11.3395704 44.494871, 11.3395847 44.494853, 11.3401734 44.4947381)</data>
+      <data key="d22">30.0</data>
+      <data key="d23">6.085302373032835</data>
+      <data key="d24">107.2</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Francesco Rismondo</data>
+      <data key="d27">50.71</data>
+      <data key="d28">30.0</data>
+      <data key="d29">6.09</data>
+      <data key="d30">False</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <edge source="13596739138" target="13152848855" id="0">
+      <data key="d13">35861214</data>
+      <data key="d14">residential</data>
+      <data key="d16">30</data>
+      <data key="d17">Via Giovanni Livraghi</data>
+      <data key="d18">False</data>
+      <data key="d19">False</data>
+      <data key="d20">22.41605556038004</data>
+      <data key="d22">30.0</data>
+      <data key="d23">2.6899266672456053</data>
+      <data key="d24">34.1</data>
+      <data key="d25">False</data>
+      <data key="d26">Via Giovanni Livraghi</data>
+      <data key="d27">22.42</data>
+      <data key="d28">30.0</data>
+      <data key="d29">2.69</data>
+      <data key="d30">False</data>
+      <data key="d31">1</data>
+      <data key="d32">False</data>
+    </edge>
+    <data key="d0">2026-05-23 13:18:40</data>
+    <data key="d1">OSMnx 2.1.0</data>
+    <data key="d2">epsg:4326</data>
+    <data key="d3">True</data>
+  </graph>
+</graphml>
