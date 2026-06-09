@@ -85,3 +85,44 @@ Nella cartella `pddl/problems/` trovi scenari preconfigurati per validare singol
 - `test_minimal.pddl`: Test base di movimento tra due nodi.
 - `test_semaforo_rosso.pddl`: Verifica la capacità del veicolo di attendere il verde.
 - `test_semaforo_verde.pddl`: Test di attraversamento immediato.
+
+---
+
+## 🗺️ Elementi OSM Mappati in PDDL
+
+Tutti i dati del problema PDDL sono **dati reali** estratti da OpenStreetMap tramite OSMnx e SUMO. La pipeline scarica e converte automaticamente gli attributi OSM in predicati e funzioni PDDL+.
+
+
+### Corrispondenza OSM → PDDL
+
+| Elemento OSM | Tag / Attributo OSM | Tipo PDDL | Predicato / Funzione |
+|---|---|---|---|
+| **Semaforo** | `highway=traffic_signals` | `traffic-light` (prefisso `tl`) | `(light-green/yellow/red ...)` |
+| **Attraversamento pedonale** | `highway=crossing` | `crossing` (prefisso `ped`) | `(ped-active ...)`, `(ped-done ...)` |
+| **Segnale di stop / precedenza** | `highway=stop` o `highway=give_way` | predicato su `street` | `(has-stop ...)` |
+| **Topologia stradale** | Archi OSM direzionati | — | `(adjacent ?a ?b)` per ogni arco |
+| **Distanza reale arco** | `length` (metri, da OSM) | funzione numerica | `(= (distance ?a ?b) <m>)` |
+| **Limite di velocità** | `maxspeed` → `speed_kph` (km/h → m/s) | funzione numerica | `(= (speed-limit ?a ?b) <m/s>)` |
+| **Coordinate nodo** | `x`, `y` UTM (EPSG:32632) | — | usate come fallback per distanza euclidea |
+| **ID OpenStreetMap** | `osmid` | — | incluso nell'identificatore PDDL: `st{osmid}_{nome_via}` |
+
+### Dettaglio tipi di nodo
+
+- **`street`** — incroci ordinari (a T, a X, dead-end): diventano nodi percorribili liberamente.
+- **`traffic-light`** — nodi semaforici reali; il pianificatore deve attendere la fase verde. Parametri: verde 30 s, giallo 5 s, rosso 30 s (configurabili via CLI).
+- **`crossing`** — attraversamenti pedonali reali; il pianificatore deve attendere la fine del transito pedonale. Parametri: attivazione a 30 s, durata 15 s (configurabili).
+
+### Valori numerici reali presenti nel problema di Bologna
+
+- **Distanze**: da 2,7 m (tratto cortissimo su Via Quattro Novembre) a 357,9 m (Via Francesco Rizzoli).
+- **Limiti di velocità**: principalmente 30 km/h (8,333 m/s) nelle ZTL, con alcuni tratti a 20 km/h (5,556 m/s) e 10 km/h (2,778 m/s) nelle piazze.
+- **Nodi totali**: ~95 nodi (92 strade, 2 semafori, 1 attraversamento pedonale).
+- **Archi totali**: ~168 connessioni direzionate.
+
+### Elementi OSM disponibili ma non ancora in PDDL
+
+I seguenti dati vengono estratti e salvati nel GraphML ma non sono ancora modellati nel dominio PDDL:
+- Rotatorie (`junction=roundabout`)
+- Numero di corsie (`lanes`)
+- Senso unico (`oneway`)
+- Tipo di strada (`highway`: secondary, residential, living_street, ecc.)
