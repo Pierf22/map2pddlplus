@@ -38,6 +38,7 @@ GOAL_LATLON    = (44.501217, 11.369594)   # Rotonda Bernardino Spada (nord-est)
 ALPHA          = 1.5
 GAMMA          = 0.5
 MAX_REDUCTION  = 0.90
+PEAK_FLOW      = 3000   # veic/ora stimati sull'arco più trafficato in ora di punta
 
 WEIGHTS_S1: dict[str, int] = {
     "railway=station":10,"aeroway=aerodrome":10,
@@ -508,28 +509,20 @@ def main() -> None:
     print(f"  Start: {start_id}  (a {sd:.0f}m da Piazza Malpighi)")
     print(f"  Goal:  {goal_id}   (a {gd:.0f}m da Rotonda Bernardino Spada)")
 
-    # ── 2. Routing con Dijkstra BASE (velocità OSM originali) ────────────────
-    # Dijkstra networkx garantisce ottimalità; PDDL generato solo per documentazione
-    print("\n[2/6] Dijkstra con velocità OSM (percorso base ottimale) …")
-    for u,v,k,edata in G.edges(keys=True,data=True):
-        spd = max(float(edata.get("speed_kph",30) or 30), 1.0)
-        edata["time_base"] = edata["length"] / (spd/3.6)
-
-    base_osmid_path = nx.shortest_path(G, start_n, goal_n, weight="time_base")
-    # Calcola tempo cumulativo per ogni nodo
-    cum = 0.0; time_seq_base = [0.0]
-    for u,v in zip(base_osmid_path, base_osmid_path[1:]):
-        cum += G[u][v][min(G[u][v].keys())].get("time_base",0)
-        time_seq_base.append(cum)
-    time_base = cum
-    base_steps = osmids_to_steps(base_osmid_path, time_seq_base)
-    print(f"  Percorso base: {len(base_osmid_path)} nodi, {fmt_time(time_base)}")
-
-    # PDDL per documentazione (non usato per routing)
+    # ── 2. Routing BASE con PDDL+ENHSP (velocità OSM originali) ─────────────
+    print("\n[2/6] PDDL+ENHSP con velocità OSM (percorso base ottimale) …")
     pddl_base = generate_pddl(G, id_map, start_id=start_id, goal_id=goal_id)
     pddl_base = pddl_base.replace("GOAL_PLACEHOLDER", goal_id)
     p1 = SCENARIO_OUT / "map1_base.pddl"; p1.write_text(pddl_base)
     print(f"  PDDL salvato: {p1}  ({p1.stat().st_size//1024} KB)")
+
+    print("  ENHSP in esecuzione …")
+    solved_base, elapsed_base, out_base = run_enhsp(str(p1))
+    if not solved_base:
+        raise RuntimeError(f"ENHSP non ha trovato un piano base ({elapsed_base}s)")
+    base_steps = parse_plan(out_base)
+    time_base  = base_steps[-1]["t"] if base_steps else 0.0
+    print(f"  Percorso base: {len(base_steps)} passi, {fmt_time(time_base)}  (ENHSP {elapsed_base}s)")
 
     # ── 3. POI attivi Scenario 1 ──────────────────────────────────────────────
     print("\n[3/6] Carico POI e applico Gravity Model …")
@@ -581,29 +574,28 @@ def main() -> None:
                 cos_t  = float(np.dot(d_vec, a_vec) / norm_) if norm_ > 0 else 0.0
                 traffic[(u, v, k)] += gravity * (1.0 + GAMMA * cos_t)
 
+    # volume(e) in veic/ora: scala il traffico relativo al flusso di punta stimato
     max_t = max(traffic.values()) or 1.0
-    traffic_norm = {e: t / max_t for e, t in traffic.items()}
+    volume = {e: (t / max_t) * PEAK_FLOW for e, t in traffic.items()}
 
-    # Capacità normalizzata C_norm
+    # Capacità assoluta in veic/ora
     capacities = {(u,v,k): get_capacity(G[u][v][k]) for u,v,k in G.edges(keys=True)}
-    max_c = max(capacities.values()) or 1.0
-    C_norm = {e: c / max_c for e, c in capacities.items()}
 
-    # BPR: t(e) = t0 × (1 + 0.15 × (T_norm/C_norm)^4)
+    # BPR: t(e) = t0 × (1 + 0.15 × (volume/capacity)^4)
     total_red = 0.0
     for u, v, k, edata in G.edges(keys=True, data=True):
         base_kph = float(edata.get("_base_kph", 30) or 30)
         length   = float(edata.get("length", 1) or 1)
         t0       = length / max(base_kph / 3.6, 0.1)
-        tnorm    = traffic_norm.get((u, v, k), 0.0)
-        cnorm    = C_norm.get((u, v, k), 0.1)
-        ratio    = min(tnorm / cnorm if cnorm > 0 else 0.0, 2.0)   # cap a 2× per stabilità BPR
+        vol      = volume.get((u, v, k), 0.0)
+        cap      = capacities.get((u, v, k), 600.0)
+        ratio    = min(vol / cap if cap > 0 else 0.0, 2.0)   # cap a 2× per stabilità BPR
         bpr_t    = t0 * (1.0 + 0.15 * ratio ** 4)
         sat      = ratio
 
         edata["bpr_time"]      = round(bpr_t, 3)
         edata["_saturation"]   = round(sat, 4)
-        edata["_traffic_norm"] = round(tnorm, 4)
+        edata["_traffic_norm"] = round(vol / PEAK_FLOW, 4)
         edata["speed_kph"]     = round(length / bpr_t * 3.6, 2)
         edata["_congestion"]   = round(min((bpr_t - t0) / t0, 0.99), 4) if t0 > 0 else 0.0
         total_red += edata["_congestion"]
@@ -618,22 +610,20 @@ def main() -> None:
     print(f"  Percorso base su rete congestionata: {fmt_time(time_base_congested)}")
     print(f"  Distanza percorso base: {km_base:.1f} km")
 
-    # ── 5. Routing con Dijkstra S1 (BPR travel-time) ─────────────────────────
-    print("\n[4/6] Dijkstra con BPR travel-time (percorso ottimale) …")
-    s1_osmid_path = nx.shortest_path(G, start_n, goal_n, weight="bpr_time")
-    cum3 = 0.0; time_seq_s1 = [0.0]
-    for u,v in zip(s1_osmid_path, s1_osmid_path[1:]):
-        cum3 += G[u][v][min(G[u][v].keys())].get("bpr_time", 0)
-        time_seq_s1.append(cum3)
-    time_optimal = cum3
-    s1_steps = osmids_to_steps(s1_osmid_path, time_seq_s1)
-    print(f"  Percorso ottimale: {len(s1_osmid_path)} nodi, {fmt_time(time_optimal)}")
-
-    # PDDL per documentazione (con velocità congestionate)
+    # ── 5. Routing OTTIMALE con PDDL+ENHSP (velocità BPR congestionate) ───────
+    print("\n[4/6] PDDL+ENHSP con velocità BPR congestionate (percorso ottimale) …")
     pddl_s1 = generate_pddl(G, id_map, start_id=start_id, goal_id=goal_id)
     pddl_s1 = pddl_s1.replace("GOAL_PLACEHOLDER", goal_id)
     p3 = SCENARIO_OUT / "map3_ottimale.pddl"; p3.write_text(pddl_s1)
     print(f"  PDDL salvato: {p3}  ({p3.stat().st_size//1024} KB)")
+
+    print("  ENHSP in esecuzione …")
+    solved_s1, elapsed_s1, out_s1 = run_enhsp(str(p3))
+    if not solved_s1:
+        raise RuntimeError(f"ENHSP non ha trovato un piano ottimale ({elapsed_s1}s)")
+    s1_steps     = parse_plan(out_s1)
+    time_optimal = s1_steps[-1]["t"] if s1_steps else 0.0
+    print(f"  Percorso ottimale: {len(s1_steps)} passi, {fmt_time(time_optimal)}  (ENHSP {elapsed_s1}s)")
 
     s1_osmids = plan_osmids(s1_steps, G)
     km_s1 = route_km(G, s1_osmids)
