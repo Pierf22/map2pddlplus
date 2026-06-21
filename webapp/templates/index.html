@@ -186,6 +186,38 @@ html, body { height: 100%; font-family: 'DM Sans', sans-serif; color: var(--text
 }
 .btn-secondary:hover:not(:disabled) { background: #f1f5f9; border-color: #cbd5e1; }
 
+/* ── SIMPLIFY SLIDER ────────────────────────────────────────────── */
+.simplify-row {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 8px 10px;
+  background: var(--surface);
+  border: 1.5px solid var(--sb-border);
+  border-radius: var(--radius);
+}
+.simplify-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.simplify-label { font-size: 11px; font-weight: 600; color: var(--text); }
+.simplify-value {
+  font-size: 11px;
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--blue);
+  font-weight: 600;
+  min-width: 54px;
+  text-align: right;
+}
+.simplify-slider {
+  width: 100%;
+  accent-color: var(--blue);
+  cursor: pointer;
+  height: 4px;
+}
+.simplify-hint { font-size: 10px; color: var(--muted); line-height: 1.4; }
+
 /* ── AREA INFO ──────────────────────────────────────────────────── */
 .area-card {
   background: var(--blue-lt);
@@ -702,6 +734,16 @@ html, body { height: 100%; font-family: 'DM Sans', sans-serif; color: var(--text
             <span class="info-val" id="info-roads">—</span>
           </div>
         </div>
+
+        <div class="simplify-row">
+          <div class="simplify-header">
+            <span class="simplify-label">Delta semplificazione</span>
+            <span class="simplify-value" id="simplify-val">Nessuna</span>
+          </div>
+          <input type="range" class="simplify-slider" id="simplify-slider"
+                 min="0" max="50" step="5" value="0">
+          <span class="simplify-hint">Raggruppa nodi entro N metri — algoritmo ophois. Riduce il numero di incroci nel PDDL.</span>
+        </div>
       </div>
 
       <!-- Progress (hidden until generate clicked) -->
@@ -1182,6 +1224,14 @@ document.querySelectorAll('.view-tab').forEach(btn => {
 });
 
 /* ─────────────────────────────────────────────────────────────────
+   SIMPLIFY SLIDER
+───────────────────────────────────────────────────────────────── */
+document.getElementById('simplify-slider').addEventListener('input', function() {
+  document.getElementById('simplify-val').textContent =
+    this.value === '0' ? 'Nessuna' : `${this.value} m`;
+});
+
+/* ─────────────────────────────────────────────────────────────────
    GENERATE PIPELINE
 ───────────────────────────────────────────────────────────────── */
 const logTerminal = document.getElementById('log-terminal');
@@ -1224,7 +1274,10 @@ document.getElementById('generate-btn').addEventListener('click', async function
     const res = await fetch('/generate', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ bbox: currentBbox }),
+      body: JSON.stringify({
+        bbox: currentBbox,
+        simplify_delta: parseInt(document.getElementById('simplify-slider').value, 10),
+      }),
     });
     const { job_id } = await res.json();
     streamLogs(job_id);

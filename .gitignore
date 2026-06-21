@@ -63,3 +63,4 @@ cache/
 *.cache
 data/sumo_xml/*.xml.bak
 pddl/problems/generated_*.pddl
+/docs/**

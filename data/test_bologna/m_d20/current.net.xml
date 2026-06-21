@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-06-20T19:55:18.074524+01:00 by Eclipse SUMO netconvert v1_27_0+0016-10c2af4d19b
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="/home/pierfo/Documents/AutomatedPlanning/urban_traffic_planner/data/test_bologna/m_d20/current.nod.xml"/>
+        <edge-files value="/home/pierfo/Documents/AutomatedPlanning/urban_traffic_planner/data/test_bologna/m_d20/current.edg.xml"/>
+        <tllogic-files value="/home/pierfo/Documents/AutomatedPlanning/urban_traffic_planner/data/test_bologna/m_d20/current.tll.xml"/>
+    </input>
+
+    <output>
+        <output-file value="/home/pierfo/Documents/AutomatedPlanning/urban_traffic_planner/data/test_bologna/m_d20/current.net.xml"/>
+        <output.street-names value="true"/>
+    </output>
+
+    <processing>
+        <geometry.remove value="true"/>
+        <roundabouts.guess value="true"/>
+        <lefthand value="false"/>
+    </processing>
+
+    <tls_building>
+        <tls.guess-signals value="true"/>
+    </tls_building>
+
+    <junctions>
+        <junctions.join value="true"/>
+    </junctions>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="-686124.05,-4929210.51" convBoundary="0.00,0.00,433.78,253.41" origBoundary="686124.05,4929210.51,686557.83,4929463.92" projParameter="!"/>
+
+    <edge id=":250762995_0" function="internal">
+        <lane id=":250762995_0_0" index="0" speed="3.65" length="4.67" shape="349.36,254.61 347.93,254.80 347.10,254.47 346.87,253.61 347.24,252.21"/>
+    </edge>
+    <edge id=":251152051_0" function="internal">
+        <lane id=":251152051_0_0" index="0" speed="7.00" length="4.75" shape="430.26,169.99 431.08,169.10 431.67,168.10 432.03,166.99 432.14,165.78"/>
+    </edge>
+    <edge id=":251152051_1" function="internal">
+        <lane id=":251152051_1_0" index="0" speed="3.65" length="4.67" shape="434.50,174.78 435.93,174.58 436.76,174.91 437.00,175.78 436.63,177.17"/>
+    </edge>
+
+    <edge id="250762995_251152051_0" from="250762995" to="251152051" name="Via Francesco Rizzoli" priority="1">
+        <lane id="250762995_251152051_0_0" index="0" speed="8.33" length="116.67" shape="342.99,247.43 430.26,169.99"/>
+        <lane id="250762995_251152051_0_1" index="1" speed="8.33" length="116.67" shape="345.11,249.82 432.38,172.38"/>
+        <lane id="250762995_251152051_0_2" index="2" speed="8.33" length="116.67" shape="347.24,252.21 434.50,174.78"/>
+    </edge>
+    <edge id="251152051_250762995_0" from="251152051" to="250762995" name="Via Caprarie|Via Calzolerie" priority="1">
+        <lane id="251152051_250762995_0_0" index="0" speed="8.33" length="116.67" shape="436.63,177.17 349.36,254.61"/>
+    </edge>
+    <edge id="251152051_280145669_0" from="251152051" to="280145669" name="Piazza della Mercanzia|Via Castiglione" priority="1">
+        <lane id="251152051_280145669_0_0" index="0" speed="8.33" length="165.78" shape="432.14,165.78 431.58,0.01"/>
+    </edge>
+    <edge id="386234418_10979230975_0" from="386234418" to="10979230975" name="Piazza de&apos; Celestini" priority="1">
+        <lane id="386234418_10979230975_0_0" index="0" speed="8.33" length="179.27" shape="24.04,0.39 1.59,178.25"/>
+    </edge>
+
+    <junction id="10979230975" type="dead_end" x="0.00" y="178.05" incLanes="386234418_10979230975_0_0" intLanes="" shape="3.17,178.45 0.00,178.05"/>
+    <junction id="250762995" type="priority" x="348.30" y="253.41" incLanes="251152051_250762995_0_0" intLanes=":250762995_0_0" shape="348.30,253.41 350.42,255.80 348.30,253.41">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="251152051" type="priority" x="433.78" y="177.56" incLanes="250762995_251152051_0_0 250762995_251152051_0_1 250762995_251152051_0_2" intLanes=":251152051_0_0 :251152051_1_0" shape="433.74,165.78 430.54,165.79 430.39,166.93 430.21,167.44 429.95,167.93 429.61,168.38 429.20,168.79 437.69,178.37 435.52,178.51 434.75,176.95 434.20,174.31 433.86,170.59">
+        <request index="0" response="00" foes="00" cont="0"/>
+        <request index="1" response="00" foes="00" cont="0"/>
+    </junction>
+    <junction id="280145669" type="dead_end" x="433.18" y="0.00" incLanes="251152051_280145669_0_0" intLanes="" shape="429.98,0.01 433.18,-0.00"/>
+    <junction id="386234418" type="dead_end" x="22.45" y="0.19" incLanes="" intLanes="" shape="22.45,0.19 25.62,0.59"/>
+
+    <connection from="250762995_251152051_0" to="251152051_280145669_0" fromLane="0" toLane="0" via=":251152051_0_0" dir="r" state="M"/>
+    <connection from="250762995_251152051_0" to="251152051_250762995_0" fromLane="2" toLane="0" via=":251152051_1_0" dir="t" state="M"/>
+    <connection from="251152051_250762995_0" to="250762995_251152051_0" fromLane="0" toLane="2" via=":250762995_0_0" dir="t" state="M"/>
+
+    <connection from=":250762995_0" to="250762995_251152051_0" fromLane="0" toLane="2" dir="t" state="M"/>
+    <connection from=":251152051_0" to="251152051_280145669_0" fromLane="0" toLane="0" dir="r" state="M"/>
+    <connection from=":251152051_1" to="251152051_250762995_0" fromLane="0" toLane="0" dir="t" state="M"/>
+
+</net>

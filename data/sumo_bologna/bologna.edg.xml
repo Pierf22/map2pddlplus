@@ -1,0 +1,1039 @@
+<?xml version='1.0' encoding='utf-8'?>
+<edges>
+  <edge id="0_1_0" from="0" to="1" numLanes="1" speed="8.33" priority="1" name="Strada Maggiore" />
+  <edge id="0_2_0" from="0" to="2" numLanes="1" speed="8.33" priority="1" name="Via Castiglione" />
+  <edge id="0_3_0" from="0" to="3" numLanes="1" speed="8.33" priority="1" name="Via Francesco Rizzoli" />
+  <edge id="1_91_0" from="1" to="91" numLanes="2" speed="8.33" priority="1" name="Via Giuseppe Mazzini" />
+  <edge id="1_21_0" from="1" to="21" numLanes="1" speed="13.89" priority="1" name="Viale Giambattista Ercolani" />
+  <edge id="1_37_0" from="1" to="37" numLanes="3" speed="13.89" priority="1" name="Viale Giosuè Carducci" />
+  <edge id="2_4_0" from="2" to="4" numLanes="2" speed="8.33" priority="1" name="Via Luigi Carlo Farini" />
+  <edge id="3_26_0" from="3" to="26" numLanes="4" speed="8.33" priority="1" name="Via Guglielmo Marconi" />
+  <edge id="3_27_0" from="3" to="27" numLanes="2" speed="8.33" priority="1" name="Piazza Malpighi" />
+  <edge id="3_0_0" from="3" to="0" numLanes="1" speed="8.33" priority="1" name="Via Francesco Rizzoli" />
+  <edge id="91_92_0" from="91" to="92" numLanes="2" speed="8.33" priority="1" name="Via Ernesto Masi" />
+  <edge id="91_93_0" from="91" to="93" numLanes="3" speed="8.33" priority="1" name="Via Giuseppe Mazzini" />
+  <edge id="91_299_0" from="91" to="299" numLanes="1" speed="8.33" priority="1" name="Via Pelagio Palagi" />
+  <edge id="21_1_0" from="21" to="1" numLanes="3" speed="13.89" priority="1" name="Viale Giambattista Ercolani" />
+  <edge id="21_133_0" from="21" to="133" numLanes="2" speed="8.33" priority="1" name="Via Antonio Zanolini" />
+  <edge id="21_20_0" from="21" to="20" numLanes="3" speed="13.89" priority="1" name="Viale Quirico Filopanti" />
+  <edge id="21_79_0" from="21" to="79" numLanes="1" speed="8.33" priority="1" name="Via San Vitale" />
+  <edge id="37_38_0" from="37" to="38" numLanes="3" speed="13.89" priority="1" name="Viale Giosuè Carducci" />
+  <edge id="37_1_0" from="37" to="1" numLanes="3" speed="13.89" priority="1" name="Viale Giosuè Carducci" />
+  <edge id="4_83_0" from="4" to="83" numLanes="1" speed="8.33" priority="1" name="Piazza Cavour" />
+  <edge id="26_3_0" from="26" to="3" numLanes="4" speed="8.33" priority="1" name="Via Guglielmo Marconi" />
+  <edge id="26_73_0" from="26" to="73" numLanes="1" speed="8.33" priority="1" name="Via delle Lame" />
+  <edge id="26_282_0" from="26" to="282" numLanes="3" speed="8.33" priority="1" name="Via Guglielmo Marconi" />
+  <edge id="27_78_0" from="27" to="78" numLanes="2" speed="8.33" priority="1" name="Piazza Malpighi" />
+  <edge id="27_3_0" from="27" to="3" numLanes="2" speed="8.33" priority="1" name="Piazza Malpighi" />
+  <edge id="83_84_0" from="83" to="84" numLanes="2" speed="8.33" priority="1" name="Via Giuseppe Garibaldi" />
+  <edge id="5_6_0" from="5" to="6" numLanes="2" speed="8.33" priority="1" name="Via dei Sabbioni" />
+  <edge id="5_7_0" from="5" to="7" numLanes="2" speed="8.33" priority="1" name="Via Castiglione" />
+  <edge id="5_8_0" from="5" to="8" numLanes="2" speed="8.33" priority="1" name="Via Castiglione" />
+  <edge id="6_5_0" from="6" to="5" numLanes="2" speed="8.33" priority="1" name="Via dei Sabbioni" />
+  <edge id="7_36_0" from="7" to="36" numLanes="3" speed="13.89" priority="1" name="Viale Giovanni Gozzadini" />
+  <edge id="7_5_0" from="7" to="5" numLanes="2" speed="8.33" priority="1" name="Via Castiglione" />
+  <edge id="7_85_0" from="7" to="85" numLanes="2" speed="8.33" priority="1" name="Viale Dodici Giugno" />
+  <edge id="7_154_0" from="7" to="154" numLanes="3" speed="13.89" priority="1" name="Viale Enrico Panzacchi" />
+  <edge id="8_5_0" from="8" to="5" numLanes="2" speed="8.33" priority="1" name="Via Castiglione" />
+  <edge id="8_9_0" from="8" to="9" numLanes="2" speed="9.45" priority="1" name="Via Vittorio Putti" />
+  <edge id="8_375_0" from="8" to="375" numLanes="2" speed="9.45" priority="1" name="Via Castiglione" />
+  <edge id="36_39_0" from="36" to="39" numLanes="3" speed="13.89" priority="1" name="Viale Giovanni Gozzadini" />
+  <edge id="36_7_0" from="36" to="7" numLanes="3" speed="13.89" priority="1" name="Viale Giovanni Gozzadini" />
+  <edge id="85_84_0" from="85" to="84" numLanes="1" speed="8.33" priority="1" name="Via Vascelli" />
+  <edge id="154_7_0" from="154" to="7" numLanes="3" speed="13.89" priority="1" name="Viale Enrico Panzacchi" />
+  <edge id="154_152_0" from="154" to="152" numLanes="3" speed="13.89" priority="1" name="Piazza di Porta San Mamolo" />
+  <edge id="9_8_0" from="9" to="8" numLanes="2" speed="9.45" priority="1" name="Via Vittorio Putti" />
+  <edge id="375_153_0" from="375" to="153" numLanes="1" speed="9.45" priority="1" name="Via Gaibara" />
+  <edge id="375_8_0" from="375" to="8" numLanes="2" speed="9.45" priority="1" name="Via Santa Liberata" />
+  <edge id="375_373_0" from="375" to="373" numLanes="1" speed="8.33" priority="1" name="Via Siepelunga" />
+  <edge id="10_11_0" from="10" to="11" numLanes="3" speed="13.89" priority="1" name="Viale Giovanni Vicini" />
+  <edge id="10_78_0" from="10" to="78" numLanes="2" speed="8.33" priority="1" name="Via Sant'Isaia" />
+  <edge id="10_32_0" from="10" to="32" numLanes="3" speed="13.89" priority="1" name="Viale Carlo Pepoli" />
+  <edge id="11_31_0" from="11" to="31" numLanes="3" speed="13.89" priority="1" name="Viale Giovanni Vicini" />
+  <edge id="11_10_0" from="11" to="10" numLanes="3" speed="13.89" priority="1" name="Viale Giovanni Vicini" />
+  <edge id="78_27_0" from="78" to="27" numLanes="2" speed="8.33" priority="1" name="Piazza Malpighi" />
+  <edge id="32_40_0" from="32" to="40" numLanes="3" speed="13.89" priority="1" name="Viale Carlo Pepoli" />
+  <edge id="32_130_0" from="32" to="130" numLanes="2" speed="8.33" priority="1" name="Via Filippo Turati" />
+  <edge id="32_10_0" from="32" to="10" numLanes="3" speed="13.89" priority="1" name="Viale Carlo Pepoli" />
+  <edge id="31_11_0" from="31" to="11" numLanes="3" speed="13.89" priority="1" name="Viale Giovanni Vicini" />
+  <edge id="31_42_0" from="31" to="42" numLanes="3" speed="13.89" priority="1" name="Viale Giovanni Vicini" />
+  <edge id="12_10_0" from="12" to="10" numLanes="1" speed="8.33" priority="1" name="Via Andrea Costa" />
+  <edge id="12_124_0" from="12" to="124" numLanes="1" speed="8.33" priority="1" name="Via Montefiorino" />
+  <edge id="12_130_0" from="12" to="130" numLanes="2" speed="8.33" priority="1" name="Via Irma Bandiera" />
+  <edge id="12_437_0" from="12" to="437" numLanes="3" speed="11.11" priority="1" name="Via Andrea Costa" />
+  <edge id="124_125_0" from="124" to="125" numLanes="1" speed="13.89" priority="1" name="Viale M. K. Gandhi" />
+  <edge id="124_103_0" from="124" to="103" numLanes="1" speed="8.33" priority="1" name="Via del Timavo" />
+  <edge id="124_128_0" from="124" to="128" numLanes="2" speed="13.89" priority="1" name="Via Tolmino" />
+  <edge id="124_12_0" from="124" to="12" numLanes="1" speed="8.33" priority="1" name="Via Montefiorino" />
+  <edge id="130_32_0" from="130" to="32" numLanes="2" speed="8.33" priority="1" name="Via Filippo Turati" />
+  <edge id="130_131_0" from="130" to="131" numLanes="2" speed="8.33" priority="1" name="Via Irma Bandiera" />
+  <edge id="130_12_0" from="130" to="12" numLanes="2" speed="8.33" priority="1" name="Via Irma Bandiera" />
+  <edge id="437_422_0" from="437" to="422" numLanes="2" speed="13.89" priority="1" name="Via Andrea Costa" />
+  <edge id="437_12_0" from="437" to="12" numLanes="3" speed="11.11" priority="1" name="Via Andrea Costa" />
+  <edge id="13_14_0" from="13" to="14" numLanes="2" speed="8.33" priority="1" name="Via dei Mille" />
+  <edge id="13_15_0" from="13" to="15" numLanes="1" speed="8.33" priority="1" name="Via dell'Indipendenza" />
+  <edge id="13_16_0" from="13" to="16" numLanes="1" speed="8.33" priority="1" name="Via Irnerio" />
+  <edge id="14_45_0" from="14" to="45" numLanes="1" speed="8.33" priority="1" name="Via Giovanni Amendola" />
+  <edge id="14_72_0" from="14" to="72" numLanes="3" speed="8.33" priority="1" name="Via Guglielmo Marconi" />
+  <edge id="14_43_0" from="14" to="43" numLanes="1" speed="8.33" priority="1" name="Via Don Giovanni Minzoni" />
+  <edge id="15_44_0" from="15" to="44" numLanes="1" speed="8.33" priority="1" name="Piazza Venti Settembre" />
+  <edge id="15_44_1" from="15" to="44" numLanes="1" speed="8.33" priority="1" name="Piazza Venti Settembre" />
+  <edge id="16_13_0" from="16" to="13" numLanes="1" speed="8.33" priority="1" name="Via Irnerio" />
+  <edge id="16_66_0" from="16" to="66" numLanes="2" speed="8.33" priority="1" name="Via Irnerio" />
+  <edge id="45_14_0" from="45" to="14" numLanes="1" speed="8.33" priority="1" name="Via Giovanni Amendola" />
+  <edge id="45_30_0" from="45" to="30" numLanes="1" speed="8.33" priority="1" name="Via Cesare Boldrini" />
+  <edge id="72_14_0" from="72" to="14" numLanes="1" speed="8.33" priority="1" name="Via Guglielmo Marconi" />
+  <edge id="72_75_0" from="72" to="75" numLanes="1" speed="8.33" priority="1" name="Via Guglielmo Marconi" />
+  <edge id="43_119_0" from="43" to="119" numLanes="2" speed="8.33" priority="1" name="Via Amedeo Parmeggiani" />
+  <edge id="43_118_0" from="43" to="118" numLanes="3" speed="13.89" priority="1" name="Viale Pietro Pietramellara" />
+  <edge id="43_426_0" from="43" to="426" numLanes="3" speed="13.89" priority="1" name="Viale Pietro Pietramellara" />
+  <edge id="43_14_0" from="43" to="14" numLanes="1" speed="8.33" priority="1" name="Via Don Giovanni Minzoni" />
+  <edge id="44_393_0" from="44" to="393" numLanes="3" speed="13.89" priority="1" name="Viale Angelo Masini" />
+  <edge id="44_439_0" from="44" to="439" numLanes="1" speed="8.33" priority="1" name="Via Giacomo Matteotti" />
+  <edge id="44_28_0" from="44" to="28" numLanes="3" speed="8.33" priority="1" name="Viale Pietro Pietramellara" />
+  <edge id="66_19_0" from="66" to="19" numLanes="4" speed="8.33" priority="1" name="Via Irnerio" />
+  <edge id="66_16_0" from="66" to="16" numLanes="1" speed="8.33" priority="1" name="Via Irnerio" />
+  <edge id="17_18_0" from="17" to="18" numLanes="1" speed="8.33" priority="1" name="Via Irnerio" />
+  <edge id="17_19_0" from="17" to="19" numLanes="2" speed="8.33" priority="1" name="Via Irnerio" />
+  <edge id="18_17_0" from="18" to="17" numLanes="1" speed="8.33" priority="1" name="Via Irnerio" />
+  <edge id="18_440_0" from="18" to="440" numLanes="2" speed="8.33" priority="1" name="Via Irnerio" />
+  <edge id="19_17_0" from="19" to="17" numLanes="2" speed="8.33" priority="1" name="Via Irnerio" />
+  <edge id="19_71_0" from="19" to="71" numLanes="2" speed="8.33" priority="1" name="Via del Borgo di San Pietro" />
+  <edge id="19_66_0" from="19" to="66" numLanes="4" speed="8.33" priority="1" name="Via Irnerio" />
+  <edge id="440_18_0" from="440" to="18" numLanes="1" speed="8.33" priority="1" name="Via Irnerio" />
+  <edge id="440_20_0" from="440" to="20" numLanes="1" speed="8.33" priority="1" name="Piazza di Porta San Donato" />
+  <edge id="440_20_1" from="440" to="20" numLanes="2" speed="8.33" priority="1" name="Via Irnerio" />
+  <edge id="71_25_0" from="71" to="25" numLanes="3" speed="13.89" priority="1" name="Viale Angelo Masini" />
+  <edge id="71_393_0" from="71" to="393" numLanes="1" speed="13.89" priority="1" name="Viale Angelo Masini" />
+  <edge id="71_19_0" from="71" to="19" numLanes="2" speed="8.33" priority="1" name="Via del Borgo di San Pietro" />
+  <edge id="20_21_0" from="20" to="21" numLanes="1" speed="13.89" priority="1" name="Viale Quirico Filopanti" />
+  <edge id="20_77_0" from="20" to="77" numLanes="4" speed="8.33" priority="1" name="Via Faustino Malaguti" />
+  <edge id="20_99_0" from="20" to="99" numLanes="2" speed="13.89" priority="1" name="Viale Carlo Berti Pichat" />
+  <edge id="20_100_0" from="20" to="100" numLanes="1" speed="8.33" priority="1" name="Via San Donato" />
+  <edge id="20_440_0" from="20" to="440" numLanes="2" speed="8.33" priority="1" name="Via Irnerio" />
+  <edge id="77_20_0" from="77" to="20" numLanes="4" speed="8.33" priority="1" name="Via Faustino Malaguti" />
+  <edge id="77_133_0" from="77" to="133" numLanes="2" speed="8.33" priority="1" name="Via Antonio Zanolini" />
+  <edge id="77_101_0" from="77" to="101" numLanes="2" speed="8.33" priority="1" name="Via Enrico Berlinguer" />
+  <edge id="99_22_0" from="99" to="22" numLanes="2" speed="13.89" priority="1" name="Viale Carlo Berti Pichat" />
+  <edge id="99_20_0" from="99" to="20" numLanes="3" speed="13.89" priority="1" name="Viale Carlo Berti Pichat" />
+  <edge id="100_101_0" from="100" to="101" numLanes="2" speed="8.33" priority="1" name="Via San Donato" />
+  <edge id="133_77_0" from="133" to="77" numLanes="2" speed="8.33" priority="1" name="Via Antonio Zanolini" />
+  <edge id="133_21_0" from="133" to="21" numLanes="2" speed="8.33" priority="1" name="Via Antonio Zanolini" />
+  <edge id="79_80_0" from="79" to="80" numLanes="1" speed="8.33" priority="1" name="Via San Vitale" />
+  <edge id="22_23_0" from="22" to="23" numLanes="3" speed="8.33" priority="1" name="Via Camillo Ranzani" />
+  <edge id="22_24_0" from="22" to="24" numLanes="2" speed="13.89" priority="1" name="Viale Carlo Berti Pichat" />
+  <edge id="22_99_0" from="22" to="99" numLanes="3" speed="13.89" priority="1" name="Viale Carlo Berti Pichat" />
+  <edge id="23_22_0" from="23" to="22" numLanes="3" speed="8.33" priority="1" name="Via Camillo Ranzani" />
+  <edge id="24_25_0" from="24" to="25" numLanes="1" speed="13.89" priority="1" name="Viale Carlo Berti Pichat" />
+  <edge id="24_22_0" from="24" to="22" numLanes="3" speed="13.89" priority="1" name="Viale Carlo Berti Pichat" />
+  <edge id="25_17_0" from="25" to="17" numLanes="1" speed="8.33" priority="1" name="Via Mascarella" />
+  <edge id="25_24_0" from="25" to="24" numLanes="1" speed="13.89" priority="1" name="Piazza di Porta Mascarella" />
+  <edge id="25_54_0" from="25" to="54" numLanes="3" speed="13.89" priority="1" name="Via Stalingrado" />
+  <edge id="25_71_0" from="25" to="71" numLanes="3" speed="13.89" priority="1" name="Viale Angelo Masini" />
+  <edge id="54_308_0" from="54" to="308" numLanes="2" speed="8.33" priority="1" name="Via del Lavoro" />
+  <edge id="54_309_0" from="54" to="309" numLanes="3" speed="8.33" priority="1" name="Via Sebastiano Serlio" />
+  <edge id="54_51_0" from="54" to="51" numLanes="4" speed="13.89" priority="1" name="Via Stalingrado" />
+  <edge id="54_25_0" from="54" to="25" numLanes="3" speed="13.89" priority="1" name="Via Stalingrado" />
+  <edge id="73_74_0" from="73" to="74" numLanes="2" speed="8.33" priority="1" name="Via delle Lame" />
+  <edge id="73_75_0" from="73" to="75" numLanes="1" speed="8.33" priority="1" name="Via Riva di Reno" />
+  <edge id="282_26_0" from="282" to="26" numLanes="1" speed="8.33" priority="1" name="Via Guglielmo Marconi" />
+  <edge id="282_75_0" from="282" to="75" numLanes="1" speed="8.33" priority="1" name="Via Guglielmo Marconi" />
+  <edge id="28_29_0" from="28" to="29" numLanes="2" speed="8.33" priority="1" name="Viale Pietro Pietramellara" />
+  <edge id="28_30_0" from="28" to="30" numLanes="1" speed="11.11" priority="1" name="Viale Pietro Pietramellara" />
+  <edge id="29_44_0" from="29" to="44" numLanes="1" speed="8.33" priority="1" name="Viale Pietro Pietramellara" />
+  <edge id="29_45_0" from="29" to="45" numLanes="3" speed="8.33" priority="1" name="Via Giovanni Amendola" />
+  <edge id="30_394_0" from="30" to="394" numLanes="2" speed="8.33" priority="1" name="Via Paolo Bovi Campeggi" />
+  <edge id="30_29_0" from="30" to="29" numLanes="3" speed="13.89" priority="1" name="Viale Pietro Pietramellara" />
+  <edge id="30_426_0" from="30" to="426" numLanes="3" speed="13.89" priority="1" name="Viale Pietro Pietramellara" />
+  <edge id="394_446_0" from="394" to="446" numLanes="2" speed="13.89" priority="1" name="Sottopasso Ernesto Maserati" />
+  <edge id="394_30_0" from="394" to="30" numLanes="1" speed="8.33" priority="1" name="Via Paolo Bovi Campeggi" />
+  <edge id="394_449_0" from="394" to="449" numLanes="1" speed="8.33" priority="1" name="Via Paolo Bovi Campeggi" />
+  <edge id="426_43_0" from="426" to="43" numLanes="3" speed="13.89" priority="1" name="Viale Pietro Pietramellara" />
+  <edge id="426_30_0" from="426" to="30" numLanes="3" speed="13.89" priority="1" name="Viale Pietro Pietramellara" />
+  <edge id="42_3_0" from="42" to="3" numLanes="1" speed="8.33" priority="1" name="Via San Felice" />
+  <edge id="42_31_0" from="42" to="31" numLanes="3" speed="13.89" priority="1" name="Viale Giovanni Vicini" />
+  <edge id="42_118_0" from="42" to="118" numLanes="3" speed="13.89" priority="1" name="Viale Antonio Silvani" />
+  <edge id="42_104_0" from="42" to="104" numLanes="2" speed="8.33" priority="1" name="Via Aurelio Saffi" />
+  <edge id="40_33_0" from="40" to="33" numLanes="3" speed="13.89" priority="1" name="Viale Carlo Pepoli" />
+  <edge id="40_32_0" from="40" to="32" numLanes="3" speed="13.89" priority="1" name="Viale Carlo Pepoli" />
+  <edge id="33_34_0" from="33" to="34" numLanes="3" speed="13.89" priority="1" name="Viale Antonio Aldini" />
+  <edge id="33_35_0" from="33" to="35" numLanes="3" speed="8.33" priority="1" name="Via Saragozza" />
+  <edge id="33_40_0" from="33" to="40" numLanes="3" speed="13.89" priority="1" name="Viale Carlo Pepoli" />
+  <edge id="33_41_0" from="33" to="41" numLanes="1" speed="8.33" priority="1" name="Via Saragozza" />
+  <edge id="34_156_0" from="34" to="156" numLanes="3" speed="13.89" priority="1" name="Viale Antonio Aldini" />
+  <edge id="34_33_0" from="34" to="33" numLanes="3" speed="13.89" priority="1" name="Viale Antonio Aldini" />
+  <edge id="35_33_0" from="35" to="33" numLanes="3" speed="8.33" priority="1" name="Via Saragozza" />
+  <edge id="35_114_0" from="35" to="114" numLanes="1" speed="8.33" priority="1" name="Via Saragozza" />
+  <edge id="41_33_0" from="41" to="33" numLanes="1" speed="8.33" priority="1" name="Via Saragozza" />
+  <edge id="156_34_0" from="156" to="34" numLanes="3" speed="13.89" priority="1" name="Viale Antonio Aldini" />
+  <edge id="156_152_0" from="156" to="152" numLanes="3" speed="13.89" priority="1" name="Viale Antonio Aldini" />
+  <edge id="114_115_0" from="114" to="115" numLanes="2" speed="8.33" priority="1" name="Via Saragozza" />
+  <edge id="39_36_0" from="39" to="36" numLanes="1" speed="13.89" priority="1" name="Viale Giovanni Gozzadini" />
+  <edge id="39_76_0" from="39" to="76" numLanes="1" speed="13.89" priority="1" name="Viale Giosuè Carducci" />
+  <edge id="39_377_0" from="39" to="377" numLanes="3" speed="8.33" priority="1" name="Via Augusto Murri" />
+  <edge id="38_384_0" from="38" to="384" numLanes="2" speed="8.33" priority="1" name="Via Dante Alighieri" />
+  <edge id="38_76_0" from="38" to="76" numLanes="1" speed="13.89" priority="1" name="Viale Giosuè Carducci" />
+  <edge id="38_37_0" from="38" to="37" numLanes="3" speed="13.89" priority="1" name="Viale Giosuè Carducci" />
+  <edge id="38_165_0" from="38" to="165" numLanes="1" speed="8.33" priority="1" name="Piazza Trento e Trieste" />
+  <edge id="384_38_0" from="384" to="38" numLanes="2" speed="8.33" priority="1" name="Via Dante Alighieri" />
+  <edge id="384_387_0" from="384" to="387" numLanes="1" speed="8.33" priority="1" name="Via Dante Alighieri" />
+  <edge id="76_39_0" from="76" to="39" numLanes="3" speed="13.89" priority="1" name="Piazza di Porta Santo Stefano" />
+  <edge id="76_38_0" from="76" to="38" numLanes="3" speed="13.89" priority="1" name="Viale Giosuè Carducci" />
+  <edge id="165_38_0" from="165" to="38" numLanes="1" speed="8.33" priority="1" name="Piazza Trento e Trieste" />
+  <edge id="165_92_0" from="165" to="92" numLanes="2" speed="8.33" priority="1" name="Via Leandro Alberti" />
+  <edge id="377_369_0" from="377" to="369" numLanes="2" speed="8.33" priority="1" name="Via Giovan Battista Gandino" />
+  <edge id="377_86_0" from="377" to="86" numLanes="1" speed="8.33" priority="1" name="Via Augusto Murri" />
+  <edge id="377_385_0" from="377" to="385" numLanes="1" speed="8.33" priority="1" name="Viale Alfredo Oriani" />
+  <edge id="118_119_0" from="118" to="119" numLanes="2" speed="8.33" priority="1" name="Via Francesco Zanardi" />
+  <edge id="118_42_0" from="118" to="42" numLanes="3" speed="13.89" priority="1" name="Viale Antonio Silvani" />
+  <edge id="118_43_0" from="118" to="43" numLanes="3" speed="13.89" priority="1" name="Viale Pietro Pietramellara" />
+  <edge id="104_126_0" from="104" to="126" numLanes="2" speed="8.33" priority="1" name="Via Vittorio Veneto" />
+  <edge id="104_42_0" from="104" to="42" numLanes="1" speed="8.33" priority="1" name="Via Aurelio Saffi" />
+  <edge id="104_179_0" from="104" to="179" numLanes="1" speed="8.33" priority="1" name="Via Camillo Casarini" />
+  <edge id="104_105_0" from="104" to="105" numLanes="1" speed="8.33" priority="1" name="Via Aurelio Saffi" />
+  <edge id="119_168_0" from="119" to="168" numLanes="1" speed="8.33" priority="1" name="Via Francesco Zanardi" />
+  <edge id="119_169_0" from="119" to="169" numLanes="2" speed="8.33" priority="1" name="Via Camillo Casarini" />
+  <edge id="119_43_0" from="119" to="43" numLanes="2" speed="8.33" priority="1" name="Via Amedeo Parmeggiani" />
+  <edge id="119_118_0" from="119" to="118" numLanes="2" speed="8.33" priority="1" name="Via Francesco Zanardi" />
+  <edge id="393_44_0" from="393" to="44" numLanes="3" speed="13.89" priority="1" name="Viale Angelo Masini" />
+  <edge id="393_71_0" from="393" to="71" numLanes="3" speed="13.89" priority="1" name="Viale Angelo Masini" />
+  <edge id="439_55_0" from="439" to="55" numLanes="1" speed="8.33" priority="1" name="Via Marcantonio Franceschini" />
+  <edge id="439_46_0" from="439" to="46" numLanes="1" speed="8.33" priority="1" name="Via Giacomo Matteotti" />
+  <edge id="46_47_0" from="46" to="47" numLanes="1" speed="8.33" priority="1" name="Via Giacomo Matteotti" />
+  <edge id="46_49_0" from="46" to="49" numLanes="3" speed="8.33" priority="1" name="Piazza dell'Unità" />
+  <edge id="46_64_0" from="46" to="64" numLanes="1" speed="13.89" priority="1" name="Piazza dell'Unità" />
+  <edge id="47_44_0" from="47" to="44" numLanes="2" speed="8.33" priority="1" name="Via Giacomo Matteotti" />
+  <edge id="49_50_0" from="49" to="50" numLanes="3" speed="8.33" priority="1" name="Via Donato Creti" />
+  <edge id="64_62_0" from="64" to="62" numLanes="1" speed="8.33" priority="1" name="Via Franco Bolognese" />
+  <edge id="48_65_0" from="48" to="65" numLanes="2" speed="13.89" priority="1" name="Via Ferrarese" />
+  <edge id="48_61_0" from="48" to="61" numLanes="2" speed="8.33" priority="1" name="Via Ferrarese" />
+  <edge id="65_49_0" from="65" to="49" numLanes="1" speed="8.33" priority="1" name="Via Ferrarese" />
+  <edge id="65_64_0" from="65" to="64" numLanes="2" speed="13.89" priority="1" name="Via Giuseppe Mazza" />
+  <edge id="61_48_0" from="61" to="48" numLanes="2" speed="8.33" priority="1" name="Via Ferrarese" />
+  <edge id="61_121_0" from="61" to="121" numLanes="2" speed="13.89" priority="1" name="Via Ferrarese" />
+  <edge id="50_48_0" from="50" to="48" numLanes="2" speed="8.33" priority="1" name="Via Marcantonio Raimondi" />
+  <edge id="50_51_0" from="50" to="51" numLanes="3" speed="8.33" priority="1" name="Via Donato Creti" />
+  <edge id="51_52_0" from="51" to="52" numLanes="2" speed="13.89" priority="1" name="Via Cesare Gnudi" />
+  <edge id="51_53_0" from="51" to="53" numLanes="4" speed="13.89" priority="1" name="Via Stalingrado" />
+  <edge id="51_54_0" from="51" to="54" numLanes="4" speed="13.89" priority="1" name="Via Stalingrado" />
+  <edge id="52_51_0" from="52" to="51" numLanes="2" speed="13.89" priority="1" name="Via Cesare Gnudi" />
+  <edge id="52_330_0" from="52" to="330" numLanes="1" speed="13.89" priority="1" name="Viale della Repubblica" />
+  <edge id="52_292_0" from="52" to="292" numLanes="2" speed="13.89" priority="1" name="Viale della Repubblica" />
+  <edge id="53_292_0" from="53" to="292" numLanes="2" speed="13.89" priority="1" name="Viale Aldo Moro" />
+  <edge id="53_427_0" from="53" to="427" numLanes="1" speed="13.89" priority="1" name="Via Stalingrado" />
+  <edge id="53_48_0" from="53" to="48" numLanes="1" speed="13.89" priority="1" name="Via della Liberazione" />
+  <edge id="53_51_0" from="53" to="51" numLanes="2" speed="13.89" priority="1" name="Via Stalingrado" />
+  <edge id="330_328_0" from="330" to="328" numLanes="2" speed="8.33" priority="1" name="Via Ruggero Ruggeri" />
+  <edge id="330_52_0" from="330" to="52" numLanes="2" speed="13.89" priority="1" name="Viale della Repubblica" />
+  <edge id="292_53_0" from="292" to="53" numLanes="2" speed="13.89" priority="1" name="Viale Aldo Moro" />
+  <edge id="292_401_0" from="292" to="401" numLanes="1" speed="13.89" priority="1" name="Viale Aldo Moro" />
+  <edge id="427_383_0" from="427" to="383" numLanes="2" speed="13.89" priority="1" name="Via Stalingrado" />
+  <edge id="427_289_0" from="427" to="289" numLanes="1" speed="13.89" priority="1" name="Via Stalingrado" />
+  <edge id="308_54_0" from="308" to="54" numLanes="2" speed="8.33" priority="1" name="Via del Lavoro" />
+  <edge id="308_329_0" from="308" to="329" numLanes="2" speed="8.33" priority="1" name="Via del Lavoro" />
+  <edge id="309_54_0" from="309" to="54" numLanes="3" speed="8.33" priority="1" name="Via Sebastiano Serlio" />
+  <edge id="55_50_0" from="55" to="50" numLanes="1" speed="8.33" priority="1" name="Via Marcantonio Franceschini" />
+  <edge id="55_56_0" from="55" to="56" numLanes="2" speed="8.33" priority="1" name="Via Sebastiano Serlio" />
+  <edge id="56_57_0" from="56" to="57" numLanes="2" speed="8.33" priority="1" name="Via Sebastiano Serlio" />
+  <edge id="57_309_0" from="57" to="309" numLanes="2" speed="8.33" priority="1" name="Via Sebastiano Serlio" />
+  <edge id="57_56_0" from="57" to="56" numLanes="2" speed="8.33" priority="1" name="Via Sebastiano Serlio" />
+  <edge id="58_47_0" from="58" to="47" numLanes="1" speed="8.33" priority="1" name="Via de' Carracci" />
+  <edge id="58_120_0" from="58" to="120" numLanes="1" speed="8.33" priority="1" name="Via de' Carracci" />
+  <edge id="58_444_0" from="58" to="444" numLanes="2" speed="8.33" priority="1" name="Via de' Carracci" />
+  <edge id="120_60_0" from="120" to="60" numLanes="2" speed="8.33" priority="1" name="Via Nicolò dall'Arca" />
+  <edge id="444_58_0" from="444" to="58" numLanes="2" speed="8.33" priority="1" name="Via de' Carracci" />
+  <edge id="444_445_0" from="444" to="445" numLanes="1" speed="8.33" priority="1" name="Via de' Carracci" />
+  <edge id="444_446_0" from="444" to="446" numLanes="1" speed="8.33" priority="1" name="Sottopasso Ernesto Maserati" />
+  <edge id="59_60_0" from="59" to="60" numLanes="3" speed="8.33" priority="1" name="Via Pellegrino Tibaldi" />
+  <edge id="59_58_0" from="59" to="58" numLanes="2" speed="8.33" priority="1" name="Via Aristotile Fioravanti" />
+  <edge id="60_120_0" from="60" to="120" numLanes="2" speed="8.33" priority="1" name="Via Nicolò dall'Arca" />
+  <edge id="60_62_0" from="60" to="62" numLanes="2" speed="8.33" priority="1" name="Via Nicolò dall'Arca" />
+  <edge id="60_46_0" from="60" to="46" numLanes="2" speed="8.33" priority="1" name="Piazza dell'Unità" />
+  <edge id="62_63_0" from="62" to="63" numLanes="2" speed="8.33" priority="1" name="Via Franco Bolognese" />
+  <edge id="62_60_0" from="62" to="60" numLanes="2" speed="8.33" priority="1" name="Via Nicolò dall'Arca" />
+  <edge id="121_190_0" from="121" to="190" numLanes="2" speed="13.89" priority="1" name="Via Stalingrado" />
+  <edge id="63_191_0" from="63" to="191" numLanes="2" speed="13.89" priority="1" name="Sottopasso Gobetti" />
+  <edge id="63_59_0" from="63" to="59" numLanes="2" speed="8.33" priority="1" name="Via Aristotile Fioravanti" />
+  <edge id="191_63_0" from="191" to="63" numLanes="2" speed="13.89" priority="1" name="Sottopasso Gobetti" />
+  <edge id="191_69_0" from="191" to="69" numLanes="1" speed="11.11" priority="1" name="Via Piero Gobetti" />
+  <edge id="67_68_0" from="67" to="68" numLanes="2" speed="8.33" priority="1" name="Via Aristotile Fioravanti" />
+  <edge id="67_69_0" from="67" to="69" numLanes="2" speed="8.33" priority="1" name="Via Giovanni Francesco Barbieri" />
+  <edge id="67_70_0" from="67" to="70" numLanes="2" speed="8.33" priority="1" name="Via Aristotile Fioravanti" />
+  <edge id="68_67_0" from="68" to="67" numLanes="2" speed="8.33" priority="1" name="Via Aristotile Fioravanti" />
+  <edge id="68_63_0" from="68" to="63" numLanes="2" speed="8.33" priority="1" name="Via Aristotile Fioravanti" />
+  <edge id="69_67_0" from="69" to="67" numLanes="2" speed="8.33" priority="1" name="Via Giovanni Francesco Barbieri" />
+  <edge id="69_191_0" from="69" to="191" numLanes="1" speed="11.11" priority="1" name="Via Piero Gobetti" />
+  <edge id="69_171_0" from="69" to="171" numLanes="1" speed="13.89" priority="1" name="Via Yuri Gagarin" />
+  <edge id="70_67_0" from="70" to="67" numLanes="2" speed="8.33" priority="1" name="Via Aristotile Fioravanti" />
+  <edge id="70_354_0" from="70" to="354" numLanes="1" speed="8.33" priority="1" name="Via dell'Arcoveggio" />
+  <edge id="171_170_0" from="171" to="170" numLanes="2" speed="13.89" priority="1" name="Via Marco Polo" />
+  <edge id="171_69_0" from="171" to="69" numLanes="2" speed="13.89" priority="1" name="Via Yuri Gagarin" />
+  <edge id="171_172_0" from="171" to="172" numLanes="1" speed="13.89" priority="1" name="Via Marco Polo" />
+  <edge id="354_70_0" from="354" to="70" numLanes="1" speed="8.33" priority="1" name="Via dell'Arcoveggio" />
+  <edge id="354_206_0" from="354" to="206" numLanes="1" speed="8.33" priority="1" name="Via di Corticella" />
+  <edge id="75_73_0" from="75" to="73" numLanes="1" speed="8.33" priority="1" name="Via Riva di Reno" />
+  <edge id="75_72_0" from="75" to="72" numLanes="3" speed="8.33" priority="1" name="Via Guglielmo Marconi" />
+  <edge id="75_282_0" from="75" to="282" numLanes="3" speed="8.33" priority="1" name="Via Guglielmo Marconi" />
+  <edge id="74_118_0" from="74" to="118" numLanes="1" speed="8.33" priority="1" name="Via delle Lame" />
+  <edge id="101_100_0" from="101" to="100" numLanes="2" speed="8.33" priority="1" name="Via San Donato" />
+  <edge id="101_23_0" from="101" to="23" numLanes="1" speed="8.33" priority="1" name="Via Camillo Ranzani" />
+  <edge id="101_310_0" from="101" to="310" numLanes="3" speed="8.33" priority="1" name="Via San Donato" />
+  <edge id="101_293_0" from="101" to="293" numLanes="1" speed="8.33" priority="1" name="Via Ilio Barontini" />
+  <edge id="80_79_0" from="80" to="79" numLanes="1" speed="8.33" priority="1" name="Via San Vitale" />
+  <edge id="81_82_0" from="81" to="82" numLanes="1" speed="8.33" priority="1" name="Via Barberia" />
+  <edge id="81_4_0" from="81" to="4" numLanes="2" speed="8.33" priority="1" name="Via Luigi Carlo Farini" />
+  <edge id="82_41_0" from="82" to="41" numLanes="1" speed="8.33" priority="1" name="Via Collegio di Spagna" />
+  <edge id="82_78_0" from="82" to="78" numLanes="1" speed="8.33" priority="1" name="Via Barberia" />
+  <edge id="84_83_0" from="84" to="83" numLanes="2" speed="8.33" priority="1" name="Via Giuseppe Garibaldi" />
+  <edge id="84_85_0" from="84" to="85" numLanes="1" speed="8.33" priority="1" name="Via Vascelli" />
+  <edge id="86_87_0" from="86" to="87" numLanes="3" speed="8.33" priority="1" name="Via Ernesto Masi" />
+  <edge id="86_88_0" from="86" to="88" numLanes="3" speed="8.33" priority="1" name="Via Augusto Murri" />
+  <edge id="87_92_0" from="87" to="92" numLanes="2" speed="8.33" priority="1" name="Via Ernesto Masi" />
+  <edge id="87_161_0" from="87" to="161" numLanes="1" speed="8.33" priority="1" name="Via Giuseppe Mezzofanti" />
+  <edge id="87_86_0" from="87" to="86" numLanes="3" speed="8.33" priority="1" name="Via Ernesto Masi" />
+  <edge id="88_157_0" from="88" to="157" numLanes="1" speed="8.33" priority="1" name="Via Laura Bassi Veratti" />
+  <edge id="88_166_0" from="88" to="166" numLanes="2" speed="8.33" priority="1" name="Via degli Orti" />
+  <edge id="88_90_0" from="88" to="90" numLanes="3" speed="8.33" priority="1" name="Via Augusto Murri" />
+  <edge id="92_91_0" from="92" to="91" numLanes="2" speed="8.33" priority="1" name="Via Ernesto Masi" />
+  <edge id="92_87_0" from="92" to="87" numLanes="2" speed="8.33" priority="1" name="Via Ernesto Masi" />
+  <edge id="92_165_0" from="92" to="165" numLanes="2" speed="8.33" priority="1" name="Via Leandro Alberti" />
+  <edge id="92_158_0" from="92" to="158" numLanes="2" speed="8.33" priority="1" name="Via Leandro Alberti" />
+  <edge id="161_385_0" from="161" to="385" numLanes="1" speed="8.33" priority="1" name="Viale Alfredo Oriani" />
+  <edge id="161_165_0" from="161" to="165" numLanes="1" speed="8.33" priority="1" name="Viale Alfredo Oriani" />
+  <edge id="157_158_0" from="157" to="158" numLanes="2" speed="8.33" priority="1" name="Via Laura Bassi Veratti" />
+  <edge id="157_87_0" from="157" to="87" numLanes="2" speed="8.33" priority="1" name="Via Giuseppe Mezzofanti" />
+  <edge id="157_88_0" from="157" to="88" numLanes="1" speed="8.33" priority="1" name="Via Laura Bassi Veratti" />
+  <edge id="166_167_0" from="166" to="167" numLanes="2" speed="11.11" priority="1" name="Via degli Orti" />
+  <edge id="166_88_0" from="166" to="88" numLanes="2" speed="8.33" priority="1" name="Via degli Orti" />
+  <edge id="166_159_0" from="166" to="159" numLanes="2" speed="8.33" priority="1" name="Via Giuseppe Dagnini" />
+  <edge id="90_166_0" from="90" to="166" numLanes="3" speed="8.33" priority="1" name="Via Giuseppe Dagnini" />
+  <edge id="90_89_0" from="90" to="89" numLanes="1" speed="8.33" priority="1" name="Via Augusto Murri" />
+  <edge id="89_90_0" from="89" to="90" numLanes="1" speed="8.33" priority="1" name="Via Augusto Murri" />
+  <edge id="89_441_0" from="89" to="441" numLanes="1" speed="8.33" priority="1" name="Via Augusto Murri" />
+  <edge id="441_89_0" from="441" to="89" numLanes="1" speed="8.33" priority="1" name="Via Augusto Murri" />
+  <edge id="441_376_0" from="441" to="376" numLanes="3" speed="8.33" priority="1" name="Via Augusto Murri" />
+  <edge id="93_91_0" from="93" to="91" numLanes="3" speed="8.33" priority="1" name="Via Giuseppe Mazzini" />
+  <edge id="93_91_1" from="93" to="91" numLanes="1" speed="8.33" priority="1" name="Via Antonio Bondi" />
+  <edge id="93_162_0" from="93" to="162" numLanes="1" speed="8.33" priority="1" name="Via Giuseppe Mazzini" />
+  <edge id="299_91_0" from="299" to="91" numLanes="1" speed="8.33" priority="1" name="Via Pelagio Palagi" />
+  <edge id="299_147_0" from="299" to="147" numLanes="4" speed="8.33" priority="1" name="Via Pelagio Palagi" />
+  <edge id="158_157_0" from="158" to="157" numLanes="2" speed="8.33" priority="1" name="Via Laura Bassi Veratti" />
+  <edge id="158_160_0" from="158" to="160" numLanes="2" speed="8.33" priority="1" name="Via Leandro Alberti" />
+  <edge id="158_162_0" from="158" to="162" numLanes="3" speed="8.33" priority="1" name="Via Laura Bassi Veratti" />
+  <edge id="158_92_0" from="158" to="92" numLanes="2" speed="8.33" priority="1" name="Via Leandro Alberti" />
+  <edge id="162_163_0" from="162" to="163" numLanes="1" speed="8.33" priority="1" name="Via Pietro Mengoli" />
+  <edge id="162_93_0" from="162" to="93" numLanes="1" speed="8.33" priority="1" name="Via Giuseppe Mazzini" />
+  <edge id="162_164_0" from="162" to="164" numLanes="1" speed="8.33" priority="1" name="Via Giuseppe Mazzini" />
+  <edge id="162_158_0" from="162" to="158" numLanes="3" speed="8.33" priority="1" name="Via Laura Bassi Veratti" />
+  <edge id="94_95_0" from="94" to="95" numLanes="1" speed="8.33" priority="1" name="Via Libia" />
+  <edge id="94_96_0" from="94" to="96" numLanes="4" speed="8.33" priority="1" name="Via Giuseppe Massarenti" />
+  <edge id="94_97_0" from="94" to="97" numLanes="1" speed="8.33" priority="1" name="Via Angelo Venturoli" />
+  <edge id="94_98_0" from="94" to="98" numLanes="3" speed="8.33" priority="1" name="Via Giuseppe Massarenti" />
+  <edge id="95_94_0" from="95" to="94" numLanes="1" speed="8.33" priority="1" name="Via Libia" />
+  <edge id="95_151_0" from="95" to="151" numLanes="2" speed="8.33" priority="1" name="Via Sante Vincenzi" />
+  <edge id="95_276_0" from="95" to="276" numLanes="2" speed="8.33" priority="1" name="Via Libia" />
+  <edge id="96_147_0" from="96" to="147" numLanes="2" speed="8.33" priority="1" name="Via Pietro Albertoni" />
+  <edge id="96_94_0" from="96" to="94" numLanes="4" speed="8.33" priority="1" name="Via Giuseppe Massarenti" />
+  <edge id="96_132_0" from="96" to="132" numLanes="4" speed="8.33" priority="1" name="Via Giuseppe Massarenti" />
+  <edge id="97_149_0" from="97" to="149" numLanes="1" speed="8.33" priority="1" name="Via Angelo Venturoli" />
+  <edge id="97_163_0" from="97" to="163" numLanes="2" speed="8.33" priority="1" name="Via Pietro Mengoli" />
+  <edge id="98_182_0" from="98" to="182" numLanes="1" speed="8.33" priority="1" name="Via Crociali" />
+  <edge id="98_94_0" from="98" to="94" numLanes="3" speed="8.33" priority="1" name="Via Giuseppe Massarenti" />
+  <edge id="98_180_0" from="98" to="180" numLanes="4" speed="8.33" priority="1" name="Via Giuseppe Massarenti" />
+  <edge id="151_95_0" from="151" to="95" numLanes="2" speed="8.33" priority="1" name="Via Sante Vincenzi" />
+  <edge id="151_214_0" from="151" to="214" numLanes="2" speed="8.33" priority="1" name="Via Rimesse" />
+  <edge id="151_218_0" from="151" to="218" numLanes="2" speed="8.33" priority="1" name="Via Henghel Gualdi" />
+  <edge id="276_290_0" from="276" to="290" numLanes="1" speed="8.33" priority="1" name="Via Ermanno Galeotti" />
+  <edge id="276_291_0" from="276" to="291" numLanes="2" speed="8.33" priority="1" name="Via dell'Artigiano" />
+  <edge id="276_95_0" from="276" to="95" numLanes="2" speed="8.33" priority="1" name="Via Libia" />
+  <edge id="147_94_0" from="147" to="94" numLanes="4" speed="8.33" priority="1" name="Via Pelagio Palagi" />
+  <edge id="147_299_0" from="147" to="299" numLanes="4" speed="8.33" priority="1" name="Via Pelagio Palagi" />
+  <edge id="132_133_0" from="132" to="133" numLanes="1" speed="8.33" priority="1" name="Via Giovanna Zaccherini Alvisi" />
+  <edge id="132_21_0" from="132" to="21" numLanes="1" speed="8.33" priority="1" name="Via Giuseppe Massarenti" />
+  <edge id="149_148_0" from="149" to="148" numLanes="2" speed="8.33" priority="1" name="Via Azzurra" />
+  <edge id="149_412_0" from="149" to="412" numLanes="2" speed="8.33" priority="1" name="Via Azzurra" />
+  <edge id="163_250_0" from="163" to="250" numLanes="2" speed="8.33" priority="1" name="Via Filippo Schiassi" />
+  <edge id="163_150_0" from="163" to="150" numLanes="2" speed="8.33" priority="1" name="Via Filippo Schiassi" />
+  <edge id="163_97_0" from="163" to="97" numLanes="2" speed="8.33" priority="1" name="Via Pietro Mengoli" />
+  <edge id="163_162_0" from="163" to="162" numLanes="1" speed="8.33" priority="1" name="Via Pietro Mengoli" />
+  <edge id="182_97_0" from="182" to="97" numLanes="1" speed="8.33" priority="1" name="Via Vermiglia" />
+  <edge id="182_412_0" from="182" to="412" numLanes="1" speed="8.33" priority="1" name="Via Verde" />
+  <edge id="180_181_0" from="180" to="181" numLanes="1" speed="13.89" priority="1" name="Via Giuseppe Massarenti" />
+  <edge id="180_98_0" from="180" to="98" numLanes="1" speed="8.33" priority="1" name="Via Rimesse" />
+  <edge id="180_98_1" from="180" to="98" numLanes="4" speed="8.33" priority="1" name="Via Giuseppe Massarenti" />
+  <edge id="310_276_0" from="310" to="276" numLanes="2" speed="8.33" priority="1" name="Via Romolo Amaseo" />
+  <edge id="310_101_0" from="310" to="101" numLanes="3" speed="8.33" priority="1" name="Via San Donato" />
+  <edge id="293_294_0" from="293" to="294" numLanes="2" speed="8.33" priority="1" name="Via Gastone Rossi" />
+  <edge id="102_103_0" from="102" to="103" numLanes="2" speed="8.33" priority="1" name="Via del Timavo" />
+  <edge id="102_104_0" from="102" to="104" numLanes="1" speed="8.33" priority="1" name="Via Aurelio Saffi" />
+  <edge id="103_127_0" from="103" to="127" numLanes="2" speed="8.33" priority="1" name="Via Pasubio" />
+  <edge id="103_126_0" from="103" to="126" numLanes="2" speed="8.33" priority="1" name="Via Pasubio" />
+  <edge id="103_124_0" from="103" to="124" numLanes="1" speed="8.33" priority="1" name="Via del Timavo" />
+  <edge id="103_102_0" from="103" to="102" numLanes="2" speed="8.33" priority="1" name="Via del Timavo" />
+  <edge id="127_103_0" from="127" to="103" numLanes="2" speed="8.33" priority="1" name="Via Pasubio" />
+  <edge id="127_129_0" from="127" to="129" numLanes="2" speed="8.33" priority="1" name="Via Pasubio" />
+  <edge id="126_104_0" from="126" to="104" numLanes="2" speed="8.33" priority="1" name="Via Vittorio Veneto" />
+  <edge id="126_128_0" from="126" to="128" numLanes="2" speed="8.33" priority="1" name="Via Vittorio Veneto" />
+  <edge id="179_169_0" from="179" to="169" numLanes="1" speed="8.33" priority="1" name="Via Camillo Casarini" />
+  <edge id="179_104_0" from="179" to="104" numLanes="1" speed="8.33" priority="1" name="Via Camillo Casarini" />
+  <edge id="105_102_0" from="105" to="102" numLanes="1" speed="8.33" priority="1" name="Via Emilia Ponente" />
+  <edge id="105_143_0" from="105" to="143" numLanes="2" speed="8.33" priority="1" name="Via Emilia Ponente" />
+  <edge id="105_434_0" from="105" to="434" numLanes="2" speed="8.33" priority="1" name="Largo Bartolo Nigrisoli" />
+  <edge id="105_435_0" from="105" to="435" numLanes="2" speed="8.33" priority="1" name="Via dell'Ospedale" />
+  <edge id="143_105_0" from="143" to="105" numLanes="1" speed="8.33" priority="1" name="Via Emilia Ponente" />
+  <edge id="143_129_0" from="143" to="129" numLanes="1" speed="8.33" priority="1" name="Via Marzabotto" />
+  <edge id="143_146_0" from="143" to="146" numLanes="1" speed="8.33" priority="1" name="Via Emilia Ponente" />
+  <edge id="434_105_0" from="434" to="105" numLanes="2" speed="8.33" priority="1" name="Largo Bartolo Nigrisoli" />
+  <edge id="435_105_0" from="435" to="105" numLanes="2" speed="8.33" priority="1" name="Via dell'Ospedale" />
+  <edge id="435_436_0" from="435" to="436" numLanes="1" speed="8.33" priority="1" name="Via dell'Ospedale" />
+  <edge id="106_107_0" from="106" to="107" numLanes="1" speed="8.33" priority="1" name="Via Agucchi" />
+  <edge id="106_108_0" from="106" to="108" numLanes="1" speed="8.33" priority="1" name="Via Emilia Ponente" />
+  <edge id="106_296_0" from="106" to="296" numLanes="1" speed="8.33" priority="1" name="Via Emilia Ponente" />
+  <edge id="107_344_0" from="107" to="344" numLanes="2" speed="8.33" priority="1" name="Via Agucchi" />
+  <edge id="108_274_0" from="108" to="274" numLanes="1" speed="13.89" priority="1" name="Via del Triumvirato" />
+  <edge id="108_106_0" from="108" to="106" numLanes="1" speed="8.33" priority="1" name="Via Emilia Ponente" />
+  <edge id="108_109_0" from="108" to="109" numLanes="1" speed="8.33" priority="1" name="Via Emilia Ponente" />
+  <edge id="296_295_0" from="296" to="295" numLanes="2" speed="8.33" priority="1" name="Via Battindarno" />
+  <edge id="296_106_0" from="296" to="106" numLanes="1" speed="8.33" priority="1" name="Via Emilia Ponente" />
+  <edge id="296_146_0" from="296" to="146" numLanes="1" speed="8.33" priority="1" name="Via Emilia Ponente" />
+  <edge id="344_367_0" from="344" to="367" numLanes="1" speed="8.33" priority="1" name="Via Agucchi" />
+  <edge id="344_107_0" from="344" to="107" numLanes="2" speed="8.33" priority="1" name="Via Agucchi" />
+  <edge id="274_273_0" from="274" to="273" numLanes="2" speed="13.89" priority="1" name="Via del Triumvirato" />
+  <edge id="274_108_0" from="274" to="108" numLanes="1" speed="13.89" priority="1" name="Via del Triumvirato" />
+  <edge id="109_110_0" from="109" to="110" numLanes="1" speed="8.33" priority="1" name="Via Emilia Ponente" />
+  <edge id="109_108_0" from="109" to="108" numLanes="1" speed="8.33" priority="1" name="Via Emilia Ponente" />
+  <edge id="110_109_0" from="110" to="109" numLanes="1" speed="8.33" priority="1" name="Via Emilia Ponente" />
+  <edge id="110_400_0" from="110" to="400" numLanes="2" speed="13.89" priority="1" name="Via Emilia Ponente" />
+  <edge id="400_345_0" from="400" to="345" numLanes="1" speed="13.89" priority="1" name="Via Marco Emilio Lepido" />
+  <edge id="111_195_0" from="111" to="195" numLanes="2" speed="13.89" priority="1" name="Via Larga" />
+  <edge id="111_122_0" from="111" to="122" numLanes="2" speed="13.89" priority="1" name="Via dell'Industria" />
+  <edge id="111_113_0" from="111" to="113" numLanes="2" speed="13.89" priority="1" name="Via Larga" />
+  <edge id="111_112_0" from="111" to="112" numLanes="2" speed="13.89" priority="1" name="Via dell'Industria" />
+  <edge id="195_196_0" from="195" to="196" numLanes="1" speed="13.89" priority="1" name="Via Larga" />
+  <edge id="195_111_0" from="195" to="111" numLanes="2" speed="13.89" priority="1" name="Via Larga" />
+  <edge id="122_111_0" from="122" to="111" numLanes="2" speed="13.89" priority="1" name="Via dell'Industria" />
+  <edge id="113_111_0" from="113" to="111" numLanes="2" speed="13.89" priority="1" name="Via Larga" />
+  <edge id="113_123_0" from="113" to="123" numLanes="3" speed="13.89" priority="1" name="Via Larga" />
+  <edge id="112_358_0" from="112" to="358" numLanes="2" speed="13.89" priority="1" name="Via Gian Luigi Protche" />
+  <edge id="112_192_0" from="112" to="192" numLanes="2" speed="13.89" priority="1" name="Via del Terrapieno" />
+  <edge id="112_111_0" from="112" to="111" numLanes="2" speed="13.89" priority="1" name="Via dell'Industria" />
+  <edge id="358_112_0" from="358" to="112" numLanes="2" speed="13.89" priority="1" name="Via Gian Luigi Protche" />
+  <edge id="358_198_0" from="358" to="198" numLanes="1" speed="8.33" priority="1" name="Via del Pilastro" />
+  <edge id="192_193_0" from="192" to="193" numLanes="2" speed="13.89" priority="1" name="Via del Terrapieno" />
+  <edge id="192_112_0" from="192" to="112" numLanes="1" speed="11.11" priority="1" name="Via del Terrapieno" />
+  <edge id="123_113_0" from="123" to="113" numLanes="3" speed="13.89" priority="1" name="Via Larga" />
+  <edge id="115_114_0" from="115" to="114" numLanes="2" speed="8.33" priority="1" name="Via Saragozza" />
+  <edge id="115_346_0" from="115" to="346" numLanes="2" speed="8.33" priority="1" name="Via Saragozza" />
+  <edge id="115_347_0" from="115" to="347" numLanes="2" speed="11.11" priority="1" name="Via Cavaioni" />
+  <edge id="346_116_0" from="346" to="116" numLanes="1" speed="8.33" priority="1" name="Via Saragozza" />
+  <edge id="346_115_0" from="346" to="115" numLanes="2" speed="8.33" priority="1" name="Via Saragozza" />
+  <edge id="347_153_0" from="347" to="153" numLanes="1" speed="13.89" priority="1" name="Via dei Colli" />
+  <edge id="347_115_0" from="347" to="115" numLanes="2" speed="11.11" priority="1" name="Via Cavaioni" />
+  <edge id="116_117_0" from="116" to="117" numLanes="2" speed="8.33" priority="1" name="Via Porrettana" />
+  <edge id="116_131_0" from="116" to="131" numLanes="1" speed="8.33" priority="1" name="Via Irma Bandiera" />
+  <edge id="117_325_0" from="117" to="325" numLanes="1" speed="13.89" priority="1" name="Via Andrea Costa" />
+  <edge id="131_130_0" from="131" to="130" numLanes="2" speed="8.33" priority="1" name="Via Irma Bandiera" />
+  <edge id="325_139_0" from="325" to="139" numLanes="2" speed="8.33" priority="1" name="Via della Barca" />
+  <edge id="325_117_0" from="325" to="117" numLanes="1" speed="13.89" priority="1" name="Via Andrea Costa" />
+  <edge id="325_430_0" from="325" to="430" numLanes="2" speed="13.89" priority="1" name="Via Andrea Costa" />
+  <edge id="168_119_0" from="168" to="119" numLanes="1" speed="8.33" priority="1" name="Via Francesco Zanardi" />
+  <edge id="168_169_0" from="168" to="169" numLanes="2" speed="8.33" priority="1" name="Via Luigi Tanari" />
+  <edge id="168_449_0" from="168" to="449" numLanes="2" speed="8.33" priority="1" name="Via Paolo Bovi Campeggi" />
+  <edge id="168_445_0" from="168" to="445" numLanes="1" speed="8.33" priority="1" name="Via Francesco Zanardi" />
+  <edge id="169_119_0" from="169" to="119" numLanes="2" speed="8.33" priority="1" name="Via Camillo Casarini" />
+  <edge id="169_168_0" from="169" to="168" numLanes="2" speed="8.33" priority="1" name="Via Luigi Tanari" />
+  <edge id="169_179_0" from="169" to="179" numLanes="1" speed="8.33" priority="1" name="Via Camillo Casarini" />
+  <edge id="190_288_0" from="190" to="288" numLanes="2" speed="13.89" priority="1" />
+  <edge id="190_289_0" from="190" to="289" numLanes="2" speed="13.89" priority="1" name="Via Stalingrado" />
+  <edge id="125_433_0" from="125" to="433" numLanes="1" speed="8.33" priority="1" name="Via Marzabotto" />
+  <edge id="125_433_1" from="125" to="433" numLanes="1" speed="8.33" priority="1" name="Via Marzabotto" />
+  <edge id="125_124_0" from="125" to="124" numLanes="1" speed="13.89" priority="1" name="Viale M. K. Gandhi" />
+  <edge id="125_134_0" from="125" to="134" numLanes="1" speed="13.89" priority="1" name="Viale M. K. Gandhi" />
+  <edge id="128_438_0" from="128" to="438" numLanes="1" speed="13.89" priority="1" name="Via Sabotino" />
+  <edge id="128_124_0" from="128" to="124" numLanes="1" speed="13.89" priority="1" name="Via Tolmino" />
+  <edge id="433_142_0" from="433" to="142" numLanes="1" speed="8.33" priority="1" name="Via Marzabotto" />
+  <edge id="134_135_0" from="134" to="135" numLanes="1" speed="13.89" priority="1" name="Viale Sandro Pertini" />
+  <edge id="134_136_0" from="134" to="136" numLanes="3" speed="13.89" priority="1" name="Rotonda Luciano Romagnoli" />
+  <edge id="129_142_0" from="129" to="142" numLanes="2" speed="8.33" priority="1" name="Via Marzabotto" />
+  <edge id="129_135_0" from="129" to="135" numLanes="2" speed="8.33" priority="1" name="Via Pasubio" />
+  <edge id="129_143_0" from="129" to="143" numLanes="1" speed="8.33" priority="1" name="Via Marzabotto" />
+  <edge id="438_31_0" from="438" to="31" numLanes="1" speed="13.89" priority="1" name="Via Sabotino" />
+  <edge id="438_31_1" from="438" to="31" numLanes="2" speed="13.89" priority="1" name="Via Sabotino" />
+  <edge id="142_432_0" from="142" to="432" numLanes="1" speed="8.33" priority="1" name="Via Marzabotto" />
+  <edge id="142_129_0" from="142" to="129" numLanes="2" speed="8.33" priority="1" name="Via Marzabotto" />
+  <edge id="135_129_0" from="135" to="129" numLanes="2" speed="8.33" priority="1" name="Via Pasubio" />
+  <edge id="135_146_0" from="135" to="146" numLanes="1" speed="13.89" priority="1" name="Viale Sandro Pertini" />
+  <edge id="136_137_0" from="136" to="137" numLanes="2" speed="13.89" priority="1" name="Rotonda Luciano Romagnoli" />
+  <edge id="136_138_0" from="136" to="138" numLanes="1" speed="13.89" priority="1" name="Viale Palmiro Togliatti" />
+  <edge id="146_296_0" from="146" to="296" numLanes="1" speed="8.33" priority="1" name="Via Emilia Ponente" />
+  <edge id="146_144_0" from="146" to="144" numLanes="2" speed="13.89" priority="1" name="Via Prati di Caprara" />
+  <edge id="146_143_0" from="146" to="143" numLanes="1" speed="8.33" priority="1" name="Via Emilia Ponente" />
+  <edge id="146_415_0" from="146" to="415" numLanes="1" speed="12.5" priority="1" name="Viale Sandro Pertini" />
+  <edge id="137_139_0" from="137" to="139" numLanes="2" speed="13.89" priority="1" name="Via Pietro Nenni" />
+  <edge id="137_140_0" from="137" to="140" numLanes="3" speed="13.89" priority="1" name="Rotonda Luciano Romagnoli" />
+  <edge id="138_298_0" from="138" to="298" numLanes="1" speed="8.33" priority="1" name="Via Battindarno" />
+  <edge id="138_298_1" from="138" to="298" numLanes="1" speed="8.33" priority="1" name="Via Battindarno" />
+  <edge id="138_137_0" from="138" to="137" numLanes="3" speed="13.89" priority="1" name="Viale Palmiro Togliatti" />
+  <edge id="138_326_0" from="138" to="326" numLanes="2" speed="8.33" priority="1" name="Via Battindarno" />
+  <edge id="138_304_0" from="138" to="304" numLanes="3" speed="13.89" priority="1" name="Viale Palmiro Togliatti" />
+  <edge id="139_321_0" from="139" to="321" numLanes="1" speed="13.89" priority="1" name="Via Pietro Nenni" />
+  <edge id="139_326_0" from="139" to="326" numLanes="2" speed="8.33" priority="1" name="Via della Barca" />
+  <edge id="139_325_0" from="139" to="325" numLanes="2" speed="8.33" priority="1" name="Via della Barca" />
+  <edge id="139_140_0" from="139" to="140" numLanes="1" speed="12.5" priority="1" name="Via Giuseppe Saragat" />
+  <edge id="140_141_0" from="140" to="141" numLanes="4" speed="13.89" priority="1" name="Rotonda Luciano Romagnoli" />
+  <edge id="298_295_0" from="298" to="295" numLanes="1" speed="8.33" priority="1" name="Via Battindarno" />
+  <edge id="326_139_0" from="326" to="139" numLanes="2" speed="8.33" priority="1" name="Via della Barca" />
+  <edge id="326_327_0" from="326" to="327" numLanes="2" speed="8.33" priority="1" name="Via della Barca" />
+  <edge id="326_138_0" from="326" to="138" numLanes="2" speed="8.33" priority="1" name="Via Battindarno" />
+  <edge id="304_138_0" from="304" to="138" numLanes="3" speed="13.89" priority="1" name="Viale Palmiro Togliatti" />
+  <edge id="304_305_0" from="304" to="305" numLanes="1" speed="8.33" priority="1" name="Via Filippo De Pisis" />
+  <edge id="304_254_0" from="304" to="254" numLanes="1" speed="13.89" priority="1" name="Viale Palmiro Togliatti" />
+  <edge id="321_322_0" from="321" to="322" numLanes="3" speed="13.89" priority="1" name="Rotonda Onorato Malaguti" />
+  <edge id="321_323_0" from="321" to="323" numLanes="2" speed="8.33" priority="1" name="Via Giuseppe Di Vittorio" />
+  <edge id="141_134_0" from="141" to="134" numLanes="1" speed="13.89" priority="1" name="Rotonda Luciano Romagnoli" />
+  <edge id="141_125_0" from="141" to="125" numLanes="1" speed="13.89" priority="1" name="Viale M. K. Gandhi" />
+  <edge id="432_125_0" from="432" to="125" numLanes="1" speed="8.33" priority="1" name="Via Marzabotto" />
+  <edge id="432_125_1" from="432" to="125" numLanes="1" speed="8.33" priority="1" name="Via Marzabotto" />
+  <edge id="144_429_0" from="144" to="429" numLanes="2" speed="8.33" priority="1" name="Via dell'Ospedale" />
+  <edge id="144_145_0" from="144" to="145" numLanes="2" speed="13.89" priority="1" name="Viale Vittorio Sabena" />
+  <edge id="144_146_0" from="144" to="146" numLanes="2" speed="13.89" priority="1" name="Via Prati di Caprara" />
+  <edge id="144_343_0" from="144" to="343" numLanes="1" speed="8.33" priority="1" name="Via Prati di Caprara" />
+  <edge id="429_144_0" from="429" to="144" numLanes="2" speed="8.33" priority="1" name="Via dell'Ospedale" />
+  <edge id="429_436_0" from="429" to="436" numLanes="2" speed="8.33" priority="1" name="Via dell'Ospedale" />
+  <edge id="145_144_0" from="145" to="144" numLanes="2" speed="13.89" priority="1" name="Viale Vittorio Sabena" />
+  <edge id="145_275_0" from="145" to="275" numLanes="2" speed="13.89" priority="1" name="Viale Vittorio Sabena" />
+  <edge id="343_144_0" from="343" to="144" numLanes="1" speed="8.33" priority="1" name="Via Prati di Caprara" />
+  <edge id="343_344_0" from="343" to="344" numLanes="1" speed="8.33" priority="1" name="Via del Chiù" />
+  <edge id="275_361_0" from="275" to="361" numLanes="2" speed="13.89" priority="1" name="Viale Vittorio Sabena" />
+  <edge id="275_145_0" from="275" to="145" numLanes="2" speed="13.89" priority="1" name="Viale Vittorio Sabena" />
+  <edge id="415_136_0" from="415" to="136" numLanes="2" speed="11.11" priority="1" name="Viale Sandro Pertini" />
+  <edge id="148_149_0" from="148" to="149" numLanes="2" speed="8.33" priority="1" name="Via Azzurra" />
+  <edge id="148_150_0" from="148" to="150" numLanes="2" speed="8.33" priority="1" name="Via Azzurra" />
+  <edge id="150_240_0" from="150" to="240" numLanes="2" speed="8.33" priority="1" name="Via Fossolo" />
+  <edge id="150_163_0" from="150" to="163" numLanes="2" speed="8.33" priority="1" name="Via Filippo Schiassi" />
+  <edge id="150_148_0" from="150" to="148" numLanes="2" speed="8.33" priority="1" name="Via Azzurra" />
+  <edge id="412_180_0" from="412" to="180" numLanes="1" speed="8.33" priority="1" name="Via Azzurra" />
+  <edge id="240_225_0" from="240" to="225" numLanes="2" speed="8.33" priority="1" name="Via Fossolo" />
+  <edge id="240_150_0" from="240" to="150" numLanes="2" speed="8.33" priority="1" name="Via Azzurra" />
+  <edge id="214_151_0" from="214" to="151" numLanes="2" speed="8.33" priority="1" name="Via Rimesse" />
+  <edge id="218_151_0" from="218" to="151" numLanes="2" speed="8.33" priority="1" name="Via Henghel Gualdi" />
+  <edge id="218_216_0" from="218" to="216" numLanes="2" speed="8.33" priority="1" name="Via Nuova" />
+  <edge id="152_153_0" from="152" to="153" numLanes="1" speed="8.33" priority="1" name="Via dei Colli" />
+  <edge id="152_154_0" from="152" to="154" numLanes="3" speed="13.89" priority="1" name="Viale Enrico Panzacchi" />
+  <edge id="152_155_0" from="152" to="155" numLanes="1" speed="8.33" priority="1" name="Piazza di Porta San Mamolo" />
+  <edge id="152_156_0" from="152" to="156" numLanes="3" speed="13.89" priority="1" name="Viale Antonio Aldini" />
+  <edge id="153_152_0" from="153" to="152" numLanes="1" speed="8.33" priority="1" name="Via dei Colli" />
+  <edge id="153_375_0" from="153" to="375" numLanes="1" speed="9.45" priority="1" name="Via Gaibara" />
+  <edge id="153_347_0" from="153" to="347" numLanes="1" speed="13.89" priority="1" name="Via dei Colli" />
+  <edge id="155_152_0" from="155" to="152" numLanes="1" speed="8.33" priority="1" name="Piazza di Porta San Mamolo" />
+  <edge id="155_81_0" from="155" to="81" numLanes="1" speed="8.33" priority="1" name="Via Massimo D'Azeglio" />
+  <edge id="160_158_0" from="160" to="158" numLanes="2" speed="8.33" priority="1" name="Via Leandro Alberti" />
+  <edge id="160_164_0" from="160" to="164" numLanes="2" speed="8.33" priority="1" name="Via Carlo Sigonio" />
+  <edge id="160_159_0" from="160" to="159" numLanes="2" speed="8.33" priority="1" name="Via Carlo Sigonio" />
+  <edge id="160_403_0" from="160" to="403" numLanes="2" speed="8.33" priority="1" name="Via Leandro Alberti" />
+  <edge id="159_160_0" from="159" to="160" numLanes="2" speed="8.33" priority="1" name="Via Carlo Sigonio" />
+  <edge id="159_157_0" from="159" to="157" numLanes="2" speed="8.33" priority="1" name="Via Giuseppe Mezzofanti" />
+  <edge id="164_244_0" from="164" to="244" numLanes="2" speed="8.33" priority="1" name="Via Emilia Levante" />
+  <edge id="164_162_0" from="164" to="162" numLanes="1" speed="8.33" priority="1" name="Via Giuseppe Mazzini" />
+  <edge id="164_160_0" from="164" to="160" numLanes="2" speed="8.33" priority="1" name="Via Carlo Sigonio" />
+  <edge id="403_404_0" from="403" to="404" numLanes="1" speed="8.33" priority="1" name="Via Leandro Alberti" />
+  <edge id="403_160_0" from="403" to="160" numLanes="2" speed="8.33" priority="1" name="Via Leandro Alberti" />
+  <edge id="385_377_0" from="385" to="377" numLanes="1" speed="8.33" priority="1" name="Viale Alfredo Oriani" />
+  <edge id="385_76_0" from="385" to="76" numLanes="1" speed="8.33" priority="1" name="Via Jacopo Della Lana" />
+  <edge id="250_163_0" from="250" to="163" numLanes="2" speed="8.33" priority="1" name="Via Filippo Schiassi" />
+  <edge id="250_299_0" from="250" to="299" numLanes="1" speed="8.33" priority="1" name="Via Filippo Schiassi" />
+  <edge id="244_403_0" from="244" to="403" numLanes="1" speed="8.33" priority="1" name="Via Alfredo Protti" />
+  <edge id="244_242_0" from="244" to="242" numLanes="3" speed="8.33" priority="1" name="Via Emilia Levante" />
+  <edge id="244_164_0" from="244" to="164" numLanes="2" speed="8.33" priority="1" name="Via Giuseppe Mazzini" />
+  <edge id="167_283_0" from="167" to="283" numLanes="1" speed="13.06" priority="1" name="Via degli Orti" />
+  <edge id="167_166_0" from="167" to="166" numLanes="2" speed="11.11" priority="1" name="Via degli Orti" />
+  <edge id="283_167_0" from="283" to="167" numLanes="2" speed="13.06" priority="1" name="Via degli Orti" />
+  <edge id="283_284_0" from="283" to="284" numLanes="2" speed="13.89" priority="1" name="Via Po" />
+  <edge id="283_316_0" from="283" to="316" numLanes="2" speed="13.89" priority="1" name="Via Torino" />
+  <edge id="283_286_0" from="283" to="286" numLanes="2" speed="13.89" priority="1" name="Via degli Ortolani" />
+  <edge id="449_394_0" from="449" to="394" numLanes="2" speed="8.33" priority="1" name="Via Paolo Bovi Campeggi" />
+  <edge id="449_168_0" from="449" to="168" numLanes="2" speed="8.33" priority="1" name="Via Paolo Bovi Campeggi" />
+  <edge id="445_168_0" from="445" to="168" numLanes="1" speed="8.33" priority="1" name="Via Francesco Zanardi" />
+  <edge id="445_428_0" from="445" to="428" numLanes="1" speed="13.89" priority="1" name="Via Francesco Zanardi" />
+  <edge id="445_444_0" from="445" to="444" numLanes="1" speed="8.33" priority="1" name="Via de' Carracci" />
+  <edge id="170_171_0" from="170" to="171" numLanes="2" speed="13.89" priority="1" name="Via Marco Polo" />
+  <edge id="170_428_0" from="170" to="428" numLanes="2" speed="13.89" priority="1" name="Via Francesco Zanardi" />
+  <edge id="170_421_0" from="170" to="421" numLanes="1" speed="13.89" priority="1" name="Via Alberto Manzi" />
+  <edge id="170_175_0" from="170" to="175" numLanes="2" speed="8.33" priority="1" name="Via Francesco Zanardi" />
+  <edge id="428_445_0" from="428" to="445" numLanes="1" speed="13.89" priority="1" name="Via Francesco Zanardi" />
+  <edge id="428_170_0" from="428" to="170" numLanes="2" speed="13.89" priority="1" name="Via Francesco Zanardi" />
+  <edge id="421_362_0" from="421" to="362" numLanes="2" speed="13.89" priority="1" name="Via Alberto Manzi" />
+  <edge id="421_170_0" from="421" to="170" numLanes="1" speed="13.89" priority="1" name="Via Alberto Manzi" />
+  <edge id="175_176_0" from="175" to="176" numLanes="1" speed="8.33" priority="1" name="Via Francesco Zanardi" />
+  <edge id="175_170_0" from="175" to="170" numLanes="2" speed="8.33" priority="1" name="Via Francesco Zanardi" />
+  <edge id="175_172_0" from="175" to="172" numLanes="2" speed="8.33" priority="1" name="Via Vasco de Gama" />
+  <edge id="172_171_0" from="172" to="171" numLanes="1" speed="13.89" priority="1" name="Via Marco Polo" />
+  <edge id="172_173_0" from="172" to="173" numLanes="1" speed="13.89" priority="1" name="Via Marco Polo" />
+  <edge id="172_175_0" from="172" to="175" numLanes="2" speed="8.33" priority="1" name="Via Vasco de Gama" />
+  <edge id="173_172_0" from="173" to="172" numLanes="1" speed="13.89" priority="1" name="Via Marco Polo" />
+  <edge id="173_174_0" from="173" to="174" numLanes="1" speed="13.89" priority="1" name="Via Cristoforo Colombo" />
+  <edge id="173_389_0" from="173" to="389" numLanes="2" speed="13.89" priority="1" name="Via Paolo Fortunati" />
+  <edge id="174_265_0" from="174" to="265" numLanes="2" speed="13.89" priority="1" name="Via Cristoforo Colombo" />
+  <edge id="174_173_0" from="174" to="173" numLanes="2" speed="13.89" priority="1" name="Via Cristoforo Colombo" />
+  <edge id="389_173_0" from="389" to="173" numLanes="2" speed="13.89" priority="1" name="Via Paolo Fortunati" />
+  <edge id="389_177_0" from="389" to="177" numLanes="2" speed="13.89" priority="1" name="Via Antonio Baldacci" />
+  <edge id="265_266_0" from="265" to="266" numLanes="2" speed="13.89" priority="1" name="Via Cristoforo Colombo" />
+  <edge id="265_174_0" from="265" to="174" numLanes="3" speed="13.89" priority="1" name="Via Cristoforo Colombo" />
+  <edge id="176_175_0" from="176" to="175" numLanes="1" speed="8.33" priority="1" name="Via Francesco Zanardi" />
+  <edge id="176_177_0" from="176" to="177" numLanes="1" speed="8.33" priority="1" name="Via Francesco Zanardi" />
+  <edge id="176_362_0" from="176" to="362" numLanes="2" speed="13.89" priority="1" name="Via Umberto Terracini" />
+  <edge id="177_176_0" from="177" to="176" numLanes="1" speed="8.33" priority="1" name="Via Francesco Zanardi" />
+  <edge id="177_178_0" from="177" to="178" numLanes="2" speed="8.33" priority="1" name="Via Francesco Zanardi" />
+  <edge id="177_389_0" from="177" to="389" numLanes="2" speed="13.89" priority="1" name="Via Antonio Baldacci" />
+  <edge id="362_176_0" from="362" to="176" numLanes="2" speed="13.89" priority="1" name="Via Umberto Terracini" />
+  <edge id="362_421_0" from="362" to="421" numLanes="2" speed="13.89" priority="1" name="Via Alberto Manzi" />
+  <edge id="362_361_0" from="362" to="361" numLanes="2" speed="13.89" priority="1" name="Via Umberto Terracini" />
+  <edge id="178_177_0" from="178" to="177" numLanes="2" speed="8.33" priority="1" name="Via Francesco Zanardi" />
+  <edge id="181_208_0" from="181" to="208" numLanes="2" speed="13.89" priority="1" name="Via Giuseppe Massarenti" />
+  <edge id="181_180_0" from="181" to="180" numLanes="1" speed="13.89" priority="1" name="Via Giuseppe Massarenti" />
+  <edge id="208_211_0" from="208" to="211" numLanes="2" speed="13.89" priority="1" name="Viale Ilic Uljanov Lenin" />
+  <edge id="208_212_0" from="208" to="212" numLanes="1" speed="13.89" priority="1" name="Via Enrico Mattei" />
+  <edge id="208_227_0" from="208" to="227" numLanes="2" speed="11.33" priority="1" name="Via Larga" />
+  <edge id="208_181_0" from="208" to="181" numLanes="2" speed="13.89" priority="1" name="Via Giuseppe Massarenti" />
+  <edge id="183_184_0" from="183" to="184" numLanes="4" speed="13.89" priority="1" name="Via Cristoforo Colombo" />
+  <edge id="183_210_0" from="183" to="210" numLanes="2" speed="13.06" priority="1" name="Via Corticella" />
+  <edge id="184_183_0" from="184" to="183" numLanes="4" speed="13.89" priority="1" name="Via Cristoforo Colombo" />
+  <edge id="184_266_0" from="184" to="266" numLanes="1" speed="11.11" priority="1" name="Via Cristoforo Colombo" />
+  <edge id="210_183_0" from="210" to="183" numLanes="2" speed="13.06" priority="1" name="Via Corticella" />
+  <edge id="266_184_0" from="266" to="184" numLanes="1" speed="11.11" priority="1" name="Via Cristoforo Colombo" />
+  <edge id="266_265_0" from="266" to="265" numLanes="2" speed="13.89" priority="1" name="Via Cristoforo Colombo" />
+  <edge id="185_186_0" from="185" to="186" numLanes="2" speed="11.11" priority="1" name="Via Vittorio Peglion" />
+  <edge id="185_187_0" from="185" to="187" numLanes="2" speed="16.67" priority="1" name="Via Ferrarese" />
+  <edge id="186_185_0" from="186" to="185" numLanes="2" speed="11.11" priority="1" name="Via Vittorio Peglion" />
+  <edge id="186_204_0" from="186" to="204" numLanes="2" speed="13.89" priority="1" name="Via Vittorio Peglion" />
+  <edge id="187_185_0" from="187" to="185" numLanes="2" speed="16.67" priority="1" name="Via Ferrarese" />
+  <edge id="187_188_0" from="187" to="188" numLanes="2" speed="13.89" priority="1" name="Via Ferrarese" />
+  <edge id="187_381_0" from="187" to="381" numLanes="2" speed="11.11" priority="1" name="Via del Gomito" />
+  <edge id="187_340_0" from="187" to="340" numLanes="2" speed="13.89" priority="1" name="Via Aposazza" />
+  <edge id="204_205_0" from="204" to="205" numLanes="2" speed="13.89" priority="1" name="Via William Shakespeare" />
+  <edge id="204_186_0" from="204" to="186" numLanes="2" speed="13.89" priority="1" name="Via Vittorio Peglion" />
+  <edge id="204_352_0" from="204" to="352" numLanes="2" speed="13.89" priority="1" name="Via William Shakespeare" />
+  <edge id="188_187_0" from="188" to="187" numLanes="2" speed="13.89" priority="1" name="Via Ferrarese" />
+  <edge id="188_189_0" from="188" to="189" numLanes="2" speed="13.89" priority="1" name="Via Ferrarese" />
+  <edge id="381_331_0" from="381" to="331" numLanes="2" speed="13.89" priority="1" name="Via Calamosco" />
+  <edge id="381_333_0" from="381" to="333" numLanes="1" speed="13.89" priority="1" name="Via Cadriano" />
+  <edge id="381_187_0" from="381" to="187" numLanes="2" speed="11.11" priority="1" name="Via del Gomito" />
+  <edge id="340_205_0" from="340" to="205" numLanes="1" speed="13.89" priority="1" name="Via Amedeo Lipparini" />
+  <edge id="340_378_0" from="340" to="378" numLanes="1" speed="9.45" priority="1" name="Via del Tuscolano" />
+  <edge id="340_187_0" from="340" to="187" numLanes="2" speed="13.89" priority="1" name="Via Aposazza" />
+  <edge id="189_121_0" from="189" to="121" numLanes="2" speed="13.89" priority="1" name="Via Ferrarese" />
+  <edge id="288_269_0" from="288" to="269" numLanes="2" speed="13.89" priority="1" name="Via Stalingrado" />
+  <edge id="289_53_0" from="289" to="53" numLanes="1" speed="13.89" priority="1" name="Via Stalingrado" />
+  <edge id="289_288_0" from="289" to="288" numLanes="2" speed="13.89" priority="1" name="Via Stalingrado" />
+  <edge id="193_192_0" from="193" to="192" numLanes="2" speed="13.89" priority="1" name="Via del Terrapieno" />
+  <edge id="193_194_0" from="193" to="194" numLanes="1" speed="13.89" priority="1" name="Via del Terrapieno" />
+  <edge id="194_209_0" from="194" to="209" numLanes="1" speed="13.89" priority="1" name="Via del Terrapieno" />
+  <edge id="194_193_0" from="194" to="193" numLanes="1" speed="13.89" priority="1" name="Via del Terrapieno" />
+  <edge id="209_194_0" from="209" to="194" numLanes="1" speed="13.89" priority="1" name="Via del Terrapieno" />
+  <edge id="209_219_0" from="209" to="219" numLanes="2" speed="13.89" priority="1" name="Via del Terrapieno" />
+  <edge id="196_195_0" from="196" to="195" numLanes="1" speed="13.89" priority="1" name="Via Larga" />
+  <edge id="196_197_0" from="196" to="197" numLanes="2" speed="13.89" priority="1" name="Via Larga" />
+  <edge id="196_198_0" from="196" to="198" numLanes="2" speed="8.33" priority="1" name="Via del Pilastro" />
+  <edge id="197_232_0" from="197" to="232" numLanes="1" speed="13.89" priority="1" name="Via Pioppe" />
+  <edge id="197_232_1" from="197" to="232" numLanes="2" speed="8.33" priority="1" name="Via Giovan Battista Martinetti" />
+  <edge id="197_196_0" from="197" to="196" numLanes="2" speed="13.89" priority="1" name="Via Larga" />
+  <edge id="198_196_0" from="198" to="196" numLanes="2" speed="8.33" priority="1" name="Via del Pilastro" />
+  <edge id="232_197_0" from="232" to="197" numLanes="2" speed="8.33" priority="1" name="Via Giovan Battista Martinetti" />
+  <edge id="232_231_0" from="232" to="231" numLanes="1" speed="13.89" priority="1" name="Via Giovan Battista Martinetti" />
+  <edge id="199_205_0" from="199" to="205" numLanes="1" speed="13.06" priority="1" name="Via Stendhal" />
+  <edge id="199_354_0" from="199" to="354" numLanes="1" speed="8.33" priority="1" name="Via di Corticella" />
+  <edge id="199_342_0" from="199" to="342" numLanes="1" speed="13.89" priority="1" name="Via di Corticella" />
+  <edge id="205_199_0" from="205" to="199" numLanes="1" speed="13.06" priority="1" name="Via Stendhal" />
+  <edge id="205_206_0" from="205" to="206" numLanes="2" speed="8.33" priority="1" name="Via Amedeo Lipparini" />
+  <edge id="205_204_0" from="205" to="204" numLanes="2" speed="13.89" priority="1" name="Via William Shakespeare" />
+  <edge id="205_340_0" from="205" to="340" numLanes="1" speed="13.89" priority="1" name="Via Amedeo Lipparini" />
+  <edge id="342_378_0" from="342" to="378" numLanes="1" speed="9.45" priority="1" name="Via della Croce Coperta" />
+  <edge id="342_199_0" from="342" to="199" numLanes="1" speed="13.89" priority="1" name="Via di Corticella" />
+  <edge id="342_341_0" from="342" to="341" numLanes="1" speed="13.89" priority="1" name="Via di Corticella" />
+  <edge id="200_201_0" from="200" to="201" numLanes="1" speed="8.33" priority="1" name="Via di Corticella" />
+  <edge id="200_341_0" from="200" to="341" numLanes="1" speed="13.06" priority="1" name="Via di Corticella" />
+  <edge id="201_70_0" from="201" to="70" numLanes="2" speed="8.33" priority="1" name="Via Antonio Giuriolo" />
+  <edge id="201_353_0" from="201" to="353" numLanes="1" speed="13.89" priority="1" name="Via di Corticella" />
+  <edge id="341_200_0" from="341" to="200" numLanes="2" speed="13.06" priority="1" name="Via di Corticella" />
+  <edge id="341_342_0" from="341" to="342" numLanes="1" speed="13.89" priority="1" name="Via di Corticella" />
+  <edge id="353_201_0" from="353" to="201" numLanes="1" speed="13.89" priority="1" name="Via di Corticella" />
+  <edge id="353_64_0" from="353" to="64" numLanes="1" speed="8.33" priority="1" name="Via di Corticella" />
+  <edge id="202_203_0" from="202" to="203" numLanes="1" speed="13.89" priority="1" name="Via William Shakespeare" />
+  <edge id="202_351_0" from="202" to="351" numLanes="1" speed="13.06" priority="1" name="Via William Shakespeare" />
+  <edge id="202_207_0" from="202" to="207" numLanes="2" speed="8.33" priority="1" name="Via Genuzio Bentini" />
+  <edge id="203_202_0" from="203" to="202" numLanes="1" speed="13.89" priority="1" name="Via William Shakespeare" />
+  <edge id="351_352_0" from="351" to="352" numLanes="2" speed="13.89" priority="1" name="Via William Shakespeare" />
+  <edge id="351_202_0" from="351" to="202" numLanes="1" speed="13.89" priority="1" name="Via William Shakespeare" />
+  <edge id="207_202_0" from="207" to="202" numLanes="2" speed="8.33" priority="1" name="Via Genuzio Bentini" />
+  <edge id="352_351_0" from="352" to="351" numLanes="2" speed="13.89" priority="1" name="Via William Shakespeare" />
+  <edge id="352_204_0" from="352" to="204" numLanes="2" speed="13.89" priority="1" name="Via William Shakespeare" />
+  <edge id="206_205_0" from="206" to="205" numLanes="2" speed="8.33" priority="1" name="Via Amedeo Lipparini" />
+  <edge id="206_207_0" from="206" to="207" numLanes="1" speed="8.33" priority="1" name="Via Genuzio Bentini" />
+  <edge id="211_220_0" from="211" to="220" numLanes="2" speed="13.89" priority="1" name="Rotonda Cesare Malossi" />
+  <edge id="211_208_0" from="211" to="208" numLanes="2" speed="13.89" priority="1" name="Viale Ilic Uljanov Lenin" />
+  <edge id="212_213_0" from="212" to="213" numLanes="1" speed="13.89" priority="1" name="Via Enrico Mattei" />
+  <edge id="212_208_0" from="212" to="208" numLanes="1" speed="13.89" priority="1" name="Via Enrico Mattei" />
+  <edge id="227_208_0" from="227" to="208" numLanes="2" speed="11.33" priority="1" name="Via Larga" />
+  <edge id="219_209_0" from="219" to="209" numLanes="2" speed="13.89" priority="1" name="Via del Terrapieno" />
+  <edge id="219_217_0" from="219" to="217" numLanes="2" speed="8.33" priority="1" name="Via Mondo" />
+  <edge id="220_221_0" from="220" to="221" numLanes="2" speed="13.89" priority="1" name="Viale Ilic Uljanov Lenin" />
+  <edge id="220_211_0" from="220" to="211" numLanes="2" speed="13.89" priority="1" name="Rotonda Cesare Malossi" />
+  <edge id="213_212_0" from="213" to="212" numLanes="1" speed="13.89" priority="1" name="Via Enrico Mattei" />
+  <edge id="213_249_0" from="213" to="249" numLanes="3" speed="13.89" priority="1" name="Via Enrico Mattei" />
+  <edge id="249_213_0" from="249" to="213" numLanes="3" speed="13.89" priority="1" name="Via Enrico Mattei" />
+  <edge id="249_248_0" from="249" to="248" numLanes="2" speed="13.89" priority="1" name="Via Due Madonne" />
+  <edge id="215_216_0" from="215" to="216" numLanes="2" speed="8.33" priority="1" name="Via Isabella Andreini" />
+  <edge id="215_217_0" from="215" to="217" numLanes="1" speed="8.33" priority="1" name="Via Filippo Beroaldo" />
+  <edge id="215_431_0" from="215" to="431" numLanes="2" speed="8.33" priority="1" name="Via Filippo Beroaldo" />
+  <edge id="215_337_0" from="215" to="337" numLanes="2" speed="8.33" priority="1" name="Via Isabella Andreini" />
+  <edge id="216_276_0" from="216" to="276" numLanes="1" speed="8.33" priority="1" name="Via Mondo" />
+  <edge id="216_217_0" from="216" to="217" numLanes="1" speed="8.33" priority="1" name="Via Mondo" />
+  <edge id="216_218_0" from="216" to="218" numLanes="2" speed="8.33" priority="1" name="Via Nuova" />
+  <edge id="216_215_0" from="216" to="215" numLanes="2" speed="8.33" priority="1" name="Via Isabella Andreini" />
+  <edge id="217_215_0" from="217" to="215" numLanes="1" speed="8.33" priority="1" name="Via Filippo Beroaldo" />
+  <edge id="217_219_0" from="217" to="219" numLanes="2" speed="8.33" priority="1" name="Via Mondo" />
+  <edge id="431_215_0" from="431" to="215" numLanes="2" speed="8.33" priority="1" name="Via Filippo Beroaldo" />
+  <edge id="337_336_0" from="337" to="336" numLanes="2" speed="8.33" priority="1" name="Via Edoardo Ferravilla" />
+  <edge id="337_360_0" from="337" to="360" numLanes="1" speed="13.89" priority="1" name="Via San Donato" />
+  <edge id="337_215_0" from="337" to="215" numLanes="2" speed="8.33" priority="1" name="Via Isabella Andreini" />
+  <edge id="221_226_0" from="221" to="226" numLanes="2" speed="13.89" priority="1" name="Viale Ilic Uljanov Lenin" />
+  <edge id="221_220_0" from="221" to="220" numLanes="2" speed="13.89" priority="1" name="Viale Ilic Uljanov Lenin" />
+  <edge id="221_224_0" from="221" to="224" numLanes="2" speed="8.33" priority="1" name="Viale Felsina" />
+  <edge id="226_364_0" from="226" to="364" numLanes="1" speed="8.33" priority="1" name="Viale Abramo Lincoln" />
+  <edge id="226_221_0" from="226" to="221" numLanes="2" speed="13.89" priority="1" name="Viale Ilic Uljanov Lenin" />
+  <edge id="226_223_0" from="226" to="223" numLanes="1" speed="8.33" priority="1" name="Viale Felsina" />
+  <edge id="226_245_0" from="226" to="245" numLanes="1" speed="13.89" priority="1" name="Viale Ilic Uljanov Lenin" />
+  <edge id="224_225_0" from="224" to="225" numLanes="1" speed="8.33" priority="1" name="Viale Felsina" />
+  <edge id="224_221_0" from="224" to="221" numLanes="2" speed="8.33" priority="1" name="Viale Felsina" />
+  <edge id="222_223_0" from="222" to="223" numLanes="2" speed="8.33" priority="1" name="Viale Felsina" />
+  <edge id="222_413_0" from="222" to="413" numLanes="1" speed="8.33" priority="1" name="Viale Felsina" />
+  <edge id="223_222_0" from="223" to="222" numLanes="2" speed="8.33" priority="1" name="Viale Felsina" />
+  <edge id="223_226_0" from="223" to="226" numLanes="1" speed="8.33" priority="1" name="Viale Felsina" />
+  <edge id="413_225_0" from="413" to="225" numLanes="2" speed="8.33" priority="1" name="Viale Felsina" />
+  <edge id="413_222_0" from="413" to="222" numLanes="1" speed="8.33" priority="1" name="Viale Felsina" />
+  <edge id="225_224_0" from="225" to="224" numLanes="1" speed="8.33" priority="1" name="Viale Felsina" />
+  <edge id="225_240_0" from="225" to="240" numLanes="2" speed="8.33" priority="1" name="Via Fossolo" />
+  <edge id="225_413_0" from="225" to="413" numLanes="2" speed="8.33" priority="1" name="Viale Felsina" />
+  <edge id="364_307_0" from="364" to="307" numLanes="1" speed="13.89" priority="1" name="Via Due Madonne" />
+  <edge id="364_226_0" from="364" to="226" numLanes="1" speed="8.33" priority="1" name="Viale Abramo Lincoln" />
+  <edge id="364_363_0" from="364" to="363" numLanes="2" speed="13.89" priority="1" name="Via Due Madonne" />
+  <edge id="245_246_0" from="245" to="246" numLanes="1" speed="13.89" priority="1" name="Via Po" />
+  <edge id="245_247_0" from="245" to="247" numLanes="1" speed="13.89" priority="1" name="Via Emilia Levante" />
+  <edge id="245_226_0" from="245" to="226" numLanes="1" speed="13.89" priority="1" name="Viale Ilic Uljanov Lenin" />
+  <edge id="245_382_0" from="245" to="382" numLanes="4" speed="13.89" priority="1" name="Via Emilia Levante" />
+  <edge id="228_231_0" from="228" to="231" numLanes="1" speed="9.45" priority="1" name="Via Giovan Battista Martinetti" />
+  <edge id="228_277_0" from="228" to="277" numLanes="2" speed="11.33" priority="1" name="Rotonda Giuseppe Antonio Torri" />
+  <edge id="228_335_0" from="228" to="335" numLanes="2" speed="13.89" priority="1" name="Viale Giuseppe Fanin" />
+  <edge id="231_232_0" from="231" to="232" numLanes="1" speed="13.89" priority="1" name="Via Giovan Battista Martinetti" />
+  <edge id="231_277_0" from="231" to="277" numLanes="1" speed="9.45" priority="1" name="Via Giovan Battista Martinetti" />
+  <edge id="277_229_0" from="277" to="229" numLanes="2" speed="11.33" priority="1" name="Rotonda Giuseppe Antonio Torri" />
+  <edge id="335_228_0" from="335" to="228" numLanes="2" speed="13.89" priority="1" name="Viale Giuseppe Fanin" />
+  <edge id="335_334_0" from="335" to="334" numLanes="2" speed="11.33" priority="1" name="Rotonda Augusto Baroni" />
+  <edge id="229_230_0" from="229" to="230" numLanes="1" speed="11.33" priority="1" name="Via Santa Caterina di Quarto" />
+  <edge id="229_228_0" from="229" to="228" numLanes="2" speed="11.33" priority="1" name="Rotonda Giuseppe Antonio Torri" />
+  <edge id="230_229_0" from="230" to="229" numLanes="1" speed="11.33" priority="1" name="Via Santa Caterina di Quarto" />
+  <edge id="230_264_0" from="230" to="264" numLanes="1" speed="11.33" priority="1" name="Via Santa Caterina di Quarto" />
+  <edge id="264_230_0" from="264" to="230" numLanes="1" speed="11.33" priority="1" name="Via Santa Caterina di Quarto" />
+  <edge id="264_233_0" from="264" to="233" numLanes="2" speed="9.45" priority="1" name="Via Cristina Campo" />
+  <edge id="264_424_0" from="264" to="424" numLanes="1" speed="11.33" priority="1" name="Via Crocione" />
+  <edge id="233_425_0" from="233" to="425" numLanes="1" speed="9.45" priority="1" name="Via Leonida Bertolazzi" />
+  <edge id="233_264_0" from="233" to="264" numLanes="2" speed="9.45" priority="1" name="Via Cristina Campo" />
+  <edge id="425_233_0" from="425" to="233" numLanes="1" speed="9.45" priority="1" name="Via Leonida Bertolazzi" />
+  <edge id="425_332_0" from="425" to="332" numLanes="1" speed="13.89" priority="1" name="Via Leonida Bertolazzi" />
+  <edge id="234_235_0" from="234" to="235" numLanes="1" speed="13.89" priority="1" name="Rotonda Italia" />
+  <edge id="235_236_0" from="235" to="236" numLanes="2" speed="13.89" priority="1" name="Rotonda Italia" />
+  <edge id="235_237_0" from="235" to="237" numLanes="3" speed="16.67" priority="1" name="Viale Roberto Vighi" />
+  <edge id="236_238_0" from="236" to="238" numLanes="2" speed="13.89" priority="1" name="Rotonda Italia" />
+  <edge id="237_287_0" from="237" to="287" numLanes="1" speed="13.89" priority="1" name="Via Giuseppe Dozza" />
+  <edge id="237_258_0" from="237" to="258" numLanes="1" speed="13.89" priority="1" name="Viale Sergio Cavina" />
+  <edge id="237_236_0" from="237" to="236" numLanes="3" speed="16.67" priority="1" name="Viale Roberto Vighi" />
+  <edge id="237_372_0" from="237" to="372" numLanes="1" speed="13.89" priority="1" name="Via Giuseppe Dozza" />
+  <edge id="238_239_0" from="238" to="239" numLanes="2" speed="19.44" priority="1" name="Via Giovanni secondo Bentivoglio" />
+  <edge id="238_234_0" from="238" to="234" numLanes="2" speed="13.89" priority="1" name="Rotonda Italia" />
+  <edge id="287_307_0" from="287" to="307" numLanes="4" speed="13.89" priority="1" name="Via Giuseppe Dozza" />
+  <edge id="287_237_0" from="287" to="237" numLanes="1" speed="13.89" priority="1" name="Via Giuseppe Dozza" />
+  <edge id="258_259_0" from="258" to="259" numLanes="1" speed="13.89" priority="1" name="Viale Roma" />
+  <edge id="258_260_0" from="258" to="260" numLanes="3" speed="13.89" priority="1" name="Rotonda Verenin Grazia" />
+  <edge id="258_237_0" from="258" to="237" numLanes="1" speed="13.89" priority="1" name="Viale Sergio Cavina" />
+  <edge id="372_237_0" from="372" to="237" numLanes="1" speed="13.89" priority="1" name="Via Giuseppe Dozza" />
+  <edge id="239_234_0" from="239" to="234" numLanes="2" speed="19.44" priority="1" name="Via Giovanni secondo Bentivoglio" />
+  <edge id="239_278_0" from="239" to="278" numLanes="1" speed="13.89" priority="1" name="Via Galeazzo Marescotti" />
+  <edge id="278_239_0" from="278" to="239" numLanes="1" speed="13.89" priority="1" name="Via Galeazzo Marescotti" />
+  <edge id="278_279_0" from="278" to="279" numLanes="1" speed="13.89" priority="1" name="Rotonda Sante Bentivoglio" />
+  <edge id="241_242_0" from="241" to="242" numLanes="2" speed="13.89" priority="1" name="Via Emilia Levante" />
+  <edge id="241_243_0" from="241" to="243" numLanes="1" speed="13.89" priority="1" name="Via Emilia Levante" />
+  <edge id="242_241_0" from="242" to="241" numLanes="2" speed="13.89" priority="1" name="Via Emilia Levante" />
+  <edge id="242_244_0" from="242" to="244" numLanes="3" speed="8.33" priority="1" name="Via Emilia Levante" />
+  <edge id="243_241_0" from="243" to="241" numLanes="1" speed="13.89" priority="1" name="Via Emilia Levante" />
+  <edge id="243_247_0" from="243" to="247" numLanes="1" speed="13.89" priority="1" name="Via Emilia Levante" />
+  <edge id="247_245_0" from="247" to="245" numLanes="1" speed="13.89" priority="1" name="Via Emilia Levante" />
+  <edge id="247_243_0" from="247" to="243" numLanes="1" speed="13.89" priority="1" name="Via Emilia Levante" />
+  <edge id="246_284_0" from="246" to="284" numLanes="2" speed="13.89" priority="1" name="Via Po" />
+  <edge id="246_286_0" from="246" to="286" numLanes="2" speed="8.33" priority="1" name="Via Friuli Venezia Giulia" />
+  <edge id="246_245_0" from="246" to="245" numLanes="2" speed="13.89" priority="1" name="Via Po" />
+  <edge id="382_285_0" from="382" to="285" numLanes="2" speed="8.33" priority="1" name="Via Bellaria" />
+  <edge id="382_307_0" from="382" to="307" numLanes="1" speed="13.89" priority="1" name="Via Emilia Levante" />
+  <edge id="382_245_0" from="382" to="245" numLanes="4" speed="13.89" priority="1" name="Via Emilia Levante" />
+  <edge id="284_246_0" from="284" to="246" numLanes="2" speed="13.89" priority="1" name="Via Po" />
+  <edge id="284_283_0" from="284" to="283" numLanes="2" speed="13.89" priority="1" name="Via Po" />
+  <edge id="284_300_0" from="284" to="300" numLanes="2" speed="8.33" priority="1" name="Via Luca Signorelli" />
+  <edge id="286_246_0" from="286" to="246" numLanes="2" speed="8.33" priority="1" name="Via Calabria" />
+  <edge id="286_283_0" from="286" to="283" numLanes="2" speed="13.89" priority="1" name="Via degli Ortolani" />
+  <edge id="286_259_0" from="286" to="259" numLanes="2" speed="13.89" priority="1" name="Via degli Ortolani" />
+  <edge id="248_249_0" from="248" to="249" numLanes="2" speed="13.89" priority="1" name="Via Due Madonne" />
+  <edge id="248_363_0" from="248" to="363" numLanes="2" speed="13.89" priority="1" name="Via Due Madonne" />
+  <edge id="363_248_0" from="363" to="248" numLanes="2" speed="13.89" priority="1" name="Via Due Madonne" />
+  <edge id="363_364_0" from="363" to="364" numLanes="2" speed="13.89" priority="1" name="Via Due Madonne" />
+  <edge id="251_252_0" from="251" to="252" numLanes="3" speed="13.89" priority="1" name="Rotonda Benedetto Croce" />
+  <edge id="252_253_0" from="252" to="253" numLanes="3" speed="13.89" priority="1" name="Rotonda Benedetto Croce" />
+  <edge id="252_254_0" from="252" to="254" numLanes="1" speed="13.89" priority="1" name="Viale Palmiro Togliatti" />
+  <edge id="253_255_0" from="253" to="255" numLanes="3" speed="13.89" priority="1" name="Rotonda Benedetto Croce" />
+  <edge id="254_304_0" from="254" to="304" numLanes="3" speed="13.89" priority="1" name="Viale Palmiro Togliatti" />
+  <edge id="254_348_0" from="254" to="348" numLanes="1" speed="8.33" priority="1" name="Via della Pietra" />
+  <edge id="254_253_0" from="254" to="253" numLanes="1" speed="13.89" priority="1" name="Viale Palmiro Togliatti" />
+  <edge id="254_420_0" from="254" to="420" numLanes="2" speed="13.89" priority="1" name="Viale Gaetano Salvemini" />
+  <edge id="255_256_0" from="255" to="256" numLanes="2" speed="13.89" priority="1" name="Viale Alcide De Gasperi" />
+  <edge id="255_251_0" from="255" to="251" numLanes="3" speed="13.89" priority="1" name="Rotonda Benedetto Croce" />
+  <edge id="348_349_0" from="348" to="349" numLanes="2" speed="8.33" priority="1" name="Via della Pietra" />
+  <edge id="348_254_0" from="348" to="254" numLanes="1" speed="8.33" priority="1" name="Via della Pietra" />
+  <edge id="420_254_0" from="420" to="254" numLanes="2" speed="13.89" priority="1" name="Viale Gaetano Salvemini" />
+  <edge id="420_417_0" from="420" to="417" numLanes="2" speed="13.89" priority="1" name="Viale Gaetano Salvemini" />
+  <edge id="256_345_0" from="256" to="345" numLanes="1" speed="13.06" priority="1" name="Viale Alcide De Gasperi" />
+  <edge id="256_251_0" from="256" to="251" numLanes="2" speed="13.89" priority="1" name="Viale Alcide De Gasperi" />
+  <edge id="345_263_0" from="345" to="263" numLanes="1" speed="19.44" priority="1" name="Via Persicetana" />
+  <edge id="345_370_0" from="345" to="370" numLanes="1" speed="13.89" priority="1" name="Via Marco Emilio Lepido" />
+  <edge id="345_256_0" from="345" to="256" numLanes="1" speed="13.06" priority="1" name="Viale Alcide De Gasperi" />
+  <edge id="257_258_0" from="257" to="258" numLanes="2" speed="9.45" priority="1" name="Via Altura" />
+  <edge id="259_286_0" from="259" to="286" numLanes="1" speed="13.89" priority="1" name="Via degli Ortolani" />
+  <edge id="259_285_0" from="259" to="285" numLanes="2" speed="13.89" priority="1" name="Via Arno" />
+  <edge id="259_258_0" from="259" to="258" numLanes="2" speed="13.89" priority="1" name="Viale Roma" />
+  <edge id="259_313_0" from="259" to="313" numLanes="1" speed="13.89" priority="1" name="Via Firenze" />
+  <edge id="260_261_0" from="260" to="261" numLanes="2" speed="13.89" priority="1" name="Viale Lungosavena" />
+  <edge id="260_257_0" from="260" to="257" numLanes="2" speed="13.89" priority="1" name="Via Altura" />
+  <edge id="260_258_0" from="260" to="258" numLanes="3" speed="13.89" priority="1" name="Rotonda Verenin Grazia" />
+  <edge id="285_414_0" from="285" to="414" numLanes="2" speed="8.33" priority="1" name="Via Genova" />
+  <edge id="285_307_0" from="285" to="307" numLanes="2" speed="13.89" priority="1" name="Via Arno" />
+  <edge id="285_259_0" from="285" to="259" numLanes="1" speed="13.89" priority="1" name="Via Arno" />
+  <edge id="285_382_0" from="285" to="382" numLanes="2" speed="8.33" priority="1" name="Via Bellaria" />
+  <edge id="313_392_0" from="313" to="392" numLanes="2" speed="13.89" priority="1" name="Via Giuseppe Longo" />
+  <edge id="313_395_0" from="313" to="395" numLanes="2" speed="8.33" priority="1" name="Via Francesco Cavazzoni" />
+  <edge id="313_259_0" from="313" to="259" numLanes="2" speed="13.89" priority="1" name="Via Firenze" />
+  <edge id="261_314_0" from="261" to="314" numLanes="2" speed="13.89" priority="1" name="Viale Lungosavena" />
+  <edge id="261_260_0" from="261" to="260" numLanes="2" speed="13.89" priority="1" name="Viale Lungosavena" />
+  <edge id="314_315_0" from="314" to="315" numLanes="2" speed="13.89" priority="1" name="Viale Josè Maria Escrivà" />
+  <edge id="314_261_0" from="314" to="261" numLanes="2" speed="13.89" priority="1" name="Viale Lungosavena" />
+  <edge id="314_390_0" from="314" to="390" numLanes="2" speed="13.89" priority="1" name="Via Alberto Mario" />
+  <edge id="262_263_0" from="262" to="263" numLanes="1" speed="19.44" priority="1" name="Via Persicetana" />
+  <edge id="262_388_0" from="262" to="388" numLanes="1" speed="13.89" priority="1" name="Via Persicetana" />
+  <edge id="263_345_0" from="263" to="345" numLanes="1" speed="19.44" priority="1" name="Via Persicetana" />
+  <edge id="263_262_0" from="263" to="262" numLanes="2" speed="19.44" priority="1" name="Via Persicetana" />
+  <edge id="388_262_0" from="388" to="262" numLanes="2" speed="13.89" priority="1" name="Via Persicetana" />
+  <edge id="388_268_0" from="388" to="268" numLanes="1" speed="13.89" priority="1" name="Via Persicetana" />
+  <edge id="424_423_0" from="424" to="423" numLanes="1" speed="13.06" priority="1" name="Rotonda Sabina Santilli" />
+  <edge id="424_264_0" from="424" to="264" numLanes="1" speed="11.33" priority="1" name="Via Crocione" />
+  <edge id="267_268_0" from="267" to="268" numLanes="1" speed="13.06" priority="1" name="Rotonda Velio Bai" />
+  <edge id="268_388_0" from="268" to="388" numLanes="1" speed="13.89" priority="1" name="Via Persicetana" />
+  <edge id="269_189_0" from="269" to="189" numLanes="2" speed="13.89" priority="1" />
+  <edge id="269_188_0" from="269" to="188" numLanes="2" speed="13.89" priority="1" name="Via Stalingrado" />
+  <edge id="270_271_0" from="270" to="271" numLanes="1" speed="13.89" priority="1" name="Via del Triumvirato" />
+  <edge id="270_272_0" from="270" to="272" numLanes="2" speed="13.89" priority="1" name="Via del Triumvirato" />
+  <edge id="271_270_0" from="271" to="270" numLanes="1" speed="13.89" priority="1" name="Via del Triumvirato" />
+  <edge id="272_270_0" from="272" to="270" numLanes="2" speed="13.89" priority="1" name="Via del Triumvirato" />
+  <edge id="272_273_0" from="272" to="273" numLanes="1" speed="13.89" priority="1" name="Via del Triumvirato" />
+  <edge id="273_272_0" from="273" to="272" numLanes="1" speed="13.89" priority="1" name="Via del Triumvirato" />
+  <edge id="273_274_0" from="273" to="274" numLanes="2" speed="13.89" priority="1" name="Via del Triumvirato" />
+  <edge id="361_275_0" from="361" to="275" numLanes="2" speed="13.89" priority="1" name="Viale Vittorio Sabena" />
+  <edge id="361_362_0" from="361" to="362" numLanes="2" speed="13.89" priority="1" name="Via Umberto Terracini" />
+  <edge id="361_365_0" from="361" to="365" numLanes="2" speed="13.89" priority="1" name="Via del Lazzaretto" />
+  <edge id="290_330_0" from="290" to="330" numLanes="2" speed="13.89" priority="1" name="Viale della Repubblica" />
+  <edge id="290_310_0" from="290" to="310" numLanes="3" speed="8.33" priority="1" name="Via San Donato" />
+  <edge id="291_431_0" from="291" to="431" numLanes="1" speed="8.33" priority="1" name="Via Filippo Beroaldo" />
+  <edge id="291_360_0" from="291" to="360" numLanes="1" speed="8.33" priority="1" name="Via dell'Artigiano" />
+  <edge id="279_278_0" from="279" to="278" numLanes="1" speed="13.89" priority="1" name="Rotonda Sante Bentivoglio" />
+  <edge id="279_280_0" from="279" to="280" numLanes="1" speed="13.89" priority="1" name="Via Galeazzo Marescotti" />
+  <edge id="280_281_0" from="280" to="281" numLanes="1" speed="13.89" priority="1" name="Rotonda di Villanova" />
+  <edge id="280_279_0" from="280" to="279" numLanes="1" speed="13.89" priority="1" name="Via Galeazzo Marescotti" />
+  <edge id="316_317_0" from="316" to="317" numLanes="2" speed="13.89" priority="1" name="Via Benedetto Marcello" />
+  <edge id="316_395_0" from="316" to="395" numLanes="2" speed="8.33" priority="1" name="Via Francesco Cavazzoni" />
+  <edge id="316_283_0" from="316" to="283" numLanes="2" speed="13.89" priority="1" name="Via Torino" />
+  <edge id="300_284_0" from="300" to="284" numLanes="2" speed="8.33" priority="1" name="Via Luca Signorelli" />
+  <edge id="414_285_0" from="414" to="285" numLanes="2" speed="8.33" priority="1" name="Via Genova" />
+  <edge id="307_287_0" from="307" to="287" numLanes="1" speed="13.89" priority="1" name="Via Giuseppe Dozza" />
+  <edge id="307_382_0" from="307" to="382" numLanes="1" speed="13.89" priority="1" name="Via Emilia Levante" />
+  <edge id="307_285_0" from="307" to="285" numLanes="2" speed="13.89" priority="1" name="Via Arno" />
+  <edge id="307_364_0" from="307" to="364" numLanes="1" speed="13.89" priority="1" name="Via Due Madonne" />
+  <edge id="360_290_0" from="360" to="290" numLanes="1" speed="13.89" priority="1" name="Via San Donato" />
+  <edge id="401_292_0" from="401" to="292" numLanes="1" speed="13.89" priority="1" name="Viale Aldo Moro" />
+  <edge id="401_336_0" from="401" to="336" numLanes="2" speed="13.89" priority="1" name="Viale della Fiera" />
+  <edge id="294_96_0" from="294" to="96" numLanes="1" speed="8.33" priority="1" name="Via Giuseppe Bentivogli" />
+  <edge id="294_293_0" from="294" to="293" numLanes="2" speed="8.33" priority="1" name="Via Gastone Rossi" />
+  <edge id="295_296_0" from="295" to="296" numLanes="2" speed="8.33" priority="1" name="Via Battindarno" />
+  <edge id="295_297_0" from="295" to="297" numLanes="1" speed="8.33" priority="1" name="Via Battindarno" />
+  <edge id="297_138_0" from="297" to="138" numLanes="1" speed="8.33" priority="1" name="Via Battindarno" />
+  <edge id="297_138_1" from="297" to="138" numLanes="2" speed="8.33" priority="1" name="Via Battindarno" />
+  <edge id="301_302_0" from="301" to="302" numLanes="2" speed="13.89" priority="1" name="Via San Donato" />
+  <edge id="301_303_0" from="301" to="303" numLanes="4" speed="13.89" priority="1" name="Via San Donato" />
+  <edge id="301_359_0" from="301" to="359" numLanes="1" speed="8.33" priority="1" name="Via Luigi Pirandello" />
+  <edge id="302_333_0" from="302" to="333" numLanes="1" speed="13.89" priority="1" name="Via Cadriano" />
+  <edge id="302_301_0" from="302" to="301" numLanes="2" speed="13.89" priority="1" name="Via San Donato" />
+  <edge id="302_355_0" from="302" to="355" numLanes="2" speed="13.89" priority="1" name="Via San Donato" />
+  <edge id="303_301_0" from="303" to="301" numLanes="4" speed="13.89" priority="1" name="Via San Donato" />
+  <edge id="303_334_0" from="303" to="334" numLanes="2" speed="13.89" priority="1" name="Viale Tito Carnacini" />
+  <edge id="303_311_0" from="303" to="311" numLanes="2" speed="13.89" priority="1" name="Viale Europa" />
+  <edge id="303_312_0" from="303" to="312" numLanes="2" speed="13.89" priority="1" name="Via San Donato" />
+  <edge id="359_301_0" from="359" to="301" numLanes="1" speed="8.33" priority="1" name="Via Luigi Pirandello" />
+  <edge id="333_386_0" from="333" to="386" numLanes="2" speed="13.89" priority="1" name="Viale Europa" />
+  <edge id="333_381_0" from="333" to="381" numLanes="1" speed="13.89" priority="1" name="Via Cadriano" />
+  <edge id="333_311_0" from="333" to="311" numLanes="2" speed="13.89" priority="1" name="Viale Europa" />
+  <edge id="333_302_0" from="333" to="302" numLanes="1" speed="13.89" priority="1" name="Via Cadriano" />
+  <edge id="355_356_0" from="355" to="356" numLanes="2" speed="13.89" priority="1" name="Via San Donato" />
+  <edge id="355_357_0" from="355" to="357" numLanes="2" speed="8.33" priority="1" name="Via del Pilastro" />
+  <edge id="355_302_0" from="355" to="302" numLanes="2" speed="13.89" priority="1" name="Via San Donato" />
+  <edge id="334_303_0" from="334" to="303" numLanes="2" speed="13.89" priority="1" name="Viale Tito Carnacini" />
+  <edge id="334_335_0" from="334" to="335" numLanes="2" speed="11.33" priority="1" name="Rotonda Augusto Baroni" />
+  <edge id="311_333_0" from="311" to="333" numLanes="2" speed="13.89" priority="1" name="Viale Europa" />
+  <edge id="311_303_0" from="311" to="303" numLanes="2" speed="13.89" priority="1" name="Viale Europa" />
+  <edge id="312_331_0" from="312" to="331" numLanes="2" speed="13.89" priority="1" name="Via Calamosco" />
+  <edge id="312_303_0" from="312" to="303" numLanes="2" speed="13.89" priority="1" name="Via San Donato" />
+  <edge id="312_332_0" from="312" to="332" numLanes="2" speed="13.89" priority="1" name="Via San Donato" />
+  <edge id="305_306_0" from="305" to="306" numLanes="2" speed="8.33" priority="1" name="Via Filippo De Pisis" />
+  <edge id="305_304_0" from="305" to="304" numLanes="2" speed="8.33" priority="1" name="Via Filippo De Pisis" />
+  <edge id="306_305_0" from="306" to="305" numLanes="2" speed="8.33" priority="1" name="Via Filippo De Pisis" />
+  <edge id="306_327_0" from="306" to="327" numLanes="2" speed="8.33" priority="1" name="Via Giotto" />
+  <edge id="327_326_0" from="327" to="326" numLanes="2" speed="8.33" priority="1" name="Via della Barca" />
+  <edge id="327_306_0" from="327" to="306" numLanes="2" speed="8.33" priority="1" name="Via Giotto" />
+  <edge id="327_411_0" from="327" to="411" numLanes="2" speed="8.33" priority="1" name="Via Giuseppe Di Vittorio" />
+  <edge id="329_328_0" from="329" to="328" numLanes="1" speed="8.33" priority="1" name="Via del Lavoro" />
+  <edge id="331_399_0" from="331" to="399" numLanes="1" speed="9.45" priority="1" name="Via Chiesa di Calamosco" />
+  <edge id="331_312_0" from="331" to="312" numLanes="2" speed="13.89" priority="1" name="Via Calamosco" />
+  <edge id="331_381_0" from="331" to="381" numLanes="2" speed="13.89" priority="1" name="Via Calamosco" />
+  <edge id="332_312_0" from="332" to="312" numLanes="2" speed="13.89" priority="1" name="Via San Donato" />
+  <edge id="332_425_0" from="332" to="425" numLanes="1" speed="13.89" priority="1" name="Via Leonida Bertolazzi" />
+  <edge id="392_313_0" from="392" to="313" numLanes="2" speed="13.89" priority="1" name="Via Giuseppe Longo" />
+  <edge id="392_390_0" from="392" to="390" numLanes="1" speed="13.89" priority="1" name="Via Luigi Longo" />
+  <edge id="395_391_0" from="395" to="391" numLanes="2" speed="8.33" priority="1" name="Via della Battaglia" />
+  <edge id="395_316_0" from="395" to="316" numLanes="2" speed="8.33" priority="1" name="Via Francesco Cavazzoni" />
+  <edge id="395_313_0" from="395" to="313" numLanes="2" speed="8.33" priority="1" name="Via Francesco Cavazzoni" />
+  <edge id="315_314_0" from="315" to="314" numLanes="2" speed="13.89" priority="1" name="Viale Josè Maria Escrivà" />
+  <edge id="315_350_0" from="315" to="350" numLanes="2" speed="13.89" priority="1" name="Via Arcangelo Corelli" />
+  <edge id="315_447_0" from="315" to="447" numLanes="2" speed="16.67" priority="1" name="Via del Dazio" />
+  <edge id="390_391_0" from="390" to="391" numLanes="2" speed="8.33" priority="1" name="Via Pier Luigi da Palestrina" />
+  <edge id="390_392_0" from="390" to="392" numLanes="1" speed="13.89" priority="1" name="Via Luigi Longo" />
+  <edge id="390_314_0" from="390" to="314" numLanes="2" speed="13.89" priority="1" name="Via Alberto Mario" />
+  <edge id="350_317_0" from="350" to="317" numLanes="2" speed="13.89" priority="1" name="Via Benedetto Marcello" />
+  <edge id="350_407_0" from="350" to="407" numLanes="1" speed="8.33" priority="1" name="Via Amilcare Ponchielli" />
+  <edge id="350_315_0" from="350" to="315" numLanes="2" speed="13.89" priority="1" name="Via Arcangelo Corelli" />
+  <edge id="447_315_0" from="447" to="315" numLanes="2" speed="16.67" priority="1" name="Via del Dazio" />
+  <edge id="447_448_0" from="447" to="448" numLanes="1" speed="13.06" priority="1" name="Via del Dazio" />
+  <edge id="317_350_0" from="317" to="350" numLanes="2" speed="13.89" priority="1" name="Via Benedetto Marcello" />
+  <edge id="317_316_0" from="317" to="316" numLanes="2" speed="13.89" priority="1" name="Via Benedetto Marcello" />
+  <edge id="317_406_0" from="317" to="406" numLanes="2" speed="8.33" priority="1" name="Via Gian Giacomo Carissimi" />
+  <edge id="406_317_0" from="406" to="317" numLanes="2" speed="8.33" priority="1" name="Via Gian Giacomo Carissimi" />
+  <edge id="406_396_0" from="406" to="396" numLanes="1" speed="8.33" priority="1" name="Via Luigi Cherubini" />
+  <edge id="318_319_0" from="318" to="319" numLanes="2" speed="13.89" priority="1" name="Via Simone dei Crocefissi" />
+  <edge id="318_320_0" from="318" to="320" numLanes="3" speed="13.89" priority="1" name="Rotonda Onorato Malaguti" />
+  <edge id="319_320_0" from="319" to="320" numLanes="2" speed="13.89" priority="1" name="Via Simone dei Crocefissi" />
+  <edge id="320_139_0" from="320" to="139" numLanes="1" speed="13.89" priority="1" name="Via Giuseppe Saragat" />
+  <edge id="320_321_0" from="320" to="321" numLanes="3" speed="13.89" priority="1" name="Rotonda Onorato Malaguti" />
+  <edge id="322_324_0" from="322" to="324" numLanes="2" speed="13.89" priority="1" name="Rotonda Onorato Malaguti" />
+  <edge id="322_324_1" from="322" to="324" numLanes="1" speed="8.33" priority="1" name="Via Francesco Tadolini" />
+  <edge id="323_322_0" from="323" to="322" numLanes="2" speed="8.33" priority="1" name="Via Giuseppe Di Vittorio" />
+  <edge id="323_411_0" from="323" to="411" numLanes="1" speed="8.33" priority="1" name="Via Giuseppe Di Vittorio" />
+  <edge id="324_318_0" from="324" to="318" numLanes="3" speed="13.89" priority="1" name="Rotonda Onorato Malaguti" />
+  <edge id="411_327_0" from="411" to="327" numLanes="2" speed="8.33" priority="1" name="Via Giuseppe Di Vittorio" />
+  <edge id="411_323_0" from="411" to="323" numLanes="1" speed="8.33" priority="1" name="Via Giuseppe Di Vittorio" />
+  <edge id="430_422_0" from="430" to="422" numLanes="2" speed="13.89" priority="1" name="Via Andrea Costa" />
+  <edge id="430_325_0" from="430" to="325" numLanes="1" speed="13.89" priority="1" name="Via Andrea Costa" />
+  <edge id="328_310_0" from="328" to="310" numLanes="1" speed="8.33" priority="1" name="Via del Lavoro" />
+  <edge id="328_329_0" from="328" to="329" numLanes="1" speed="8.33" priority="1" name="Via del Lavoro" />
+  <edge id="328_330_0" from="328" to="330" numLanes="2" speed="8.33" priority="1" name="Via Ruggero Ruggeri" />
+  <edge id="399_331_0" from="399" to="331" numLanes="1" speed="9.45" priority="1" name="Via Chiesa di Calamosco" />
+  <edge id="386_339_0" from="386" to="339" numLanes="1" speed="13.89" priority="1" name="Via Michelino" />
+  <edge id="386_339_1" from="386" to="339" numLanes="2" speed="13.89" priority="1" name="Viale Europa" />
+  <edge id="336_337_0" from="336" to="337" numLanes="2" speed="8.33" priority="1" name="Via Edoardo Ferravilla" />
+  <edge id="336_338_0" from="336" to="338" numLanes="2" speed="13.89" priority="1" name="Viale Europa" />
+  <edge id="336_401_0" from="336" to="401" numLanes="2" speed="13.89" priority="1" name="Viale della Fiera" />
+  <edge id="338_397_0" from="338" to="397" numLanes="1" speed="13.89" priority="1" />
+  <edge id="338_397_1" from="338" to="397" numLanes="2" speed="13.89" priority="1" name="Viale Europa" />
+  <edge id="397_333_0" from="397" to="333" numLanes="2" speed="13.89" priority="1" name="Viale Europa" />
+  <edge id="339_336_0" from="339" to="336" numLanes="1" speed="13.89" priority="1" name="Viale Europa" />
+  <edge id="339_380_0" from="339" to="380" numLanes="1" speed="13.89" priority="1" name="Via Michelino" />
+  <edge id="380_339_0" from="380" to="339" numLanes="2" speed="13.89" priority="1" name="Via Michelino" />
+  <edge id="378_340_0" from="378" to="340" numLanes="1" speed="9.45" priority="1" name="Via del Tuscolano" />
+  <edge id="378_342_0" from="378" to="342" numLanes="1" speed="9.45" priority="1" name="Via della Croce Coperta" />
+  <edge id="367_366_0" from="367" to="366" numLanes="2" speed="8.33" priority="1" name="Via Agucchi" />
+  <edge id="367_344_0" from="367" to="344" numLanes="1" speed="8.33" priority="1" name="Via Agucchi" />
+  <edge id="370_371_0" from="370" to="371" numLanes="2" speed="13.89" priority="1" name="Via Marco Emilio Lepido" />
+  <edge id="370_345_0" from="370" to="345" numLanes="1" speed="13.89" priority="1" name="Via Marco Emilio Lepido" />
+  <edge id="349_348_0" from="349" to="348" numLanes="2" speed="8.33" priority="1" name="Via della Pietra" />
+  <edge id="349_109_0" from="349" to="109" numLanes="2" speed="8.33" priority="1" name="Via della Pietra" />
+  <edge id="407_350_0" from="407" to="350" numLanes="1" speed="8.33" priority="1" name="Via Amilcare Ponchielli" />
+  <edge id="407_408_0" from="407" to="408" numLanes="1" speed="8.33" priority="1" name="Via Amilcare Ponchielli" />
+  <edge id="356_398_0" from="356" to="398" numLanes="1" speed="13.89" priority="1" name="Via San Donato" />
+  <edge id="356_355_0" from="356" to="355" numLanes="2" speed="13.89" priority="1" name="Via San Donato" />
+  <edge id="357_358_0" from="357" to="358" numLanes="1" speed="8.33" priority="1" name="Via del Pilastro" />
+  <edge id="357_355_0" from="357" to="355" numLanes="2" speed="8.33" priority="1" name="Via del Pilastro" />
+  <edge id="398_337_0" from="398" to="337" numLanes="2" speed="13.89" priority="1" name="Via San Donato" />
+  <edge id="398_356_0" from="398" to="356" numLanes="1" speed="13.89" priority="1" name="Via San Donato" />
+  <edge id="365_361_0" from="365" to="361" numLanes="2" speed="13.89" priority="1" name="Via del Lazzaretto" />
+  <edge id="365_366_0" from="365" to="366" numLanes="2" speed="13.89" priority="1" name="Via Dalla Volta" />
+  <edge id="366_365_0" from="366" to="365" numLanes="2" speed="13.89" priority="1" name="Via Dalla Volta" />
+  <edge id="366_367_0" from="366" to="367" numLanes="2" speed="8.33" priority="1" name="Via Agucchi" />
+  <edge id="368_369_0" from="368" to="369" numLanes="1" speed="8.33" priority="1" name="Via Giovan Battista Gandino" />
+  <edge id="368_6_0" from="368" to="6" numLanes="1" speed="8.33" priority="1" name="Via dei Sabbioni" />
+  <edge id="369_377_0" from="369" to="377" numLanes="2" speed="8.33" priority="1" name="Via Giovan Battista Gandino" />
+  <edge id="371_370_0" from="371" to="370" numLanes="2" speed="13.89" priority="1" name="Via Marco Emilio Lepido" />
+  <edge id="371_402_0" from="371" to="402" numLanes="2" speed="13.89" priority="1" />
+  <edge id="402_371_0" from="402" to="371" numLanes="1" speed="11.33" priority="1" name="Via Marco Emilio Lepido" />
+  <edge id="402_371_1" from="402" to="371" numLanes="2" speed="13.89" priority="1" name="Via Umbro Lorenzini" />
+  <edge id="373_374_0" from="373" to="374" numLanes="2" speed="8.33" priority="1" name="Via Santa Barbara" />
+  <edge id="373_375_0" from="373" to="375" numLanes="1" speed="8.33" priority="1" name="Via Siepelunga" />
+  <edge id="373_376_0" from="373" to="376" numLanes="2" speed="8.33" priority="1" name="Via Pier Paolo Molinelli" />
+  <edge id="374_368_0" from="374" to="368" numLanes="1" speed="8.33" priority="1" name="Via Santa Barbara" />
+  <edge id="374_373_0" from="374" to="373" numLanes="2" speed="8.33" priority="1" name="Via Santa Barbara" />
+  <edge id="376_373_0" from="376" to="373" numLanes="2" speed="8.33" priority="1" name="Via Pier Paolo Molinelli" />
+  <edge id="376_443_0" from="376" to="443" numLanes="5" speed="13.89" priority="1" name="Via Toscana" />
+  <edge id="376_441_0" from="376" to="441" numLanes="3" speed="8.33" priority="1" name="Via Augusto Murri" />
+  <edge id="443_376_0" from="443" to="376" numLanes="5" speed="13.89" priority="1" name="Via Toscana" />
+  <edge id="443_450_0" from="443" to="450" numLanes="1" speed="13.89" priority="1" name="Via Toscana" />
+  <edge id="379_380_0" from="379" to="380" numLanes="1" speed="13.89" priority="1" name="Via Michelino" />
+  <edge id="379_383_0" from="379" to="383" numLanes="2" speed="13.89" priority="1" name="Via Tazio Nuvolari" />
+  <edge id="383_379_0" from="383" to="379" numLanes="2" speed="13.89" priority="1" name="Via Tazio Nuvolari" />
+  <edge id="383_427_0" from="383" to="427" numLanes="2" speed="13.89" priority="1" name="Via Stalingrado" />
+  <edge id="387_2_0" from="387" to="2" numLanes="2" speed="8.33" priority="1" name="Via Luigi Carlo Farini" />
+  <edge id="387_384_0" from="387" to="384" numLanes="1" speed="8.33" priority="1" name="Via Dante Alighieri" />
+  <edge id="387_39_0" from="387" to="39" numLanes="1" speed="8.33" priority="1" name="Piazza di Porta Santo Stefano" />
+  <edge id="391_395_0" from="391" to="395" numLanes="2" speed="8.33" priority="1" name="Via della Battaglia" />
+  <edge id="391_390_0" from="391" to="390" numLanes="2" speed="8.33" priority="1" name="Via Pier Luigi da Palestrina" />
+  <edge id="391_396_0" from="391" to="396" numLanes="1" speed="8.33" priority="1" name="Via Pier Luigi da Palestrina" />
+  <edge id="396_406_0" from="396" to="406" numLanes="1" speed="8.33" priority="1" name="Via Luigi Cherubini" />
+  <edge id="396_391_0" from="396" to="391" numLanes="1" speed="8.33" priority="1" name="Via Pier Luigi da Palestrina" />
+  <edge id="446_444_0" from="446" to="444" numLanes="1" speed="8.33" priority="1" name="Sottopasso Ernesto Maserati" />
+  <edge id="446_394_0" from="446" to="394" numLanes="2" speed="13.89" priority="1" name="Sottopasso Ernesto Maserati" />
+  <edge id="404_300_0" from="404" to="300" numLanes="1" speed="8.33" priority="1" name="Via Fiorita" />
+  <edge id="404_241_0" from="404" to="241" numLanes="1" speed="8.33" priority="1" name="Via Gaspare Nadi" />
+  <edge id="405_379_0" from="405" to="379" numLanes="1" speed="13.89" priority="1" name="Via Michelino" />
+  <edge id="408_409_0" from="408" to="409" numLanes="4" speed="13.89" priority="1" name="Via Toscana" />
+  <edge id="408_410_0" from="408" to="410" numLanes="4" speed="13.89" priority="1" name="Via Toscana" />
+  <edge id="409_408_0" from="409" to="408" numLanes="4" speed="13.89" priority="1" name="Via Toscana" />
+  <edge id="409_448_0" from="409" to="448" numLanes="1" speed="13.89" priority="1" name="Via Toscana" />
+  <edge id="410_408_0" from="410" to="408" numLanes="4" speed="13.89" priority="1" name="Via Toscana" />
+  <edge id="410_450_0" from="410" to="450" numLanes="1" speed="13.89" priority="1" name="Via Toscana" />
+  <edge id="448_447_0" from="448" to="447" numLanes="1" speed="13.06" priority="1" name="Via del Dazio" />
+  <edge id="448_409_0" from="448" to="409" numLanes="1" speed="13.89" priority="1" name="Via Toscana" />
+  <edge id="450_410_0" from="450" to="410" numLanes="1" speed="13.89" priority="1" name="Via Toscana" />
+  <edge id="450_443_0" from="450" to="443" numLanes="1" speed="13.89" priority="1" name="Via Toscana" />
+  <edge id="416_417_0" from="416" to="417" numLanes="1" speed="8.33" priority="1" name="Via Caduti di Casteldebole" />
+  <edge id="416_418_0" from="416" to="418" numLanes="1" speed="8.33" priority="1" name="Via Caduti di Casteldebole" />
+  <edge id="417_416_0" from="417" to="416" numLanes="1" speed="8.33" priority="1" name="Via Caduti di Casteldebole" />
+  <edge id="417_420_0" from="417" to="420" numLanes="2" speed="13.89" priority="1" name="Viale Gaetano Salvemini" />
+  <edge id="417_419_0" from="417" to="419" numLanes="2" speed="13.89" priority="1" name="Viale Gaetano Salvemini" />
+  <edge id="418_419_0" from="418" to="419" numLanes="2" speed="13.89" priority="1" name="Viale Gaetano Salvemini" />
+  <edge id="419_417_0" from="419" to="417" numLanes="2" speed="13.89" priority="1" name="Viale Gaetano Salvemini" />
+  <edge id="419_418_0" from="419" to="418" numLanes="2" speed="13.89" priority="1" name="Viale Gaetano Salvemini" />
+  <edge id="422_437_0" from="422" to="437" numLanes="2" speed="13.89" priority="1" name="Via Andrea Costa" />
+  <edge id="422_430_0" from="422" to="430" numLanes="2" speed="13.89" priority="1" name="Via Andrea Costa" />
+  <edge id="436_434_0" from="436" to="434" numLanes="1" speed="8.33" priority="1" name="Via dell'Ospedale" />
+  <edge id="442_317_0" from="442" to="317" numLanes="2" speed="8.33" priority="1" name="Via della Foscherara" />
+  <edge id="451_415_0" from="451" to="415" numLanes="1" speed="13.89" priority="1" name="Via Giovanni Segantini" />
+</edges>

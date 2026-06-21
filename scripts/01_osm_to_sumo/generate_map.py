@@ -20,15 +20,19 @@ Output generati (prefix = nome città in minuscolo)
 
 from __future__ import annotations
 from dataclasses import dataclass
-from typing import Optional
+from typing import Optional, Union
 from xml.etree.ElementTree import Element, SubElement, ElementTree, indent
 import argparse
 import os
 import subprocess
+import sys
 from pathlib import Path
 import osmnx as ox
 import pyproj
 import pandas as pd
+
+sys.path.insert(0, str(Path(__file__).parent))
+from ophois_simplify import ophois_simplify
 
 # Detect osmnx API version (2.x changed bbox arg order)
 try:
@@ -54,10 +58,13 @@ _parser.add_argument("--bbox", default=None,
                      help="Bounding box: south,west,north,east (lat/lon). Sovrascrive il nome città.")
 _parser.add_argument("--output-dir", default=None,
                      help="Directory di output per i file generati (default: cartella corrente).")
+_parser.add_argument("--simplify-delta", type=int, default=0,
+                     help="Delta in metri per la semplificazione ophois (0 = disabilitata).")
 _args = _parser.parse_args()
 
-BBOX       = _args.bbox
-OUTPUT_DIR = Path(_args.output_dir) if _args.output_dir else Path(".")
+BBOX             = _args.bbox
+OUTPUT_DIR       = Path(_args.output_dir) if _args.output_dir else Path(".")
+SIMPLIFY_DELTA   = _args.simplify_delta
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 if BBOX:
@@ -79,7 +86,7 @@ else:
 
 @dataclass
 class Nodo:
-    osmid: int
+    osmid: Union[int, str]
     lat: float
     lon: float
     tipo: str          # semaforo | incrocio_x | incrocio_t | via | dead_end
@@ -88,8 +95,8 @@ class Nodo:
 
 @dataclass
 class Arco:
-    u: int
-    v: int
+    u: Union[int, str]
+    v: Union[int, str]
     key: int
     nome: str = ""
     lunghezza_m: float = 0.0
@@ -223,11 +230,10 @@ def safe_features_download(tags, **kwargs):
         # Returns an empty GeoDataFrame with expected structure if possible, or just empty
         return pd.DataFrame()
 
-print("Download features extra (semafori, stop, rotatorie, attraversamenti)...")
-semafori        = safe_features_download(tags={"highway": "traffic_signals"})
-stop            = safe_features_download(tags={"highway": ["stop", "give_way"]})
-rotatorie       = safe_features_download(tags={"junction": "roundabout"})
-attraversamenti = safe_features_download(tags={"highway": "crossing"})
+print("Download features extra (semafori, stop, rotatorie)...")
+semafori  = safe_features_download(tags={"highway": "traffic_signals"})
+stop      = safe_features_download(tags={"highway": ["stop", "give_way"]})
+rotatorie = safe_features_download(tags={"junction": "roundabout"})
 
 # ── FIX OSMnx 2.x: indice è (element_type, id), non (element_type, osmid) ───
 def get_ids(gdf) -> set:
@@ -258,20 +264,17 @@ def get_signal_types(gdf) -> dict[int, str]:
     return res
 
 print("Annotazione nodi...")
-semafori_ids    = get_ids(semafori)
-semafori_types  = get_signal_types(semafori)
-stop_ids        = get_ids(stop)
-attraversam_ids = get_ids(attraversamenti)
+semafori_ids   = get_ids(semafori)
+semafori_types = get_signal_types(semafori)
+stop_ids       = get_ids(stop)
 
 for node, data in G.nodes(data=True):
-    # Logic: if it's a blinker, we don't treat it as a blocking traffic signal
     sig_type = semafori_types.get(node, "signal")
     is_real_signal = (node in semafori_ids) and (sig_type != "blinker")
-    
+
     data["has_traffic_signal"] = is_real_signal
     data["traffic_signal_type"] = sig_type if node in semafori_ids else None
     data["has_stop"]           = node in stop_ids
-    data["has_crossing"]       = node in attraversam_ids
 
 print("Annotazione archi con rotatorie...")
 rotatorie_ids = get_ids(rotatorie)
@@ -282,12 +285,16 @@ for u, v, data in G.edges(data=True):
     else:
         data["is_roundabout"] = osmid in rotatorie_ids
 
+# ── SEMPLIFICAZIONE OPHOIS ────────────────────────────────────────────────────
+if SIMPLIFY_DELTA > 0:
+    print(f"\nSemplificazione ophois (delta={SIMPLIFY_DELTA} m)...")
+    G = ophois_simplify(G, float(SIMPLIFY_DELTA))
 
 # ─────────────────────────────────────────────────────────────────────────────
 # 3. COSTRUZIONE STRUTTURE DATI PYTHON
 # ─────────────────────────────────────────────────────────────────────────────
 
-nodi: dict[int, Nodo] = {
+nodi: dict[Union[int, str], Nodo] = {
     n: classifica_nodo(n, d)
     for n, d in G.nodes(data=True)
 }
@@ -440,13 +447,10 @@ def chiama_netconvert(prefix: str = "bologna", output_dir: Path = Path(".")) -> 
 
 print("\nScrivo attributi arricchiti sul grafo...")
 for osmid, nodo in nodi.items():
-    G.nodes[osmid]["tipo_nodo"]    = nodo.tipo
-    G.nodes[osmid]["street_count"] = nodo.street_count
-    
-    # Persist the specific enrichment flags
-    G.nodes[osmid]["has_traffic_signal"] = nodi[osmid].tipo == "semaforo"
+    G.nodes[osmid]["tipo_nodo"]          = nodo.tipo
+    G.nodes[osmid]["street_count"]       = nodo.street_count
+    G.nodes[osmid]["has_traffic_signal"] = nodo.tipo == "semaforo"
     G.nodes[osmid]["has_stop"]           = G.nodes[osmid].get("has_stop", False)
-    G.nodes[osmid]["has_crossing"]       = G.nodes[osmid].get("has_crossing", False)
 
 for arco in archi:
     attrs = G.edges[arco.u, arco.v, arco.key]

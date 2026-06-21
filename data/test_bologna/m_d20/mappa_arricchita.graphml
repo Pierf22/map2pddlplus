@@ -1,0 +1,162 @@
+<?xml version='1.0' encoding='utf-8'?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd">
+  <key id="d30" for="edge" attr.name="is_roundabout" attr.type="string" />
+  <key id="d29" for="edge" attr.name="travel_time" attr.type="string" />
+  <key id="d28" for="edge" attr.name="geometry" attr.type="string" />
+  <key id="d27" for="edge" attr.name="reversed" attr.type="string" />
+  <key id="d26" for="edge" attr.name="osmid" attr.type="string" />
+  <key id="d25" for="edge" attr.name="rotonda" attr.type="string" />
+  <key id="d24" for="edge" attr.name="corsie" attr.type="string" />
+  <key id="d23" for="edge" attr.name="bearing" attr.type="string" />
+  <key id="d22" for="edge" attr.name="senso_unico" attr.type="string" />
+  <key id="d21" for="edge" attr.name="tempo_s" attr.type="string" />
+  <key id="d20" for="edge" attr.name="velocita_kph" attr.type="string" />
+  <key id="d19" for="edge" attr.name="lunghezza_m" attr.type="string" />
+  <key id="d18" for="edge" attr.name="nome" attr.type="string" />
+  <key id="d17" for="edge" attr.name="lanes" attr.type="string" />
+  <key id="d16" for="edge" attr.name="maxspeed" attr.type="string" />
+  <key id="d15" for="edge" attr.name="oneway" attr.type="string" />
+  <key id="d14" for="edge" attr.name="highway" attr.type="string" />
+  <key id="d13" for="edge" attr.name="name" attr.type="string" />
+  <key id="d12" for="edge" attr.name="speed_kph" attr.type="string" />
+  <key id="d11" for="edge" attr.name="length" attr.type="string" />
+  <key id="d10" for="node" attr.name="tipo_nodo" attr.type="string" />
+  <key id="d9" for="node" attr.name="has_stop" attr.type="string" />
+  <key id="d8" for="node" attr.name="traffic_signal_type" attr.type="string" />
+  <key id="d7" for="node" attr.name="has_traffic_signal" attr.type="string" />
+  <key id="d6" for="node" attr.name="street_count" attr.type="string" />
+  <key id="d5" for="node" attr.name="x" attr.type="string" />
+  <key id="d4" for="node" attr.name="y" attr.type="string" />
+  <key id="d3" for="graph" attr.name="simplified" attr.type="string" />
+  <key id="d2" for="graph" attr.name="crs" attr.type="string" />
+  <key id="d1" for="graph" attr.name="created_with" attr.type="string" />
+  <key id="d0" for="graph" attr.name="created_date" attr.type="string" />
+  <graph edgedefault="directed">
+    <node id="250762995">
+      <data key="d4">44.4944107</data>
+      <data key="d5">11.345394</data>
+      <data key="d6">3</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">incrocio_t</data>
+    </node>
+    <node id="251152051">
+      <data key="d4">44.4937063</data>
+      <data key="d5">11.3464408</data>
+      <data key="d6">3</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">incrocio_t</data>
+    </node>
+    <node id="280145669">
+      <data key="d4">44.4921093</data>
+      <data key="d5">11.3463692</data>
+      <data key="d6">3</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">incrocio_t</data>
+    </node>
+    <node id="386234418">
+      <data key="d4">44.492217</data>
+      <data key="d5">11.3412077</data>
+      <data key="d6">1</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">dead_end</data>
+    </node>
+    <node id="10979230975">
+      <data key="d4">44.4938226</data>
+      <data key="d5">11.3409896</data>
+      <data key="d6">3</data>
+      <data key="d7">False</data>
+      <data key="d8">None</data>
+      <data key="d9">False</data>
+      <data key="d10">incrocio_t</data>
+    </node>
+    <edge source="250762995" target="251152051" id="0">
+      <data key="d11">144.23869241646454</data>
+      <data key="d12">30.0</data>
+      <data key="d13">Via Francesco Rizzoli</data>
+      <data key="d14">tertiary</data>
+      <data key="d15">False</data>
+      <data key="d16">30</data>
+      <data key="d17">3</data>
+      <data key="d18">Via Francesco Rizzoli</data>
+      <data key="d19">144.24</data>
+      <data key="d20">30.0</data>
+      <data key="d21">0.0</data>
+      <data key="d22">False</data>
+      <data key="d23">0.0</data>
+      <data key="d24">3</data>
+      <data key="d25">False</data>
+    </edge>
+    <edge source="251152051" target="250762995" id="0">
+      <data key="d26">[23218488, 23218487]</data>
+      <data key="d14">residential</data>
+      <data key="d16">30</data>
+      <data key="d13">['Via Caprarie', 'Via Calzolerie']</data>
+      <data key="d15">True</data>
+      <data key="d27">False</data>
+      <data key="d11">157.08795528675785</data>
+      <data key="d28">LINESTRING (11.3464408 44.4937063, 11.3463668 44.493712, 11.3462606 44.4937271, 11.3461301 44.493745, 11.3452698 44.4938777, 11.3452489 44.4938868, 11.345232 44.4938978, 11.3452351 44.4939201, 11.345253 44.4939735, 11.3453064 44.4941324, 11.3453617 44.49431, 11.3453828 44.4943756, 11.345394 44.4944107)</data>
+      <data key="d12">30.0</data>
+      <data key="d29">18.85055463441094</data>
+      <data key="d23">313.3</data>
+      <data key="d30">False</data>
+      <data key="d18">Via Caprarie|Via Calzolerie</data>
+      <data key="d19">157.09</data>
+      <data key="d20">30.0</data>
+      <data key="d21">18.85</data>
+      <data key="d22">True</data>
+      <data key="d24">1</data>
+      <data key="d25">False</data>
+    </edge>
+    <edge source="251152051" target="280145669" id="0">
+      <data key="d26">[1217721982, 148845127]</data>
+      <data key="d14">tertiary</data>
+      <data key="d17">1</data>
+      <data key="d16">30</data>
+      <data key="d13">['Piazza della Mercanzia', 'Via Castiglione']</data>
+      <data key="d15">True</data>
+      <data key="d27">False</data>
+      <data key="d11">178.1170632060096</data>
+      <data key="d28">LINESTRING (11.3464408 44.4937063, 11.3464375 44.4936274, 11.3464362 44.4935973, 11.3464341 44.4933791, 11.3464191 44.4931556, 11.3463903 44.4929685, 11.3463639 44.4927595, 11.3463396 44.4925836, 11.3463297 44.4924065, 11.3463376 44.4922923, 11.3463521 44.4921915, 11.3463692 44.4921093)</data>
+      <data key="d12">30.0</data>
+      <data key="d29">21.37404758472115</data>
+      <data key="d23">181.8</data>
+      <data key="d30">False</data>
+      <data key="d18">Piazza della Mercanzia|Via Castiglione</data>
+      <data key="d19">178.12</data>
+      <data key="d20">30.0</data>
+      <data key="d21">21.37</data>
+      <data key="d22">True</data>
+      <data key="d24">1</data>
+      <data key="d25">False</data>
+    </edge>
+    <edge source="386234418" target="10979230975" id="0">
+      <data key="d11">236.33930908883528</data>
+      <data key="d12">30.0</data>
+      <data key="d13">Piazza de' Celestini</data>
+      <data key="d14">residential</data>
+      <data key="d15">False</data>
+      <data key="d16">30</data>
+      <data key="d17">1</data>
+      <data key="d18">Piazza de' Celestini</data>
+      <data key="d19">236.34</data>
+      <data key="d20">30.0</data>
+      <data key="d21">0.0</data>
+      <data key="d22">False</data>
+      <data key="d23">0.0</data>
+      <data key="d24">1</data>
+      <data key="d25">False</data>
+    </edge>
+    <data key="d0">2026-06-20 19:54:13</data>
+    <data key="d1">OSMnx 2.1.0</data>
+    <data key="d2">epsg:4326</data>
+    <data key="d3">True</data>
+  </graph>
+</graphml>

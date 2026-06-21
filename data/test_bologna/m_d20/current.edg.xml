@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<edges>
+  <edge id="250762995_251152051_0" from="250762995" to="251152051" numLanes="3" speed="8.33" priority="1" name="Via Francesco Rizzoli" />
+  <edge id="251152051_250762995_0" from="251152051" to="250762995" numLanes="1" speed="8.33" priority="1" name="Via Caprarie|Via Calzolerie" />
+  <edge id="251152051_280145669_0" from="251152051" to="280145669" numLanes="1" speed="8.33" priority="1" name="Piazza della Mercanzia|Via Castiglione" />
+  <edge id="386234418_10979230975_0" from="386234418" to="10979230975" numLanes="1" speed="8.33" priority="1" name="Piazza de' Celestini" />
+</edges>

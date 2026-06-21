@@ -1,0 +1,12 @@
+<configuration>
+  <input>
+    <net-file value="bologna.net.xml"/>
+  </input>
+  <gui_only>
+    <gui-settings-file value="bologna.gui.xml"/>
+  </gui_only>
+  <time>
+    <begin value="0"/>
+    <end value="3600"/>
+  </time>
+</configuration>

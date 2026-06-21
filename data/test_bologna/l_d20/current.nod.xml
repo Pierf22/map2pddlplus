@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='utf-8'?>
+<nodes>
+  <node id="82550591" x="686557.37" y="4929443.95" type="priority" />
+  <node id="250762995" x="686472.35" y="4929463.92" type="priority" />
+  <node id="251152051" x="686557.83" y="4929388.07" type="priority" />
+  <node id="252169103" x="686121.08" y="4929536.95" type="priority" />
+  <node id="252169510" x="686068.38" y="4929547.33" type="traffic_light" />
+  <node id="252169518" x="686113.34" y="4929472.12" type="priority" />
+  <node id="252169548" x="686054.8" y="4929481.43" type="priority" />
+  <node id="280145669" x="686557.23" y="4929210.51" type="priority" />
+  <node id="330886443" x="686144.95" y="4929244.89" type="priority" />
+  <node id="381473000" x="686083.96" y="4929260.12" type="priority" />
+  <node id="386234418" x="686146.5" y="4929210.7" type="priority" />
+  <node id="386237323" x="685996.18" y="4929317.01" type="priority" />
+  <node id="386243383" x="686105.99" y="4929400.83" type="priority" />
+  <node id="386243740" x="686056.24" y="4929488.39" type="priority" />
+  <node id="386243830" x="686014.21" y="4929541.69" type="priority" />
+  <node id="1620754667" x="686109.83" y="4929446.13" type="priority" />
+  <node id="2414314164" x="686037.11" y="4929413.45" type="priority" />
+  <node id="2414314168" x="686049.55" y="4929455.91" type="priority" />
+  <node id="3750458323" x="686286.14" y="4929116.96" type="priority" />
+  <node id="3750461825" x="686285.92" y="4929142.93" type="priority" />
+  <node id="5840668762" x="686603.66" y="4929472.87" type="priority" />
+  <node id="5860365070" x="686525.3" y="4929206.14" type="priority" />
+  <node id="10979230975" x="686124.05" y="4929388.56" type="priority" />
+  <node id="13152848855" x="686007.88" y="4929501.78" type="priority" />
+  <node id="13596739138" x="685995.82" y="4929482.87" type="priority" />
+</nodes>

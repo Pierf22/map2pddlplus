@@ -1,0 +1,11 @@
+<viewsettings>
+  <viewport x="686802.72" y="4930172.17" zoom="500"/>
+  <background color="white" showGrid="0"
+              tileServer="https://tile.openstreetmap.org/%d/%d/%d.png"
+              tileZoomLevel="15"/>
+  <edges laneEdgeMode="0" edgeColorMode="0"
+         edgeColor="0.20,0.20,0.80" edgeScaleMode="0" edgeExaggeration="2.5"
+         edge.showEVColor="false" edgeScaleExaggeration="1.0"
+         minEdgeSize="1" edgesMinSize="1"/>
+  <nodes nodeColor="0.90,0.10,0.10" nodeName.size="50"/>
+</viewsettings>

@@ -1,0 +1,40 @@
+<?xml version='1.0' encoding='utf-8'?>
+<edges>
+  <edge id="82550591_251152051_0" from="82550591" to="251152051" numLanes="1" speed="8.33" priority="1" name="Piazza della Mercanzia" />
+  <edge id="82550591_250762995_0" from="82550591" to="250762995" numLanes="3" speed="8.33" priority="1" name="Via Francesco Rizzoli" />
+  <edge id="250762995_252169103_0" from="250762995" to="252169103" numLanes="2" speed="8.33" priority="1" name="Via Francesco Rizzoli|Via Ugo Bassi" />
+  <edge id="250762995_82550591_0" from="250762995" to="82550591" numLanes="3" speed="8.33" priority="1" name="Via Francesco Rizzoli" />
+  <edge id="251152051_250762995_0" from="251152051" to="250762995" numLanes="1" speed="8.33" priority="1" name="Via Caprarie|Via Calzolerie" />
+  <edge id="251152051_280145669_0" from="251152051" to="280145669" numLanes="1" speed="8.33" priority="1" name="Via Castiglione|Piazza della Mercanzia" />
+  <edge id="252169103_252169518_0" from="252169103" to="252169518" numLanes="1" speed="8.33" priority="1" name="Via Giacomo Venezian" />
+  <edge id="252169103_250762995_0" from="252169103" to="250762995" numLanes="2" speed="8.33" priority="1" name="Via Francesco Rizzoli|Via Ugo Bassi" />
+  <edge id="252169103_252169510_0" from="252169103" to="252169510" numLanes="2" speed="8.33" priority="1" name="Via Ugo Bassi" />
+  <edge id="252169510_252169103_0" from="252169510" to="252169103" numLanes="2" speed="8.33" priority="1" name="Via Ugo Bassi" />
+  <edge id="252169518_1620754667_0" from="252169518" to="1620754667" numLanes="1" speed="8.33" priority="1" name="Via Giacomo Venezian" />
+  <edge id="252169548_386243740_0" from="252169548" to="386243740" numLanes="1" speed="8.33" priority="1" name="Via della Zecca" />
+  <edge id="252169548_252169518_0" from="252169548" to="252169518" numLanes="1" speed="8.33" priority="1" name="Via dei Terribilia" />
+  <edge id="280145669_5860365070_0" from="280145669" to="5860365070" numLanes="1" speed="8.33" priority="1" name="Piazza del Francia" />
+  <edge id="330886443_386234418_0" from="330886443" to="386234418" numLanes="1" speed="8.33" priority="1" name="Piazza de' Celestini" />
+  <edge id="330886443_10979230975_0" from="330886443" to="10979230975" numLanes="1" speed="8.33" priority="1" name="Via Quattro Novembre|Via de' Fusari" />
+  <edge id="381473000_330886443_0" from="381473000" to="330886443" numLanes="1" speed="8.33" priority="1" name="Via Santa Margherita" />
+  <edge id="386234418_330886443_0" from="386234418" to="330886443" numLanes="1" speed="8.33" priority="1" name="Piazza de' Celestini" />
+  <edge id="386237323_2414314164_0" from="386237323" to="2414314164" numLanes="1" speed="8.33" priority="1" name="Via Volto Santo" />
+  <edge id="386243383_10979230975_0" from="386243383" to="10979230975" numLanes="1" speed="8.33" priority="1" name="Via Quattro Novembre" />
+  <edge id="386243383_1620754667_0" from="386243383" to="1620754667" numLanes="1" speed="8.33" priority="1" name="Piazza Franklin Delano Roosvelt" />
+  <edge id="386243740_252169510_0" from="386243740" to="252169510" numLanes="1" speed="8.33" priority="1" name="Via della Zecca" />
+  <edge id="386243740_13152848855_0" from="386243740" to="13152848855" numLanes="1" speed="8.33" priority="1" name="Via Francesco Rismondo" />
+  <edge id="386243830_13152848855_0" from="386243830" to="13152848855" numLanes="1" speed="8.33" priority="1" name="Via Giovanni Livraghi" />
+  <edge id="1620754667_2414314168_0" from="1620754667" to="2414314168" numLanes="1" speed="8.33" priority="1" name="Piazza Franklin Delano Roosvelt" />
+  <edge id="2414314164_386243383_0" from="2414314164" to="386243383" numLanes="1" speed="8.33" priority="1" name="Via Quattro Novembre" />
+  <edge id="2414314168_252169548_0" from="2414314168" to="252169548" numLanes="1" speed="8.33" priority="1" name="Via della Zecca" />
+  <edge id="2414314168_2414314164_0" from="2414314168" to="2414314164" numLanes="1" speed="8.33" priority="1" name="Piazza Franklin Delano Roosvelt" />
+  <edge id="3750458323_3750461825_0" from="3750458323" to="3750461825" numLanes="1" speed="2.78" priority="1" name="Piazza Luigi Galvani" />
+  <edge id="3750461825_3750458323_0" from="3750461825" to="3750458323" numLanes="1" speed="2.78" priority="1" name="Piazza Luigi Galvani" />
+  <edge id="5860365070_280145669_0" from="5860365070" to="280145669" numLanes="1" speed="8.33" priority="1" name="Piazza del Francia" />
+  <edge id="10979230975_386237323_0" from="10979230975" to="386237323" numLanes="1" speed="8.33" priority="1" name="Piazza Galileo Galilei|Vicolo Sant'Arcangelo" />
+  <edge id="10979230975_386243383_0" from="10979230975" to="386243383" numLanes="1" speed="8.33" priority="1" name="Via Quattro Novembre" />
+  <edge id="13152848855_386243830_0" from="13152848855" to="386243830" numLanes="1" speed="8.33" priority="1" name="Via Giovanni Livraghi" />
+  <edge id="13152848855_13596739138_0" from="13152848855" to="13596739138" numLanes="1" speed="8.33" priority="1" name="Via Giovanni Livraghi" />
+  <edge id="13152848855_386243740_0" from="13152848855" to="386243740" numLanes="1" speed="8.33" priority="1" name="Via Francesco Rismondo" />
+  <edge id="13596739138_13152848855_0" from="13596739138" to="13152848855" numLanes="1" speed="8.33" priority="1" name="Via Giovanni Livraghi" />
+</edges>

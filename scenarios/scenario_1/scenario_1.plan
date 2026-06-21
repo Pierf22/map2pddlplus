@@ -1,0 +1,1132 @@
+Domain parsed
+Problem parsed
+Grounding..
+Grounding Time: 1680
+Aibr Preprocessing
+|F|:2573
+|X|:3
+Aibr Preprocessing
+|A|:5866
+|P|:2
+|E|:0
+Delta time heuristic model:1.0
+Delta time planning model:1.0
+Delta time search-execution model:1.0
+Delta time validation model:1
+H1 Setup Time (msec): 100
+w_h set to be 1.0
+Setting horizon to:NaN
+Running WA-STAR
+h(n = s_0)=0.0
+f(n) = 1.0 (Expanded Nodes: 3, Evaluated States: 4, Time: 0.298) Frontier Size: 1
+f(n) = 2.0 (Expanded Nodes: 10, Evaluated States: 12, Time: 0.341) Frontier Size: 2
+f(n) = 3.0 (Expanded Nodes: 18, Evaluated States: 21, Time: 0.368) Frontier Size: 3
+f(n) = 4.0 (Expanded Nodes: 23, Evaluated States: 25, Time: 0.386) Frontier Size: 2
+f(n) = 5.0 (Expanded Nodes: 26, Evaluated States: 28, Time: 0.395) Frontier Size: 2
+f(n) = 6.0 (Expanded Nodes: 31, Evaluated States: 33, Time: 0.41) Frontier Size: 2
+f(n) = 7.0 (Expanded Nodes: 37, Evaluated States: 40, Time: 0.438) Frontier Size: 3
+f(n) = 8.0 (Expanded Nodes: 41, Evaluated States: 44, Time: 0.451) Frontier Size: 3
+f(n) = 9.0 (Expanded Nodes: 45, Evaluated States: 48, Time: 0.463) Frontier Size: 3
+f(n) = 10.0 (Expanded Nodes: 52, Evaluated States: 56, Time: 0.488) Frontier Size: 4
+f(n) = 11.0 (Expanded Nodes: 57, Evaluated States: 61, Time: 0.501) Frontier Size: 4
+f(n) = 12.0 (Expanded Nodes: 64, Evaluated States: 66, Time: 0.522) Frontier Size: 2
+f(n) = 13.0 (Expanded Nodes: 67, Evaluated States: 69, Time: 0.53) Frontier Size: 2
+f(n) = 14.0 (Expanded Nodes: 70, Evaluated States: 72, Time: 0.538) Frontier Size: 2
+f(n) = 15.0 (Expanded Nodes: 73, Evaluated States: 75, Time: 0.546) Frontier Size: 2
+f(n) = 16.0 (Expanded Nodes: 76, Evaluated States: 78, Time: 0.553) Frontier Size: 2
+f(n) = 17.0 (Expanded Nodes: 79, Evaluated States: 81, Time: 0.56) Frontier Size: 2
+f(n) = 18.0 (Expanded Nodes: 82, Evaluated States: 84, Time: 0.567) Frontier Size: 2
+f(n) = 19.0 (Expanded Nodes: 85, Evaluated States: 87, Time: 0.574) Frontier Size: 2
+f(n) = 20.0 (Expanded Nodes: 88, Evaluated States: 90, Time: 0.582) Frontier Size: 2
+f(n) = 21.0 (Expanded Nodes: 91, Evaluated States: 93, Time: 0.589) Frontier Size: 2
+f(n) = 22.0 (Expanded Nodes: 94, Evaluated States: 96, Time: 0.595) Frontier Size: 2
+f(n) = 23.0 (Expanded Nodes: 97, Evaluated States: 99, Time: 0.602) Frontier Size: 2
+f(n) = 24.0 (Expanded Nodes: 100, Evaluated States: 102, Time: 0.608) Frontier Size: 2
+f(n) = 25.0 (Expanded Nodes: 103, Evaluated States: 105, Time: 0.615) Frontier Size: 2
+f(n) = 26.0 (Expanded Nodes: 106, Evaluated States: 108, Time: 0.622) Frontier Size: 2
+f(n) = 27.0 (Expanded Nodes: 109, Evaluated States: 111, Time: 0.628) Frontier Size: 2
+f(n) = 28.0 (Expanded Nodes: 112, Evaluated States: 114, Time: 0.635) Frontier Size: 2
+f(n) = 29.0 (Expanded Nodes: 115, Evaluated States: 117, Time: 0.642) Frontier Size: 2
+f(n) = 30.0 (Expanded Nodes: 118, Evaluated States: 120, Time: 0.648) Frontier Size: 2
+f(n) = 31.0 (Expanded Nodes: 121, Evaluated States: 123, Time: 0.654) Frontier Size: 2
+f(n) = 32.0 (Expanded Nodes: 124, Evaluated States: 126, Time: 0.661) Frontier Size: 2
+f(n) = 33.0 (Expanded Nodes: 127, Evaluated States: 129, Time: 0.667) Frontier Size: 2
+f(n) = 34.0 (Expanded Nodes: 130, Evaluated States: 132, Time: 0.674) Frontier Size: 2
+f(n) = 35.0 (Expanded Nodes: 133, Evaluated States: 135, Time: 0.68) Frontier Size: 2
+f(n) = 36.0 (Expanded Nodes: 136, Evaluated States: 138, Time: 0.686) Frontier Size: 2
+f(n) = 37.0 (Expanded Nodes: 139, Evaluated States: 141, Time: 0.693) Frontier Size: 2
+f(n) = 38.0 (Expanded Nodes: 142, Evaluated States: 144, Time: 0.698) Frontier Size: 2
+f(n) = 39.0 (Expanded Nodes: 147, Evaluated States: 149, Time: 0.709) Frontier Size: 2
+f(n) = 40.0 (Expanded Nodes: 150, Evaluated States: 152, Time: 0.716) Frontier Size: 2
+f(n) = 41.0 (Expanded Nodes: 153, Evaluated States: 155, Time: 0.723) Frontier Size: 2
+f(n) = 42.0 (Expanded Nodes: 156, Evaluated States: 158, Time: 0.729) Frontier Size: 2
+f(n) = 43.0 (Expanded Nodes: 159, Evaluated States: 161, Time: 0.736) Frontier Size: 2
+f(n) = 44.0 (Expanded Nodes: 162, Evaluated States: 164, Time: 0.742) Frontier Size: 2
+f(n) = 45.0 (Expanded Nodes: 165, Evaluated States: 167, Time: 0.749) Frontier Size: 2
+f(n) = 46.0 (Expanded Nodes: 168, Evaluated States: 170, Time: 0.755) Frontier Size: 2
+f(n) = 47.0 (Expanded Nodes: 174, Evaluated States: 177, Time: 0.768) Frontier Size: 3
+f(n) = 48.0 (Expanded Nodes: 181, Evaluated States: 185, Time: 0.786) Frontier Size: 4
+f(n) = 49.0 (Expanded Nodes: 187, Evaluated States: 190, Time: 0.797) Frontier Size: 3
+f(n) = 50.0 (Expanded Nodes: 191, Evaluated States: 194, Time: 0.806) Frontier Size: 3
+f(n) = 51.0 (Expanded Nodes: 198, Evaluated States: 202, Time: 0.824) Frontier Size: 4
+f(n) = 52.0 (Expanded Nodes: 203, Evaluated States: 207, Time: 0.834) Frontier Size: 4
+f(n) = 53.0 (Expanded Nodes: 208, Evaluated States: 212, Time: 0.845) Frontier Size: 4
+f(n) = 54.0 (Expanded Nodes: 215, Evaluated States: 219, Time: 0.859) Frontier Size: 4
+f(n) = 55.0 (Expanded Nodes: 223, Evaluated States: 228, Time: 0.876) Frontier Size: 5
+f(n) = 56.0 (Expanded Nodes: 229, Evaluated States: 234, Time: 0.888) Frontier Size: 5
+f(n) = 57.0 (Expanded Nodes: 239, Evaluated States: 244, Time: 0.906) Frontier Size: 5
+f(n) = 58.0 (Expanded Nodes: 245, Evaluated States: 250, Time: 0.917) Frontier Size: 5
+f(n) = 59.0 (Expanded Nodes: 253, Evaluated States: 258, Time: 0.932) Frontier Size: 5
+f(n) = 60.0 (Expanded Nodes: 262, Evaluated States: 268, Time: 0.952) Frontier Size: 6
+f(n) = 61.0 (Expanded Nodes: 272, Evaluated States: 279, Time: 0.974) Frontier Size: 7
+f(n) = 62.0 (Expanded Nodes: 280, Evaluated States: 287, Time: 0.99) Frontier Size: 7
+f(n) = 63.0 (Expanded Nodes: 290, Evaluated States: 295, Time: 1.007) Frontier Size: 5
+f(n) = 64.0 (Expanded Nodes: 297, Evaluated States: 301, Time: 1.019) Frontier Size: 4
+f(n) = 65.0 (Expanded Nodes: 302, Evaluated States: 306, Time: 1.028) Frontier Size: 4
+f(n) = 66.0 (Expanded Nodes: 307, Evaluated States: 311, Time: 1.039) Frontier Size: 4
+f(n) = 67.0 (Expanded Nodes: 312, Evaluated States: 316, Time: 1.049) Frontier Size: 4
+f(n) = 68.0 (Expanded Nodes: 317, Evaluated States: 321, Time: 1.059) Frontier Size: 4
+f(n) = 69.0 (Expanded Nodes: 322, Evaluated States: 326, Time: 1.07) Frontier Size: 4
+f(n) = 70.0 (Expanded Nodes: 327, Evaluated States: 331, Time: 1.079) Frontier Size: 4
+f(n) = 71.0 (Expanded Nodes: 332, Evaluated States: 336, Time: 1.089) Frontier Size: 4
+f(n) = 72.0 (Expanded Nodes: 337, Evaluated States: 341, Time: 1.099) Frontier Size: 4
+f(n) = 73.0 (Expanded Nodes: 342, Evaluated States: 346, Time: 1.108) Frontier Size: 4
+f(n) = 74.0 (Expanded Nodes: 347, Evaluated States: 351, Time: 1.118) Frontier Size: 4
+f(n) = 75.0 (Expanded Nodes: 352, Evaluated States: 356, Time: 1.127) Frontier Size: 4
+f(n) = 76.0 (Expanded Nodes: 357, Evaluated States: 361, Time: 1.137) Frontier Size: 4
+f(n) = 77.0 (Expanded Nodes: 365, Evaluated States: 370, Time: 1.153) Frontier Size: 5
+f(n) = 78.0 (Expanded Nodes: 371, Evaluated States: 376, Time: 1.164) Frontier Size: 5
+f(n) = 79.0 (Expanded Nodes: 380, Evaluated States: 386, Time: 1.183) Frontier Size: 6
+f(n) = 80.0 (Expanded Nodes: 387, Evaluated States: 393, Time: 1.2) Frontier Size: 6
+f(n) = 81.0 (Expanded Nodes: 394, Evaluated States: 400, Time: 1.221) Frontier Size: 6
+f(n) = 82.0 (Expanded Nodes: 401, Evaluated States: 407, Time: 1.236) Frontier Size: 6
+f(n) = 83.0 (Expanded Nodes: 408, Evaluated States: 414, Time: 1.25) Frontier Size: 6
+f(n) = 84.0 (Expanded Nodes: 415, Evaluated States: 421, Time: 1.262) Frontier Size: 6
+f(n) = 85.0 (Expanded Nodes: 422, Evaluated States: 428, Time: 1.275) Frontier Size: 6
+f(n) = 86.0 (Expanded Nodes: 429, Evaluated States: 435, Time: 1.288) Frontier Size: 6
+f(n) = 87.0 (Expanded Nodes: 436, Evaluated States: 442, Time: 1.301) Frontier Size: 6
+f(n) = 88.0 (Expanded Nodes: 443, Evaluated States: 449, Time: 1.314) Frontier Size: 6
+f(n) = 89.0 (Expanded Nodes: 450, Evaluated States: 456, Time: 1.329) Frontier Size: 6
+f(n) = 90.0 (Expanded Nodes: 460, Evaluated States: 467, Time: 1.351) Frontier Size: 7
+f(n) = 91.0 (Expanded Nodes: 469, Evaluated States: 475, Time: 1.368) Frontier Size: 6
+f(n) = 92.0 (Expanded Nodes: 479, Evaluated States: 484, Time: 1.388) Frontier Size: 5
+f(n) = 93.0 (Expanded Nodes: 485, Evaluated States: 490, Time: 1.4) Frontier Size: 5
+f(n) = 94.0 (Expanded Nodes: 491, Evaluated States: 496, Time: 1.413) Frontier Size: 5
+f(n) = 95.0 (Expanded Nodes: 498, Evaluated States: 502, Time: 1.426) Frontier Size: 4
+f(n) = 96.0 (Expanded Nodes: 503, Evaluated States: 507, Time: 1.436) Frontier Size: 4
+f(n) = 97.0 (Expanded Nodes: 511, Evaluated States: 516, Time: 1.453) Frontier Size: 5
+f(n) = 98.0 (Expanded Nodes: 517, Evaluated States: 522, Time: 1.464) Frontier Size: 5
+f(n) = 99.0 (Expanded Nodes: 523, Evaluated States: 528, Time: 1.475) Frontier Size: 5
+f(n) = 100.0 (Expanded Nodes: 529, Evaluated States: 534, Time: 1.488) Frontier Size: 5
+f(n) = 101.0 (Expanded Nodes: 535, Evaluated States: 540, Time: 1.502) Frontier Size: 5
+f(n) = 102.0 (Expanded Nodes: 542, Evaluated States: 546, Time: 1.522) Frontier Size: 4
+f(n) = 103.0 (Expanded Nodes: 547, Evaluated States: 551, Time: 1.533) Frontier Size: 4
+f(n) = 104.0 (Expanded Nodes: 552, Evaluated States: 556, Time: 1.542) Frontier Size: 4
+f(n) = 105.0 (Expanded Nodes: 557, Evaluated States: 561, Time: 1.55) Frontier Size: 4
+f(n) = 106.0 (Expanded Nodes: 562, Evaluated States: 566, Time: 1.558) Frontier Size: 4
+f(n) = 107.0 (Expanded Nodes: 567, Evaluated States: 571, Time: 1.566) Frontier Size: 4
+f(n) = 108.0 (Expanded Nodes: 575, Evaluated States: 580, Time: 1.582) Frontier Size: 5
+f(n) = 109.0 (Expanded Nodes: 581, Evaluated States: 586, Time: 1.592) Frontier Size: 5
+f(n) = 110.0 (Expanded Nodes: 589, Evaluated States: 594, Time: 1.606) Frontier Size: 5
+f(n) = 111.0 (Expanded Nodes: 595, Evaluated States: 600, Time: 1.617) Frontier Size: 5
+f(n) = 112.0 (Expanded Nodes: 601, Evaluated States: 606, Time: 1.627) Frontier Size: 5
+f(n) = 113.0 (Expanded Nodes: 607, Evaluated States: 612, Time: 1.638) Frontier Size: 5
+f(n) = 114.0 (Expanded Nodes: 616, Evaluated States: 622, Time: 1.655) Frontier Size: 6
+f(n) = 115.0 (Expanded Nodes: 623, Evaluated States: 629, Time: 1.667) Frontier Size: 6
+f(n) = 116.0 (Expanded Nodes: 632, Evaluated States: 638, Time: 1.683) Frontier Size: 6
+f(n) = 117.0 (Expanded Nodes: 639, Evaluated States: 645, Time: 1.694) Frontier Size: 6
+f(n) = 118.0 (Expanded Nodes: 646, Evaluated States: 652, Time: 1.706) Frontier Size: 6
+f(n) = 119.0 (Expanded Nodes: 653, Evaluated States: 659, Time: 1.717) Frontier Size: 6
+f(n) = 120.0 (Expanded Nodes: 665, Evaluated States: 672, Time: 1.739) Frontier Size: 7
+f(n) = 121.0 (Expanded Nodes: 673, Evaluated States: 680, Time: 1.753) Frontier Size: 7
+f(n) = 122.0 (Expanded Nodes: 683, Evaluated States: 688, Time: 1.767) Frontier Size: 5
+f(n) = 123.0 (Expanded Nodes: 689, Evaluated States: 694, Time: 1.777) Frontier Size: 5
+f(n) = 124.0 (Expanded Nodes: 695, Evaluated States: 700, Time: 1.788) Frontier Size: 5
+f(n) = 125.0 (Expanded Nodes: 701, Evaluated States: 706, Time: 1.799) Frontier Size: 5
+f(n) = 126.0 (Expanded Nodes: 707, Evaluated States: 712, Time: 1.809) Frontier Size: 5
+f(n) = 127.0 (Expanded Nodes: 713, Evaluated States: 718, Time: 1.82) Frontier Size: 5
+f(n) = 128.0 (Expanded Nodes: 719, Evaluated States: 724, Time: 1.83) Frontier Size: 5
+f(n) = 129.0 (Expanded Nodes: 725, Evaluated States: 730, Time: 1.841) Frontier Size: 5
+f(n) = 130.0 (Expanded Nodes: 731, Evaluated States: 736, Time: 1.852) Frontier Size: 5
+f(n) = 131.0 (Expanded Nodes: 737, Evaluated States: 742, Time: 1.863) Frontier Size: 5
+f(n) = 132.0 (Expanded Nodes: 743, Evaluated States: 748, Time: 1.874) Frontier Size: 5
+f(n) = 133.0 (Expanded Nodes: 751, Evaluated States: 756, Time: 1.889) Frontier Size: 5
+f(n) = 134.0 (Expanded Nodes: 757, Evaluated States: 762, Time: 1.899) Frontier Size: 5
+f(n) = 135.0 (Expanded Nodes: 763, Evaluated States: 768, Time: 1.909) Frontier Size: 5
+f(n) = 136.0 (Expanded Nodes: 769, Evaluated States: 774, Time: 1.92) Frontier Size: 5
+f(n) = 137.0 (Expanded Nodes: 775, Evaluated States: 780, Time: 1.93) Frontier Size: 5
+f(n) = 138.0 (Expanded Nodes: 781, Evaluated States: 786, Time: 1.941) Frontier Size: 5
+f(n) = 139.0 (Expanded Nodes: 787, Evaluated States: 792, Time: 1.952) Frontier Size: 5
+f(n) = 140.0 (Expanded Nodes: 793, Evaluated States: 798, Time: 1.962) Frontier Size: 5
+f(n) = 141.0 (Expanded Nodes: 799, Evaluated States: 804, Time: 1.973) Frontier Size: 5
+f(n) = 142.0 (Expanded Nodes: 808, Evaluated States: 814, Time: 1.99) Frontier Size: 6
+f(n) = 143.0 (Expanded Nodes: 815, Evaluated States: 821, Time: 2.002) Frontier Size: 6
+f(n) = 144.0 (Expanded Nodes: 822, Evaluated States: 828, Time: 2.014) Frontier Size: 6
+f(n) = 145.0 (Expanded Nodes: 829, Evaluated States: 835, Time: 2.025) Frontier Size: 6
+f(n) = 146.0 (Expanded Nodes: 836, Evaluated States: 842, Time: 2.038) Frontier Size: 6
+f(n) = 147.0 (Expanded Nodes: 845, Evaluated States: 851, Time: 2.055) Frontier Size: 6
+f(n) = 148.0 (Expanded Nodes: 852, Evaluated States: 858, Time: 2.067) Frontier Size: 6
+f(n) = 149.0 (Expanded Nodes: 859, Evaluated States: 865, Time: 2.08) Frontier Size: 6
+f(n) = 150.0 (Expanded Nodes: 866, Evaluated States: 872, Time: 2.092) Frontier Size: 6
+f(n) = 151.0 (Expanded Nodes: 876, Evaluated States: 883, Time: 2.111) Frontier Size: 7
+f(n) = 152.0 (Expanded Nodes: 885, Evaluated States: 891, Time: 2.125) Frontier Size: 6
+f(n) = 153.0 (Expanded Nodes: 893, Evaluated States: 898, Time: 2.137) Frontier Size: 5
+f(n) = 154.0 (Expanded Nodes: 901, Evaluated States: 906, Time: 2.154) Frontier Size: 5
+f(n) = 155.0 (Expanded Nodes: 910, Evaluated States: 916, Time: 2.173) Frontier Size: 6
+f(n) = 156.0 (Expanded Nodes: 918, Evaluated States: 923, Time: 2.186) Frontier Size: 5
+f(n) = 157.0 (Expanded Nodes: 924, Evaluated States: 929, Time: 2.197) Frontier Size: 5
+f(n) = 158.0 (Expanded Nodes: 933, Evaluated States: 939, Time: 2.218) Frontier Size: 6
+f(n) = 159.0 (Expanded Nodes: 940, Evaluated States: 946, Time: 2.23) Frontier Size: 6
+f(n) = 160.0 (Expanded Nodes: 947, Evaluated States: 953, Time: 2.243) Frontier Size: 6
+f(n) = 161.0 (Expanded Nodes: 955, Evaluated States: 960, Time: 2.256) Frontier Size: 5
+f(n) = 162.0 (Expanded Nodes: 964, Evaluated States: 970, Time: 2.274) Frontier Size: 6
+f(n) = 163.0 (Expanded Nodes: 971, Evaluated States: 977, Time: 2.287) Frontier Size: 6
+f(n) = 164.0 (Expanded Nodes: 978, Evaluated States: 984, Time: 2.3) Frontier Size: 6
+f(n) = 165.0 (Expanded Nodes: 987, Evaluated States: 993, Time: 2.316) Frontier Size: 6
+f(n) = 166.0 (Expanded Nodes: 994, Evaluated States: 1000, Time: 2.327) Frontier Size: 6
+f(n) = 167.0 (Expanded Nodes: 1001, Evaluated States: 1007, Time: 2.34) Frontier Size: 6
+f(n) = 168.0 (Expanded Nodes: 1008, Evaluated States: 1014, Time: 2.352) Frontier Size: 6
+f(n) = 169.0 (Expanded Nodes: 1018, Evaluated States: 1025, Time: 2.371) Frontier Size: 7
+f(n) = 170.0 (Expanded Nodes: 1028, Evaluated States: 1035, Time: 2.39) Frontier Size: 7
+f(n) = 171.0 (Expanded Nodes: 1036, Evaluated States: 1043, Time: 2.404) Frontier Size: 7
+f(n) = 172.0 (Expanded Nodes: 1045, Evaluated States: 1051, Time: 2.419) Frontier Size: 6
+f(n) = 173.0 (Expanded Nodes: 1052, Evaluated States: 1058, Time: 2.432) Frontier Size: 6
+f(n) = 174.0 (Expanded Nodes: 1059, Evaluated States: 1065, Time: 2.445) Frontier Size: 6
+f(n) = 175.0 (Expanded Nodes: 1066, Evaluated States: 1072, Time: 2.457) Frontier Size: 6
+f(n) = 176.0 (Expanded Nodes: 1073, Evaluated States: 1079, Time: 2.47) Frontier Size: 6
+f(n) = 177.0 (Expanded Nodes: 1080, Evaluated States: 1086, Time: 2.483) Frontier Size: 6
+f(n) = 178.0 (Expanded Nodes: 1088, Evaluated States: 1093, Time: 2.497) Frontier Size: 5
+f(n) = 179.0 (Expanded Nodes: 1094, Evaluated States: 1099, Time: 2.508) Frontier Size: 5
+f(n) = 180.0 (Expanded Nodes: 1100, Evaluated States: 1105, Time: 2.519) Frontier Size: 5
+f(n) = 181.0 (Expanded Nodes: 1106, Evaluated States: 1111, Time: 2.53) Frontier Size: 5
+f(n) = 182.0 (Expanded Nodes: 1112, Evaluated States: 1117, Time: 2.54) Frontier Size: 5
+f(n) = 183.0 (Expanded Nodes: 1118, Evaluated States: 1123, Time: 2.55) Frontier Size: 5
+f(n) = 184.0 (Expanded Nodes: 1124, Evaluated States: 1129, Time: 2.56) Frontier Size: 5
+f(n) = 185.0 (Expanded Nodes: 1130, Evaluated States: 1135, Time: 2.57) Frontier Size: 5
+f(n) = 186.0 (Expanded Nodes: 1136, Evaluated States: 1141, Time: 2.579) Frontier Size: 5
+f(n) = 187.0 (Expanded Nodes: 1145, Evaluated States: 1151, Time: 2.596) Frontier Size: 6
+f(n) = 188.0 (Expanded Nodes: 1152, Evaluated States: 1158, Time: 2.607) Frontier Size: 6
+f(n) = 189.0 (Expanded Nodes: 1159, Evaluated States: 1165, Time: 2.62) Frontier Size: 6
+f(n) = 190.0 (Expanded Nodes: 1166, Evaluated States: 1172, Time: 2.632) Frontier Size: 6
+f(n) = 191.0 (Expanded Nodes: 1176, Evaluated States: 1183, Time: 2.651) Frontier Size: 7
+f(n) = 192.0 (Expanded Nodes: 1184, Evaluated States: 1191, Time: 2.665) Frontier Size: 7
+f(n) = 193.0 (Expanded Nodes: 1194, Evaluated States: 1201, Time: 2.681) Frontier Size: 7
+f(n) = 194.0 (Expanded Nodes: 1204, Evaluated States: 1211, Time: 2.697) Frontier Size: 7
+f(n) = 195.0 (Expanded Nodes: 1212, Evaluated States: 1219, Time: 2.71) Frontier Size: 7
+f(n) = 196.0 (Expanded Nodes: 1221, Evaluated States: 1227, Time: 2.723) Frontier Size: 6
+f(n) = 197.0 (Expanded Nodes: 1228, Evaluated States: 1234, Time: 2.734) Frontier Size: 6
+f(n) = 198.0 (Expanded Nodes: 1235, Evaluated States: 1241, Time: 2.746) Frontier Size: 6
+f(n) = 199.0 (Expanded Nodes: 1242, Evaluated States: 1248, Time: 2.757) Frontier Size: 6
+f(n) = 200.0 (Expanded Nodes: 1249, Evaluated States: 1255, Time: 2.769) Frontier Size: 6
+f(n) = 201.0 (Expanded Nodes: 1256, Evaluated States: 1262, Time: 2.781) Frontier Size: 6
+f(n) = 202.0 (Expanded Nodes: 1263, Evaluated States: 1269, Time: 2.792) Frontier Size: 6
+f(n) = 203.0 (Expanded Nodes: 1270, Evaluated States: 1276, Time: 2.805) Frontier Size: 6
+f(n) = 204.0 (Expanded Nodes: 1280, Evaluated States: 1287, Time: 2.824) Frontier Size: 7
+f(n) = 205.0 (Expanded Nodes: 1288, Evaluated States: 1295, Time: 2.838) Frontier Size: 7
+f(n) = 206.0 (Expanded Nodes: 1299, Evaluated States: 1307, Time: 2.86) Frontier Size: 8
+f(n) = 207.0 (Expanded Nodes: 1311, Evaluated States: 1320, Time: 2.882) Frontier Size: 9
+f(n) = 208.0 (Expanded Nodes: 1321, Evaluated States: 1330, Time: 2.9) Frontier Size: 9
+f(n) = 209.0 (Expanded Nodes: 1336, Evaluated States: 1344, Time: 2.924) Frontier Size: 8
+f(n) = 210.0 (Expanded Nodes: 1346, Evaluated States: 1353, Time: 2.94) Frontier Size: 7
+f(n) = 211.0 (Expanded Nodes: 1354, Evaluated States: 1361, Time: 2.954) Frontier Size: 7
+f(n) = 212.0 (Expanded Nodes: 1363, Evaluated States: 1369, Time: 2.969) Frontier Size: 6
+f(n) = 213.0 (Expanded Nodes: 1370, Evaluated States: 1376, Time: 2.981) Frontier Size: 6
+f(n) = 214.0 (Expanded Nodes: 1380, Evaluated States: 1387, Time: 3.001) Frontier Size: 7
+f(n) = 215.0 (Expanded Nodes: 1388, Evaluated States: 1395, Time: 3.014) Frontier Size: 7
+f(n) = 216.0 (Expanded Nodes: 1399, Evaluated States: 1407, Time: 3.035) Frontier Size: 8
+f(n) = 217.0 (Expanded Nodes: 1411, Evaluated States: 1420, Time: 3.058) Frontier Size: 9
+f(n) = 218.0 (Expanded Nodes: 1421, Evaluated States: 1430, Time: 3.08) Frontier Size: 9
+f(n) = 219.0 (Expanded Nodes: 1434, Evaluated States: 1444, Time: 3.105) Frontier Size: 10
+f(n) = 220.0 (Expanded Nodes: 1449, Evaluated States: 1459, Time: 3.132) Frontier Size: 10
+f(n) = 221.0 (Expanded Nodes: 1461, Evaluated States: 1470, Time: 3.153) Frontier Size: 9
+f(n) = 222.0 (Expanded Nodes: 1471, Evaluated States: 1480, Time: 3.17) Frontier Size: 9
+f(n) = 223.0 (Expanded Nodes: 1481, Evaluated States: 1490, Time: 3.188) Frontier Size: 9
+f(n) = 224.0 (Expanded Nodes: 1491, Evaluated States: 1500, Time: 3.206) Frontier Size: 9
+f(n) = 225.0 (Expanded Nodes: 1501, Evaluated States: 1510, Time: 3.225) Frontier Size: 9
+f(n) = 226.0 (Expanded Nodes: 1511, Evaluated States: 1520, Time: 3.242) Frontier Size: 9
+f(n) = 227.0 (Expanded Nodes: 1521, Evaluated States: 1530, Time: 3.26) Frontier Size: 9
+f(n) = 228.0 (Expanded Nodes: 1531, Evaluated States: 1540, Time: 3.279) Frontier Size: 9
+f(n) = 229.0 (Expanded Nodes: 1541, Evaluated States: 1550, Time: 3.298) Frontier Size: 9
+f(n) = 230.0 (Expanded Nodes: 1551, Evaluated States: 1560, Time: 3.315) Frontier Size: 9
+f(n) = 231.0 (Expanded Nodes: 1561, Evaluated States: 1570, Time: 3.333) Frontier Size: 9
+f(n) = 232.0 (Expanded Nodes: 1571, Evaluated States: 1580, Time: 3.351) Frontier Size: 9
+f(n) = 233.0 (Expanded Nodes: 1581, Evaluated States: 1590, Time: 3.37) Frontier Size: 9
+f(n) = 234.0 (Expanded Nodes: 1594, Evaluated States: 1604, Time: 3.396) Frontier Size: 10
+f(n) = 235.0 (Expanded Nodes: 1607, Evaluated States: 1617, Time: 3.42) Frontier Size: 10
+f(n) = 236.0 (Expanded Nodes: 1618, Evaluated States: 1628, Time: 3.44) Frontier Size: 10
+f(n) = 237.0 (Expanded Nodes: 1629, Evaluated States: 1639, Time: 3.46) Frontier Size: 10
+f(n) = 238.0 (Expanded Nodes: 1643, Evaluated States: 1654, Time: 3.487) Frontier Size: 11
+f(n) = 239.0 (Expanded Nodes: 1655, Evaluated States: 1666, Time: 3.508) Frontier Size: 11
+f(n) = 240.0 (Expanded Nodes: 1669, Evaluated States: 1680, Time: 3.534) Frontier Size: 11
+f(n) = 241.0 (Expanded Nodes: 1681, Evaluated States: 1692, Time: 3.554) Frontier Size: 11
+f(n) = 242.0 (Expanded Nodes: 1696, Evaluated States: 1708, Time: 3.58) Frontier Size: 12
+f(n) = 243.0 (Expanded Nodes: 1712, Evaluated States: 1725, Time: 3.608) Frontier Size: 13
+f(n) = 244.0 (Expanded Nodes: 1726, Evaluated States: 1739, Time: 3.633) Frontier Size: 13
+f(n) = 245.0 (Expanded Nodes: 1742, Evaluated States: 1755, Time: 3.66) Frontier Size: 13
+f(n) = 246.0 (Expanded Nodes: 1763, Evaluated States: 1777, Time: 3.697) Frontier Size: 14
+f(n) = 247.0 (Expanded Nodes: 1782, Evaluated States: 1796, Time: 3.728) Frontier Size: 14
+f(n) = 248.0 (Expanded Nodes: 1802, Evaluated States: 1817, Time: 3.763) Frontier Size: 15
+f(n) = 249.0 (Expanded Nodes: 1821, Evaluated States: 1837, Time: 3.798) Frontier Size: 16
+f(n) = 250.0 (Expanded Nodes: 1845, Evaluated States: 1862, Time: 3.841) Frontier Size: 17
+f(n) = 251.0 (Expanded Nodes: 1867, Evaluated States: 1884, Time: 3.879) Frontier Size: 17
+f(n) = 252.0 (Expanded Nodes: 1893, Evaluated States: 1912, Time: 3.926) Frontier Size: 19
+f(n) = 253.0 (Expanded Nodes: 1915, Evaluated States: 1932, Time: 3.962) Frontier Size: 17
+f(n) = 254.0 (Expanded Nodes: 1937, Evaluated States: 1952, Time: 4.002) Frontier Size: 15
+f(n) = 255.0 (Expanded Nodes: 1956, Evaluated States: 1972, Time: 4.036) Frontier Size: 16
+f(n) = 256.0 (Expanded Nodes: 1977, Evaluated States: 1993, Time: 4.074) Frontier Size: 16
+f(n) = 257.0 (Expanded Nodes: 1994, Evaluated States: 2010, Time: 4.106) Frontier Size: 16
+f(n) = 258.0 (Expanded Nodes: 2015, Evaluated States: 2031, Time: 4.143) Frontier Size: 16
+f(n) = 259.0 (Expanded Nodes: 2032, Evaluated States: 2048, Time: 4.174) Frontier Size: 16
+f(n) = 260.0 (Expanded Nodes: 2050, Evaluated States: 2065, Time: 4.205) Frontier Size: 15
+f(n) = 261.0 (Expanded Nodes: 2067, Evaluated States: 2081, Time: 4.235) Frontier Size: 14
+f(n) = 262.0 (Expanded Nodes: 2087, Evaluated States: 2102, Time: 4.273) Frontier Size: 15
+f(n) = 263.0 (Expanded Nodes: 2103, Evaluated States: 2118, Time: 4.302) Frontier Size: 15
+f(n) = 264.0 (Expanded Nodes: 2119, Evaluated States: 2134, Time: 4.33) Frontier Size: 15
+f(n) = 265.0 (Expanded Nodes: 2139, Evaluated States: 2156, Time: 4.37) Frontier Size: 17
+f(n) = 266.0 (Expanded Nodes: 2160, Evaluated States: 2178, Time: 4.41) Frontier Size: 18
+f(n) = 267.0 (Expanded Nodes: 2184, Evaluated States: 2203, Time: 4.456) Frontier Size: 19
+f(n) = 268.0 (Expanded Nodes: 2209, Evaluated States: 2229, Time: 4.507) Frontier Size: 20
+f(n) = 269.0 (Expanded Nodes: 2231, Evaluated States: 2250, Time: 4.546) Frontier Size: 19
+f(n) = 270.0 (Expanded Nodes: 2259, Evaluated States: 2278, Time: 4.593) Frontier Size: 19
+f(n) = 271.0 (Expanded Nodes: 2281, Evaluated States: 2300, Time: 4.63) Frontier Size: 19
+f(n) = 272.0 (Expanded Nodes: 2304, Evaluated States: 2324, Time: 4.671) Frontier Size: 20
+f(n) = 273.0 (Expanded Nodes: 2328, Evaluated States: 2349, Time: 4.711) Frontier Size: 21
+f(n) = 274.0 (Expanded Nodes: 2352, Evaluated States: 2371, Time: 4.749) Frontier Size: 19
+f(n) = 275.0 (Expanded Nodes: 2373, Evaluated States: 2391, Time: 4.783) Frontier Size: 18
+f(n) = 276.0 (Expanded Nodes: 2393, Evaluated States: 2410, Time: 4.815) Frontier Size: 17
+f(n) = 277.0 (Expanded Nodes: 2414, Evaluated States: 2428, Time: 4.846) Frontier Size: 14
+f(n) = 278.0 (Expanded Nodes: 2429, Evaluated States: 2443, Time: 4.873) Frontier Size: 14
+f(n) = 279.0 (Expanded Nodes: 2446, Evaluated States: 2460, Time: 4.902) Frontier Size: 14
+f(n) = 280.0 (Expanded Nodes: 2461, Evaluated States: 2475, Time: 4.932) Frontier Size: 14
+f(n) = 281.0 (Expanded Nodes: 2476, Evaluated States: 2490, Time: 4.959) Frontier Size: 14
+f(n) = 282.0 (Expanded Nodes: 2494, Evaluated States: 2509, Time: 4.993) Frontier Size: 15
+f(n) = 283.0 (Expanded Nodes: 2510, Evaluated States: 2525, Time: 5.021) Frontier Size: 15
+f(n) = 284.0 (Expanded Nodes: 2526, Evaluated States: 2541, Time: 5.048) Frontier Size: 15
+f(n) = 285.0 (Expanded Nodes: 2543, Evaluated States: 2557, Time: 5.078) Frontier Size: 14
+f(n) = 286.0 (Expanded Nodes: 2559, Evaluated States: 2572, Time: 5.106) Frontier Size: 13
+f(n) = 287.0 (Expanded Nodes: 2574, Evaluated States: 2586, Time: 5.132) Frontier Size: 12
+f(n) = 288.0 (Expanded Nodes: 2587, Evaluated States: 2599, Time: 5.157) Frontier Size: 12
+f(n) = 289.0 (Expanded Nodes: 2602, Evaluated States: 2614, Time: 5.183) Frontier Size: 12
+f(n) = 290.0 (Expanded Nodes: 2621, Evaluated States: 2635, Time: 5.224) Frontier Size: 14
+f(n) = 291.0 (Expanded Nodes: 2639, Evaluated States: 2654, Time: 5.26) Frontier Size: 15
+f(n) = 292.0 (Expanded Nodes: 2662, Evaluated States: 2680, Time: 5.312) Frontier Size: 18
+f(n) = 293.0 (Expanded Nodes: 2686, Evaluated States: 2705, Time: 5.361) Frontier Size: 19
+f(n) = 294.0 (Expanded Nodes: 2711, Evaluated States: 2731, Time: 5.412) Frontier Size: 20
+f(n) = 295.0 (Expanded Nodes: 2735, Evaluated States: 2756, Time: 5.46) Frontier Size: 21
+f(n) = 296.0 (Expanded Nodes: 2758, Evaluated States: 2778, Time: 5.503) Frontier Size: 20
+f(n) = 297.0 (Expanded Nodes: 2780, Evaluated States: 2799, Time: 5.544) Frontier Size: 19
+f(n) = 298.0 (Expanded Nodes: 2805, Evaluated States: 2825, Time: 5.59) Frontier Size: 20
+f(n) = 299.0 (Expanded Nodes: 2826, Evaluated States: 2846, Time: 5.628) Frontier Size: 20
+f(n) = 300.0 (Expanded Nodes: 2847, Evaluated States: 2867, Time: 5.665) Frontier Size: 20
+f(n) = 301.0 (Expanded Nodes: 2870, Evaluated States: 2890, Time: 5.705) Frontier Size: 20
+f(n) = 302.0 (Expanded Nodes: 2891, Evaluated States: 2911, Time: 5.741) Frontier Size: 20
+f(n) = 303.0 (Expanded Nodes: 2912, Evaluated States: 2932, Time: 5.78) Frontier Size: 20
+f(n) = 304.0 (Expanded Nodes: 2933, Evaluated States: 2953, Time: 5.818) Frontier Size: 20
+f(n) = 305.0 (Expanded Nodes: 2957, Evaluated States: 2978, Time: 5.866) Frontier Size: 21
+f(n) = 306.0 (Expanded Nodes: 2984, Evaluated States: 3006, Time: 5.916) Frontier Size: 22
+f(n) = 307.0 (Expanded Nodes: 3009, Evaluated States: 3031, Time: 5.961) Frontier Size: 22
+f(n) = 308.0 (Expanded Nodes: 3035, Evaluated States: 3058, Time: 6.013) Frontier Size: 23
+f(n) = 309.0 (Expanded Nodes: 3065, Evaluated States: 3088, Time: 6.069) Frontier Size: 23
+f(n) = 310.0 (Expanded Nodes: 3089, Evaluated States: 3112, Time: 6.115) Frontier Size: 23
+f(n) = 311.0 (Expanded Nodes: 3118, Evaluated States: 3142, Time: 6.168) Frontier Size: 24
+f(n) = 312.0 (Expanded Nodes: 3146, Evaluated States: 3169, Time: 6.221) Frontier Size: 23
+f(n) = 313.0 (Expanded Nodes: 3170, Evaluated States: 3193, Time: 6.266) Frontier Size: 23
+f(n) = 314.0 (Expanded Nodes: 3195, Evaluated States: 3217, Time: 6.312) Frontier Size: 22
+f(n) = 315.0 (Expanded Nodes: 3234, Evaluated States: 3260, Time: 6.393) Frontier Size: 26
+f(n) = 316.0 (Expanded Nodes: 3261, Evaluated States: 3287, Time: 6.444) Frontier Size: 26
+f(n) = 317.0 (Expanded Nodes: 3288, Evaluated States: 3314, Time: 6.496) Frontier Size: 26
+f(n) = 318.0 (Expanded Nodes: 3319, Evaluated States: 3345, Time: 6.553) Frontier Size: 26
+f(n) = 319.0 (Expanded Nodes: 3347, Evaluated States: 3372, Time: 6.6) Frontier Size: 25
+f(n) = 320.0 (Expanded Nodes: 3380, Evaluated States: 3406, Time: 6.658) Frontier Size: 26
+f(n) = 321.0 (Expanded Nodes: 3416, Evaluated States: 3443, Time: 6.721) Frontier Size: 27
+f(n) = 322.0 (Expanded Nodes: 3453, Evaluated States: 3481, Time: 6.793) Frontier Size: 28
+f(n) = 323.0 (Expanded Nodes: 3483, Evaluated States: 3510, Time: 6.844) Frontier Size: 27
+f(n) = 324.0 (Expanded Nodes: 3518, Evaluated States: 3544, Time: 6.907) Frontier Size: 26
+f(n) = 325.0 (Expanded Nodes: 3549, Evaluated States: 3575, Time: 6.963) Frontier Size: 26
+f(n) = 326.0 (Expanded Nodes: 3584, Evaluated States: 3612, Time: 7.033) Frontier Size: 28
+f(n) = 327.0 (Expanded Nodes: 3615, Evaluated States: 3641, Time: 7.087) Frontier Size: 26
+f(n) = 328.0 (Expanded Nodes: 3645, Evaluated States: 3672, Time: 7.145) Frontier Size: 27
+f(n) = 329.0 (Expanded Nodes: 3674, Evaluated States: 3700, Time: 7.197) Frontier Size: 26
+f(n) = 330.0 (Expanded Nodes: 3702, Evaluated States: 3727, Time: 7.252) Frontier Size: 25
+f(n) = 331.0 (Expanded Nodes: 3730, Evaluated States: 3755, Time: 7.306) Frontier Size: 25
+f(n) = 332.0 (Expanded Nodes: 3762, Evaluated States: 3789, Time: 7.37) Frontier Size: 27
+f(n) = 333.0 (Expanded Nodes: 3790, Evaluated States: 3817, Time: 7.421) Frontier Size: 27
+f(n) = 334.0 (Expanded Nodes: 3821, Evaluated States: 3849, Time: 7.479) Frontier Size: 28
+f(n) = 335.0 (Expanded Nodes: 3854, Evaluated States: 3880, Time: 7.536) Frontier Size: 26
+f(n) = 336.0 (Expanded Nodes: 3883, Evaluated States: 3907, Time: 7.585) Frontier Size: 24
+f(n) = 337.0 (Expanded Nodes: 3914, Evaluated States: 3938, Time: 7.636) Frontier Size: 24
+f(n) = 338.0 (Expanded Nodes: 3940, Evaluated States: 3963, Time: 7.682) Frontier Size: 23
+f(n) = 339.0 (Expanded Nodes: 3967, Evaluated States: 3991, Time: 7.728) Frontier Size: 24
+f(n) = 340.0 (Expanded Nodes: 3992, Evaluated States: 4016, Time: 7.77) Frontier Size: 24
+f(n) = 341.0 (Expanded Nodes: 4020, Evaluated States: 4043, Time: 7.82) Frontier Size: 23
+f(n) = 342.0 (Expanded Nodes: 4049, Evaluated States: 4073, Time: 7.872) Frontier Size: 24
+f(n) = 343.0 (Expanded Nodes: 4080, Evaluated States: 4106, Time: 7.93) Frontier Size: 26
+f(n) = 344.0 (Expanded Nodes: 4109, Evaluated States: 4133, Time: 7.978) Frontier Size: 24
+f(n) = 345.0 (Expanded Nodes: 4140, Evaluated States: 4164, Time: 8.033) Frontier Size: 24
+f(n) = 346.0 (Expanded Nodes: 4170, Evaluated States: 4195, Time: 8.089) Frontier Size: 25
+f(n) = 347.0 (Expanded Nodes: 4199, Evaluated States: 4225, Time: 8.142) Frontier Size: 26
+f(n) = 348.0 (Expanded Nodes: 4234, Evaluated States: 4260, Time: 8.207) Frontier Size: 26
+f(n) = 349.0 (Expanded Nodes: 4262, Evaluated States: 4287, Time: 8.258) Frontier Size: 25
+f(n) = 350.0 (Expanded Nodes: 4295, Evaluated States: 4321, Time: 8.326) Frontier Size: 26
+f(n) = 351.0 (Expanded Nodes: 4327, Evaluated States: 4354, Time: 8.39) Frontier Size: 27
+f(n) = 352.0 (Expanded Nodes: 4356, Evaluated States: 4382, Time: 8.444) Frontier Size: 26
+f(n) = 353.0 (Expanded Nodes: 4386, Evaluated States: 4413, Time: 8.502) Frontier Size: 27
+f(n) = 354.0 (Expanded Nodes: 4416, Evaluated States: 4443, Time: 8.559) Frontier Size: 27
+f(n) = 355.0 (Expanded Nodes: 4448, Evaluated States: 4473, Time: 8.61) Frontier Size: 25
+f(n) = 356.0 (Expanded Nodes: 4477, Evaluated States: 4503, Time: 8.66) Frontier Size: 26
+f(n) = 357.0 (Expanded Nodes: 4505, Evaluated States: 4530, Time: 8.729) Frontier Size: 25
+f(n) = 358.0 (Expanded Nodes: 4538, Evaluated States: 4566, Time: 8.8) Frontier Size: 28
+f(n) = 359.0 (Expanded Nodes: 4571, Evaluated States: 4599, Time: 8.866) Frontier Size: 28
+f(n) = 360.0 (Expanded Nodes: 4600, Evaluated States: 4628, Time: 8.923) Frontier Size: 28
+f(n) = 361.0 (Expanded Nodes: 4630, Evaluated States: 4657, Time: 8.979) Frontier Size: 27
+f(n) = 362.0 (Expanded Nodes: 4662, Evaluated States: 4691, Time: 9.045) Frontier Size: 29
+f(n) = 363.0 (Expanded Nodes: 4697, Evaluated States: 4727, Time: 9.112) Frontier Size: 30
+f(n) = 364.0 (Expanded Nodes: 4731, Evaluated States: 4762, Time: 9.179) Frontier Size: 31
+f(n) = 365.0 (Expanded Nodes: 4775, Evaluated States: 4810, Time: 9.271) Frontier Size: 35
+f(n) = 366.0 (Expanded Nodes: 4814, Evaluated States: 4846, Time: 9.341) Frontier Size: 32
+f(n) = 367.0 (Expanded Nodes: 4856, Evaluated States: 4889, Time: 9.422) Frontier Size: 33
+f(n) = 368.0 (Expanded Nodes: 4890, Evaluated States: 4923, Time: 9.486) Frontier Size: 33
+f(n) = 369.0 (Expanded Nodes: 4925, Evaluated States: 4957, Time: 9.552) Frontier Size: 32
+f(n) = 370.0 (Expanded Nodes: 4959, Evaluated States: 4990, Time: 9.611) Frontier Size: 31
+f(n) = 371.0 (Expanded Nodes: 4993, Evaluated States: 5022, Time: 9.666) Frontier Size: 29
+f(n) = 372.0 (Expanded Nodes: 5027, Evaluated States: 5056, Time: 9.724) Frontier Size: 29
+f(n) = 373.0 (Expanded Nodes: 5060, Evaluated States: 5090, Time: 9.781) Frontier Size: 30
+f(n) = 374.0 (Expanded Nodes: 5092, Evaluated States: 5121, Time: 9.835) Frontier Size: 29
+f(n) = 375.0 (Expanded Nodes: 5127, Evaluated States: 5157, Time: 9.898) Frontier Size: 30
+f(n) = 376.0 (Expanded Nodes: 5158, Evaluated States: 5188, Time: 9.952) Frontier Size: 30
+-------------Time: 10s ; Expanded Nodes: 5186 (Avg-Speed 518.0 n/s); Evaluated States: 5216
+f(n) = 377.0 (Expanded Nodes: 5189, Evaluated States: 5219, Time: 10.01) Frontier Size: 30
+f(n) = 378.0 (Expanded Nodes: 5221, Evaluated States: 5250, Time: 10.068) Frontier Size: 29
+f(n) = 379.0 (Expanded Nodes: 5257, Evaluated States: 5288, Time: 10.135) Frontier Size: 31
+f(n) = 380.0 (Expanded Nodes: 5289, Evaluated States: 5320, Time: 10.194) Frontier Size: 31
+f(n) = 381.0 (Expanded Nodes: 5330, Evaluated States: 5364, Time: 10.276) Frontier Size: 34
+f(n) = 382.0 (Expanded Nodes: 5365, Evaluated States: 5399, Time: 10.342) Frontier Size: 34
+f(n) = 383.0 (Expanded Nodes: 5402, Evaluated States: 5434, Time: 10.412) Frontier Size: 32
+f(n) = 384.0 (Expanded Nodes: 5443, Evaluated States: 5477, Time: 10.495) Frontier Size: 34
+f(n) = 385.0 (Expanded Nodes: 5482, Evaluated States: 5516, Time: 10.569) Frontier Size: 34
+f(n) = 386.0 (Expanded Nodes: 5517, Evaluated States: 5551, Time: 10.63) Frontier Size: 34
+f(n) = 387.0 (Expanded Nodes: 5559, Evaluated States: 5592, Time: 10.702) Frontier Size: 33
+f(n) = 388.0 (Expanded Nodes: 5596, Evaluated States: 5630, Time: 10.767) Frontier Size: 34
+f(n) = 389.0 (Expanded Nodes: 5631, Evaluated States: 5665, Time: 10.831) Frontier Size: 34
+f(n) = 390.0 (Expanded Nodes: 5671, Evaluated States: 5706, Time: 10.904) Frontier Size: 35
+f(n) = 391.0 (Expanded Nodes: 5713, Evaluated States: 5748, Time: 10.979) Frontier Size: 35
+f(n) = 392.0 (Expanded Nodes: 5754, Evaluated States: 5788, Time: 11.052) Frontier Size: 34
+f(n) = 393.0 (Expanded Nodes: 5795, Evaluated States: 5831, Time: 11.129) Frontier Size: 36
+f(n) = 394.0 (Expanded Nodes: 5837, Evaluated States: 5874, Time: 11.205) Frontier Size: 37
+f(n) = 395.0 (Expanded Nodes: 5883, Evaluated States: 5922, Time: 11.292) Frontier Size: 39
+f(n) = 396.0 (Expanded Nodes: 5926, Evaluated States: 5966, Time: 11.374) Frontier Size: 40
+f(n) = 397.0 (Expanded Nodes: 5976, Evaluated States: 6017, Time: 11.467) Frontier Size: 41
+f(n) = 398.0 (Expanded Nodes: 6030, Evaluated States: 6073, Time: 11.565) Frontier Size: 43
+f(n) = 399.0 (Expanded Nodes: 6079, Evaluated States: 6121, Time: 11.645) Frontier Size: 42
+f(n) = 400.0 (Expanded Nodes: 6125, Evaluated States: 6168, Time: 11.725) Frontier Size: 43
+f(n) = 401.0 (Expanded Nodes: 6178, Evaluated States: 6220, Time: 11.813) Frontier Size: 42
+f(n) = 402.0 (Expanded Nodes: 6224, Evaluated States: 6267, Time: 11.892) Frontier Size: 43
+f(n) = 403.0 (Expanded Nodes: 6275, Evaluated States: 6317, Time: 11.979) Frontier Size: 42
+f(n) = 404.0 (Expanded Nodes: 6329, Evaluated States: 6370, Time: 12.07) Frontier Size: 41
+f(n) = 405.0 (Expanded Nodes: 6378, Evaluated States: 6420, Time: 12.159) Frontier Size: 42
+f(n) = 406.0 (Expanded Nodes: 6431, Evaluated States: 6473, Time: 12.276) Frontier Size: 42
+f(n) = 407.0 (Expanded Nodes: 6477, Evaluated States: 6520, Time: 12.374) Frontier Size: 43
+f(n) = 408.0 (Expanded Nodes: 6527, Evaluated States: 6570, Time: 12.476) Frontier Size: 43
+f(n) = 409.0 (Expanded Nodes: 6581, Evaluated States: 6624, Time: 12.578) Frontier Size: 43
+f(n) = 410.0 (Expanded Nodes: 6630, Evaluated States: 6670, Time: 12.662) Frontier Size: 40
+f(n) = 411.0 (Expanded Nodes: 6681, Evaluated States: 6721, Time: 12.751) Frontier Size: 40
+f(n) = 412.0 (Expanded Nodes: 6723, Evaluated States: 6762, Time: 12.824) Frontier Size: 39
+f(n) = 413.0 (Expanded Nodes: 6782, Evaluated States: 6826, Time: 12.935) Frontier Size: 44
+f(n) = 414.0 (Expanded Nodes: 6830, Evaluated States: 6875, Time: 13.023) Frontier Size: 45
+f(n) = 415.0 (Expanded Nodes: 6885, Evaluated States: 6931, Time: 13.121) Frontier Size: 46
+f(n) = 416.0 (Expanded Nodes: 6947, Evaluated States: 6996, Time: 13.242) Frontier Size: 49
+f(n) = 417.0 (Expanded Nodes: 7002, Evaluated States: 7052, Time: 13.345) Frontier Size: 50
+f(n) = 418.0 (Expanded Nodes: 7059, Evaluated States: 7107, Time: 13.447) Frontier Size: 48
+f(n) = 419.0 (Expanded Nodes: 7109, Evaluated States: 7156, Time: 13.537) Frontier Size: 47
+f(n) = 420.0 (Expanded Nodes: 7165, Evaluated States: 7212, Time: 13.628) Frontier Size: 47
+f(n) = 421.0 (Expanded Nodes: 7225, Evaluated States: 7272, Time: 13.729) Frontier Size: 47
+f(n) = 422.0 (Expanded Nodes: 7281, Evaluated States: 7326, Time: 13.823) Frontier Size: 45
+f(n) = 423.0 (Expanded Nodes: 7334, Evaluated States: 7380, Time: 13.918) Frontier Size: 46
+f(n) = 424.0 (Expanded Nodes: 7391, Evaluated States: 7441, Time: 14.027) Frontier Size: 50
+f(n) = 425.0 (Expanded Nodes: 7448, Evaluated States: 7496, Time: 14.127) Frontier Size: 48
+f(n) = 426.0 (Expanded Nodes: 7501, Evaluated States: 7549, Time: 14.221) Frontier Size: 48
+f(n) = 427.0 (Expanded Nodes: 7560, Evaluated States: 7610, Time: 14.332) Frontier Size: 50
+f(n) = 428.0 (Expanded Nodes: 7614, Evaluated States: 7665, Time: 14.433) Frontier Size: 51
+f(n) = 429.0 (Expanded Nodes: 7673, Evaluated States: 7723, Time: 14.539) Frontier Size: 50
+f(n) = 430.0 (Expanded Nodes: 7733, Evaluated States: 7784, Time: 14.637) Frontier Size: 51
+f(n) = 431.0 (Expanded Nodes: 7799, Evaluated States: 7854, Time: 14.746) Frontier Size: 55
+f(n) = 432.0 (Expanded Nodes: 7857, Evaluated States: 7912, Time: 14.845) Frontier Size: 55
+f(n) = 433.0 (Expanded Nodes: 7923, Evaluated States: 7978, Time: 14.963) Frontier Size: 55
+f(n) = 434.0 (Expanded Nodes: 7984, Evaluated States: 8038, Time: 15.067) Frontier Size: 54
+f(n) = 435.0 (Expanded Nodes: 8048, Evaluated States: 8097, Time: 15.17) Frontier Size: 49
+f(n) = 436.0 (Expanded Nodes: 8099, Evaluated States: 8147, Time: 15.259) Frontier Size: 48
+f(n) = 437.0 (Expanded Nodes: 8150, Evaluated States: 8196, Time: 15.35) Frontier Size: 46
+f(n) = 438.0 (Expanded Nodes: 8209, Evaluated States: 8257, Time: 15.458) Frontier Size: 48
+f(n) = 439.0 (Expanded Nodes: 8261, Evaluated States: 8310, Time: 15.555) Frontier Size: 49
+f(n) = 440.0 (Expanded Nodes: 8321, Evaluated States: 8370, Time: 15.657) Frontier Size: 49
+f(n) = 441.0 (Expanded Nodes: 8378, Evaluated States: 8428, Time: 15.75) Frontier Size: 50
+f(n) = 442.0 (Expanded Nodes: 8431, Evaluated States: 8479, Time: 15.842) Frontier Size: 48
+f(n) = 443.0 (Expanded Nodes: 8490, Evaluated States: 8540, Time: 15.946) Frontier Size: 50
+f(n) = 444.0 (Expanded Nodes: 8543, Evaluated States: 8593, Time: 16.035) Frontier Size: 50
+f(n) = 445.0 (Expanded Nodes: 8597, Evaluated States: 8648, Time: 16.129) Frontier Size: 51
+f(n) = 446.0 (Expanded Nodes: 8652, Evaluated States: 8702, Time: 16.223) Frontier Size: 50
+f(n) = 447.0 (Expanded Nodes: 8710, Evaluated States: 8761, Time: 16.33) Frontier Size: 51
+f(n) = 448.0 (Expanded Nodes: 8764, Evaluated States: 8813, Time: 16.424) Frontier Size: 49
+f(n) = 449.0 (Expanded Nodes: 8816, Evaluated States: 8863, Time: 16.512) Frontier Size: 47
+f(n) = 450.0 (Expanded Nodes: 8868, Evaluated States: 8915, Time: 16.6) Frontier Size: 47
+f(n) = 451.0 (Expanded Nodes: 8920, Evaluated States: 8969, Time: 16.686) Frontier Size: 49
+f(n) = 452.0 (Expanded Nodes: 8971, Evaluated States: 9019, Time: 16.768) Frontier Size: 48
+f(n) = 453.0 (Expanded Nodes: 9032, Evaluated States: 9080, Time: 16.869) Frontier Size: 48
+f(n) = 454.0 (Expanded Nodes: 9091, Evaluated States: 9139, Time: 16.968) Frontier Size: 48
+f(n) = 455.0 (Expanded Nodes: 9143, Evaluated States: 9190, Time: 17.056) Frontier Size: 47
+f(n) = 456.0 (Expanded Nodes: 9199, Evaluated States: 9246, Time: 17.152) Frontier Size: 47
+f(n) = 457.0 (Expanded Nodes: 9249, Evaluated States: 9296, Time: 17.24) Frontier Size: 47
+f(n) = 458.0 (Expanded Nodes: 9304, Evaluated States: 9352, Time: 17.341) Frontier Size: 48
+f(n) = 459.0 (Expanded Nodes: 9359, Evaluated States: 9405, Time: 17.434) Frontier Size: 46
+f(n) = 460.0 (Expanded Nodes: 9421, Evaluated States: 9470, Time: 17.55) Frontier Size: 49
+f(n) = 461.0 (Expanded Nodes: 9482, Evaluated States: 9532, Time: 17.658) Frontier Size: 50
+f(n) = 462.0 (Expanded Nodes: 9542, Evaluated States: 9589, Time: 17.755) Frontier Size: 47
+f(n) = 463.0 (Expanded Nodes: 9592, Evaluated States: 9637, Time: 17.841) Frontier Size: 45
+f(n) = 464.0 (Expanded Nodes: 9653, Evaluated States: 9697, Time: 17.95) Frontier Size: 44
+f(n) = 465.0 (Expanded Nodes: 9706, Evaluated States: 9752, Time: 18.05) Frontier Size: 46
+f(n) = 466.0 (Expanded Nodes: 9756, Evaluated States: 9799, Time: 18.135) Frontier Size: 43
+f(n) = 467.0 (Expanded Nodes: 9810, Evaluated States: 9853, Time: 18.232) Frontier Size: 43
+f(n) = 468.0 (Expanded Nodes: 9859, Evaluated States: 9903, Time: 18.323) Frontier Size: 44
+f(n) = 469.0 (Expanded Nodes: 9914, Evaluated States: 9958, Time: 18.421) Frontier Size: 44
+f(n) = 470.0 (Expanded Nodes: 9968, Evaluated States: 10011, Time: 18.517) Frontier Size: 43
+f(n) = 471.0 (Expanded Nodes: 10013, Evaluated States: 10055, Time: 18.591) Frontier Size: 42
+f(n) = 472.0 (Expanded Nodes: 10064, Evaluated States: 10104, Time: 18.669) Frontier Size: 40
+f(n) = 473.0 (Expanded Nodes: 10108, Evaluated States: 10147, Time: 18.74) Frontier Size: 39
+f(n) = 474.0 (Expanded Nodes: 10156, Evaluated States: 10195, Time: 18.823) Frontier Size: 39
+f(n) = 475.0 (Expanded Nodes: 10204, Evaluated States: 10243, Time: 18.907) Frontier Size: 39
+f(n) = 476.0 (Expanded Nodes: 10249, Evaluated States: 10289, Time: 18.988) Frontier Size: 40
+f(n) = 477.0 (Expanded Nodes: 10297, Evaluated States: 10336, Time: 19.07) Frontier Size: 39
+f(n) = 478.0 (Expanded Nodes: 10350, Evaluated States: 10388, Time: 19.159) Frontier Size: 38
+f(n) = 479.0 (Expanded Nodes: 10398, Evaluated States: 10439, Time: 19.249) Frontier Size: 41
+f(n) = 480.0 (Expanded Nodes: 10445, Evaluated States: 10485, Time: 19.328) Frontier Size: 40
+f(n) = 481.0 (Expanded Nodes: 10502, Evaluated States: 10542, Time: 19.432) Frontier Size: 40
+f(n) = 482.0 (Expanded Nodes: 10553, Evaluated States: 10595, Time: 19.526) Frontier Size: 42
+f(n) = 483.0 (Expanded Nodes: 10602, Evaluated States: 10646, Time: 19.609) Frontier Size: 44
+f(n) = 484.0 (Expanded Nodes: 10652, Evaluated States: 10695, Time: 19.688) Frontier Size: 43
+f(n) = 485.0 (Expanded Nodes: 10704, Evaluated States: 10745, Time: 19.766) Frontier Size: 41
+f(n) = 486.0 (Expanded Nodes: 10757, Evaluated States: 10799, Time: 19.855) Frontier Size: 42
+f(n) = 487.0 (Expanded Nodes: 10803, Evaluated States: 10846, Time: 19.932) Frontier Size: 43
+-------------Time: 20s ; Expanded Nodes: 10846 (Avg-Speed 542.0 n/s); Evaluated States: 10886
+f(n) = 488.0 (Expanded Nodes: 10851, Evaluated States: 10890, Time: 20.007) Frontier Size: 39
+f(n) = 489.0 (Expanded Nodes: 10895, Evaluated States: 10932, Time: 20.078) Frontier Size: 37
+f(n) = 490.0 (Expanded Nodes: 10935, Evaluated States: 10970, Time: 20.144) Frontier Size: 35
+f(n) = 491.0 (Expanded Nodes: 10974, Evaluated States: 11010, Time: 20.212) Frontier Size: 36
+f(n) = 492.0 (Expanded Nodes: 11019, Evaluated States: 11057, Time: 20.3) Frontier Size: 38
+f(n) = 493.0 (Expanded Nodes: 11060, Evaluated States: 11096, Time: 20.369) Frontier Size: 36
+f(n) = 494.0 (Expanded Nodes: 11099, Evaluated States: 11135, Time: 20.437) Frontier Size: 36
+f(n) = 495.0 (Expanded Nodes: 11149, Evaluated States: 11188, Time: 20.531) Frontier Size: 39
+f(n) = 496.0 (Expanded Nodes: 11190, Evaluated States: 11228, Time: 20.596) Frontier Size: 38
+f(n) = 497.0 (Expanded Nodes: 11244, Evaluated States: 11287, Time: 20.689) Frontier Size: 43
+f(n) = 498.0 (Expanded Nodes: 11291, Evaluated States: 11331, Time: 20.758) Frontier Size: 40
+f(n) = 499.0 (Expanded Nodes: 11338, Evaluated States: 11378, Time: 20.839) Frontier Size: 40
+f(n) = 500.0 (Expanded Nodes: 11380, Evaluated States: 11419, Time: 20.909) Frontier Size: 39
+f(n) = 501.0 (Expanded Nodes: 11422, Evaluated States: 11459, Time: 20.976) Frontier Size: 37
+f(n) = 502.0 (Expanded Nodes: 11467, Evaluated States: 11505, Time: 21.054) Frontier Size: 38
+f(n) = 503.0 (Expanded Nodes: 11508, Evaluated States: 11544, Time: 21.12) Frontier Size: 36
+f(n) = 504.0 (Expanded Nodes: 11549, Evaluated States: 11585, Time: 21.193) Frontier Size: 36
+f(n) = 505.0 (Expanded Nodes: 11587, Evaluated States: 11622, Time: 21.265) Frontier Size: 35
+f(n) = 506.0 (Expanded Nodes: 11630, Evaluated States: 11666, Time: 21.348) Frontier Size: 36
+f(n) = 507.0 (Expanded Nodes: 11667, Evaluated States: 11703, Time: 21.415) Frontier Size: 36
+f(n) = 508.0 (Expanded Nodes: 11705, Evaluated States: 11740, Time: 21.479) Frontier Size: 35
+f(n) = 509.0 (Expanded Nodes: 11741, Evaluated States: 11776, Time: 21.542) Frontier Size: 35
+f(n) = 510.0 (Expanded Nodes: 11777, Evaluated States: 11812, Time: 21.602) Frontier Size: 35
+f(n) = 511.0 (Expanded Nodes: 11814, Evaluated States: 11848, Time: 21.658) Frontier Size: 34
+f(n) = 512.0 (Expanded Nodes: 11850, Evaluated States: 11883, Time: 21.716) Frontier Size: 33
+f(n) = 513.0 (Expanded Nodes: 11886, Evaluated States: 11917, Time: 21.774) Frontier Size: 31
+f(n) = 514.0 (Expanded Nodes: 11918, Evaluated States: 11949, Time: 21.832) Frontier Size: 31
+f(n) = 515.0 (Expanded Nodes: 11955, Evaluated States: 11987, Time: 21.897) Frontier Size: 32
+f(n) = 516.0 (Expanded Nodes: 11992, Evaluated States: 12022, Time: 21.959) Frontier Size: 30
+f(n) = 517.0 (Expanded Nodes: 12025, Evaluated States: 12053, Time: 22.013) Frontier Size: 28
+f(n) = 518.0 (Expanded Nodes: 12056, Evaluated States: 12084, Time: 22.072) Frontier Size: 28
+f(n) = 519.0 (Expanded Nodes: 12090, Evaluated States: 12117, Time: 22.13) Frontier Size: 27
+f(n) = 520.0 (Expanded Nodes: 12122, Evaluated States: 12149, Time: 22.188) Frontier Size: 27
+f(n) = 521.0 (Expanded Nodes: 12153, Evaluated States: 12181, Time: 22.286) Frontier Size: 28
+f(n) = 522.0 (Expanded Nodes: 12185, Evaluated States: 12214, Time: 22.358) Frontier Size: 29
+f(n) = 523.0 (Expanded Nodes: 12215, Evaluated States: 12244, Time: 22.42) Frontier Size: 29
+f(n) = 524.0 (Expanded Nodes: 12248, Evaluated States: 12276, Time: 22.485) Frontier Size: 28
+f(n) = 525.0 (Expanded Nodes: 12277, Evaluated States: 12305, Time: 22.548) Frontier Size: 28
+f(n) = 526.0 (Expanded Nodes: 12311, Evaluated States: 12340, Time: 22.61) Frontier Size: 29
+f(n) = 527.0 (Expanded Nodes: 12347, Evaluated States: 12378, Time: 22.701) Frontier Size: 31
+f(n) = 528.0 (Expanded Nodes: 12381, Evaluated States: 12412, Time: 22.767) Frontier Size: 31
+f(n) = 529.0 (Expanded Nodes: 12416, Evaluated States: 12446, Time: 22.836) Frontier Size: 30
+f(n) = 530.0 (Expanded Nodes: 12452, Evaluated States: 12481, Time: 22.907) Frontier Size: 29
+f(n) = 531.0 (Expanded Nodes: 12485, Evaluated States: 12515, Time: 22.972) Frontier Size: 30
+f(n) = 532.0 (Expanded Nodes: 12516, Evaluated States: 12546, Time: 23.032) Frontier Size: 30
+f(n) = 533.0 (Expanded Nodes: 12557, Evaluated States: 12589, Time: 23.116) Frontier Size: 32
+f(n) = 534.0 (Expanded Nodes: 12598, Evaluated States: 12632, Time: 23.195) Frontier Size: 34
+f(n) = 535.0 (Expanded Nodes: 12636, Evaluated States: 12671, Time: 23.27) Frontier Size: 35
+f(n) = 536.0 (Expanded Nodes: 12686, Evaluated States: 12719, Time: 23.36) Frontier Size: 33
+f(n) = 537.0 (Expanded Nodes: 12728, Evaluated States: 12759, Time: 23.434) Frontier Size: 31
+f(n) = 538.0 (Expanded Nodes: 12766, Evaluated States: 12799, Time: 23.507) Frontier Size: 33
+f(n) = 539.0 (Expanded Nodes: 12812, Evaluated States: 12843, Time: 23.582) Frontier Size: 31
+f(n) = 540.0 (Expanded Nodes: 12846, Evaluated States: 12877, Time: 23.64) Frontier Size: 31
+f(n) = 541.0 (Expanded Nodes: 12886, Evaluated States: 12919, Time: 23.709) Frontier Size: 33
+f(n) = 542.0 (Expanded Nodes: 12930, Evaluated States: 12965, Time: 23.787) Frontier Size: 35
+f(n) = 543.0 (Expanded Nodes: 12966, Evaluated States: 13001, Time: 23.853) Frontier Size: 35
+f(n) = 544.0 (Expanded Nodes: 13014, Evaluated States: 13051, Time: 23.94) Frontier Size: 37
+f(n) = 545.0 (Expanded Nodes: 13058, Evaluated States: 13097, Time: 24.021) Frontier Size: 39
+f(n) = 546.0 (Expanded Nodes: 13102, Evaluated States: 13139, Time: 24.096) Frontier Size: 37
+f(n) = 547.0 (Expanded Nodes: 13145, Evaluated States: 13181, Time: 24.173) Frontier Size: 36
+f(n) = 548.0 (Expanded Nodes: 13184, Evaluated States: 13218, Time: 24.242) Frontier Size: 34
+f(n) = 549.0 (Expanded Nodes: 13219, Evaluated States: 13253, Time: 24.304) Frontier Size: 34
+f(n) = 550.0 (Expanded Nodes: 13254, Evaluated States: 13288, Time: 24.368) Frontier Size: 34
+f(n) = 551.0 (Expanded Nodes: 13290, Evaluated States: 13323, Time: 24.43) Frontier Size: 33
+f(n) = 552.0 (Expanded Nodes: 13324, Evaluated States: 13357, Time: 24.492) Frontier Size: 33
+f(n) = 553.0 (Expanded Nodes: 13361, Evaluated States: 13393, Time: 24.553) Frontier Size: 32
+f(n) = 554.0 (Expanded Nodes: 13403, Evaluated States: 13436, Time: 24.625) Frontier Size: 33
+f(n) = 555.0 (Expanded Nodes: 13437, Evaluated States: 13470, Time: 24.68) Frontier Size: 33
+f(n) = 556.0 (Expanded Nodes: 13477, Evaluated States: 13512, Time: 24.747) Frontier Size: 35
+f(n) = 557.0 (Expanded Nodes: 13518, Evaluated States: 13552, Time: 24.816) Frontier Size: 34
+f(n) = 558.0 (Expanded Nodes: 13559, Evaluated States: 13591, Time: 24.888) Frontier Size: 32
+f(n) = 559.0 (Expanded Nodes: 13593, Evaluated States: 13624, Time: 24.947) Frontier Size: 31
+f(n) = 560.0 (Expanded Nodes: 13628, Evaluated States: 13658, Time: 25.007) Frontier Size: 30
+f(n) = 561.0 (Expanded Nodes: 13663, Evaluated States: 13695, Time: 25.075) Frontier Size: 32
+f(n) = 562.0 (Expanded Nodes: 13702, Evaluated States: 13732, Time: 25.142) Frontier Size: 30
+f(n) = 563.0 (Expanded Nodes: 13733, Evaluated States: 13763, Time: 25.2) Frontier Size: 30
+f(n) = 564.0 (Expanded Nodes: 13768, Evaluated States: 13800, Time: 25.271) Frontier Size: 32
+f(n) = 565.0 (Expanded Nodes: 13801, Evaluated States: 13833, Time: 25.333) Frontier Size: 32
+f(n) = 566.0 (Expanded Nodes: 13834, Evaluated States: 13866, Time: 25.396) Frontier Size: 32
+f(n) = 567.0 (Expanded Nodes: 13867, Evaluated States: 13899, Time: 25.459) Frontier Size: 32
+f(n) = 568.0 (Expanded Nodes: 13908, Evaluated States: 13942, Time: 25.538) Frontier Size: 34
+f(n) = 569.0 (Expanded Nodes: 13947, Evaluated States: 13981, Time: 25.619) Frontier Size: 34
+f(n) = 570.0 (Expanded Nodes: 13989, Evaluated States: 14026, Time: 25.699) Frontier Size: 37
+f(n) = 571.0 (Expanded Nodes: 14028, Evaluated States: 14064, Time: 25.769) Frontier Size: 36
+f(n) = 572.0 (Expanded Nodes: 14066, Evaluated States: 14101, Time: 25.843) Frontier Size: 35
+f(n) = 573.0 (Expanded Nodes: 14107, Evaluated States: 14143, Time: 25.924) Frontier Size: 36
+f(n) = 574.0 (Expanded Nodes: 14151, Evaluated States: 14188, Time: 26.008) Frontier Size: 37
+f(n) = 575.0 (Expanded Nodes: 14191, Evaluated States: 14226, Time: 26.08) Frontier Size: 35
+f(n) = 576.0 (Expanded Nodes: 14235, Evaluated States: 14270, Time: 26.161) Frontier Size: 35
+f(n) = 577.0 (Expanded Nodes: 14279, Evaluated States: 14316, Time: 26.249) Frontier Size: 37
+f(n) = 578.0 (Expanded Nodes: 14317, Evaluated States: 14354, Time: 26.322) Frontier Size: 37
+f(n) = 579.0 (Expanded Nodes: 14355, Evaluated States: 14392, Time: 26.393) Frontier Size: 37
+f(n) = 580.0 (Expanded Nodes: 14396, Evaluated States: 14432, Time: 26.469) Frontier Size: 36
+f(n) = 581.0 (Expanded Nodes: 14442, Evaluated States: 14479, Time: 26.553) Frontier Size: 37
+f(n) = 582.0 (Expanded Nodes: 14480, Evaluated States: 14517, Time: 26.62) Frontier Size: 37
+f(n) = 583.0 (Expanded Nodes: 14520, Evaluated States: 14557, Time: 26.685) Frontier Size: 37
+f(n) = 584.0 (Expanded Nodes: 14565, Evaluated States: 14603, Time: 26.764) Frontier Size: 38
+f(n) = 585.0 (Expanded Nodes: 14613, Evaluated States: 14654, Time: 26.851) Frontier Size: 41
+f(n) = 586.0 (Expanded Nodes: 14655, Evaluated States: 14696, Time: 26.925) Frontier Size: 41
+f(n) = 587.0 (Expanded Nodes: 14705, Evaluated States: 14744, Time: 27.006) Frontier Size: 39
+f(n) = 588.0 (Expanded Nodes: 14751, Evaluated States: 14788, Time: 27.084) Frontier Size: 37
+f(n) = 589.0 (Expanded Nodes: 14797, Evaluated States: 14834, Time: 27.167) Frontier Size: 37
+f(n) = 590.0 (Expanded Nodes: 14836, Evaluated States: 14872, Time: 27.236) Frontier Size: 36
+f(n) = 591.0 (Expanded Nodes: 14876, Evaluated States: 14909, Time: 27.305) Frontier Size: 33
+f(n) = 592.0 (Expanded Nodes: 14913, Evaluated States: 14947, Time: 27.371) Frontier Size: 34
+f(n) = 593.0 (Expanded Nodes: 14952, Evaluated States: 14982, Time: 27.436) Frontier Size: 30
+f(n) = 594.0 (Expanded Nodes: 14984, Evaluated States: 15013, Time: 27.493) Frontier Size: 29
+f(n) = 595.0 (Expanded Nodes: 15017, Evaluated States: 15047, Time: 27.551) Frontier Size: 30
+f(n) = 596.0 (Expanded Nodes: 15048, Evaluated States: 15078, Time: 27.601) Frontier Size: 30
+f(n) = 597.0 (Expanded Nodes: 15086, Evaluated States: 15119, Time: 27.667) Frontier Size: 33
+f(n) = 598.0 (Expanded Nodes: 15120, Evaluated States: 15153, Time: 27.724) Frontier Size: 33
+f(n) = 599.0 (Expanded Nodes: 15164, Evaluated States: 15195, Time: 27.797) Frontier Size: 31
+f(n) = 600.0 (Expanded Nodes: 15204, Evaluated States: 15237, Time: 27.869) Frontier Size: 33
+f(n) = 601.0 (Expanded Nodes: 15239, Evaluated States: 15271, Time: 27.927) Frontier Size: 32
+f(n) = 602.0 (Expanded Nodes: 15275, Evaluated States: 15304, Time: 27.984) Frontier Size: 29
+f(n) = 603.0 (Expanded Nodes: 15310, Evaluated States: 15340, Time: 28.047) Frontier Size: 30
+f(n) = 604.0 (Expanded Nodes: 15347, Evaluated States: 15375, Time: 28.111) Frontier Size: 28
+f(n) = 605.0 (Expanded Nodes: 15382, Evaluated States: 15412, Time: 28.174) Frontier Size: 30
+f(n) = 606.0 (Expanded Nodes: 15420, Evaluated States: 15449, Time: 28.242) Frontier Size: 29
+f(n) = 607.0 (Expanded Nodes: 15451, Evaluated States: 15479, Time: 28.295) Frontier Size: 28
+f(n) = 608.0 (Expanded Nodes: 15483, Evaluated States: 15512, Time: 28.351) Frontier Size: 29
+f(n) = 609.0 (Expanded Nodes: 15513, Evaluated States: 15542, Time: 28.404) Frontier Size: 29
+f(n) = 610.0 (Expanded Nodes: 15544, Evaluated States: 15572, Time: 28.458) Frontier Size: 28
+f(n) = 611.0 (Expanded Nodes: 15576, Evaluated States: 15605, Time: 28.519) Frontier Size: 29
+f(n) = 612.0 (Expanded Nodes: 15607, Evaluated States: 15635, Time: 28.573) Frontier Size: 28
+f(n) = 613.0 (Expanded Nodes: 15641, Evaluated States: 15668, Time: 28.627) Frontier Size: 27
+f(n) = 614.0 (Expanded Nodes: 15674, Evaluated States: 15700, Time: 28.677) Frontier Size: 26
+f(n) = 615.0 (Expanded Nodes: 15706, Evaluated States: 15731, Time: 28.728) Frontier Size: 25
+f(n) = 616.0 (Expanded Nodes: 15732, Evaluated States: 15757, Time: 28.77) Frontier Size: 25
+f(n) = 617.0 (Expanded Nodes: 15758, Evaluated States: 15783, Time: 28.814) Frontier Size: 25
+f(n) = 618.0 (Expanded Nodes: 15784, Evaluated States: 15809, Time: 28.857) Frontier Size: 25
+f(n) = 619.0 (Expanded Nodes: 15817, Evaluated States: 15841, Time: 28.913) Frontier Size: 24
+f(n) = 620.0 (Expanded Nodes: 15845, Evaluated States: 15870, Time: 28.964) Frontier Size: 25
+f(n) = 621.0 (Expanded Nodes: 15874, Evaluated States: 15900, Time: 29.015) Frontier Size: 26
+f(n) = 622.0 (Expanded Nodes: 15903, Evaluated States: 15929, Time: 29.065) Frontier Size: 26
+f(n) = 623.0 (Expanded Nodes: 15930, Evaluated States: 15956, Time: 29.112) Frontier Size: 26
+f(n) = 624.0 (Expanded Nodes: 15962, Evaluated States: 15991, Time: 29.173) Frontier Size: 29
+f(n) = 625.0 (Expanded Nodes: 15993, Evaluated States: 16021, Time: 29.234) Frontier Size: 28
+f(n) = 626.0 (Expanded Nodes: 16022, Evaluated States: 16050, Time: 29.289) Frontier Size: 28
+f(n) = 627.0 (Expanded Nodes: 16057, Evaluated States: 16087, Time: 29.357) Frontier Size: 30
+f(n) = 628.0 (Expanded Nodes: 16088, Evaluated States: 16118, Time: 29.429) Frontier Size: 30
+f(n) = 629.0 (Expanded Nodes: 16122, Evaluated States: 16153, Time: 29.493) Frontier Size: 31
+f(n) = 630.0 (Expanded Nodes: 16157, Evaluated States: 16185, Time: 29.553) Frontier Size: 28
+f(n) = 631.0 (Expanded Nodes: 16190, Evaluated States: 16218, Time: 29.608) Frontier Size: 28
+f(n) = 632.0 (Expanded Nodes: 16223, Evaluated States: 16251, Time: 29.664) Frontier Size: 28
+f(n) = 633.0 (Expanded Nodes: 16255, Evaluated States: 16282, Time: 29.715) Frontier Size: 27
+f(n) = 634.0 (Expanded Nodes: 16294, Evaluated States: 16324, Time: 29.783) Frontier Size: 30
+f(n) = 635.0 (Expanded Nodes: 16329, Evaluated States: 16359, Time: 29.842) Frontier Size: 30
+f(n) = 636.0 (Expanded Nodes: 16364, Evaluated States: 16394, Time: 29.9) Frontier Size: 30
+f(n) = 637.0 (Expanded Nodes: 16396, Evaluated States: 16425, Time: 29.955) Frontier Size: 29
+-------------Time: 30s ; Expanded Nodes: 16420 (Avg-Speed 547.0 n/s); Evaluated States: 16453
+f(n) = 638.0 (Expanded Nodes: 16432, Evaluated States: 16465, Time: 30.023) Frontier Size: 31
+f(n) = 639.0 (Expanded Nodes: 16467, Evaluated States: 16499, Time: 30.083) Frontier Size: 30
+f(n) = 640.0 (Expanded Nodes: 16500, Evaluated States: 16530, Time: 30.138) Frontier Size: 28
+f(n) = 641.0 (Expanded Nodes: 16532, Evaluated States: 16561, Time: 30.194) Frontier Size: 27
+f(n) = 642.0 (Expanded Nodes: 16561, Evaluated States: 16589, Time: 30.248) Frontier Size: 26
+f(n) = 643.0 (Expanded Nodes: 16588, Evaluated States: 16616, Time: 30.304) Frontier Size: 26
+f(n) = 644.0 (Expanded Nodes: 16615, Evaluated States: 16643, Time: 30.354) Frontier Size: 26
+f(n) = 645.0 (Expanded Nodes: 16642, Evaluated States: 16670, Time: 30.406) Frontier Size: 26
+f(n) = 646.0 (Expanded Nodes: 16670, Evaluated States: 16697, Time: 30.459) Frontier Size: 25
+f(n) = 647.0 (Expanded Nodes: 16698, Evaluated States: 16723, Time: 30.513) Frontier Size: 23
+f(n) = 648.0 (Expanded Nodes: 16724, Evaluated States: 16747, Time: 30.555) Frontier Size: 21
+f(n) = 649.0 (Expanded Nodes: 16749, Evaluated States: 16773, Time: 30.597) Frontier Size: 22
+f(n) = 650.0 (Expanded Nodes: 16774, Evaluated States: 16798, Time: 30.637) Frontier Size: 22
+f(n) = 651.0 (Expanded Nodes: 16800, Evaluated States: 16825, Time: 30.682) Frontier Size: 23
+f(n) = 652.0 (Expanded Nodes: 16826, Evaluated States: 16851, Time: 30.724) Frontier Size: 23
+f(n) = 653.0 (Expanded Nodes: 16854, Evaluated States: 16879, Time: 30.767) Frontier Size: 23
+f(n) = 654.0 (Expanded Nodes: 16879, Evaluated States: 16903, Time: 30.808) Frontier Size: 22
+f(n) = 655.0 (Expanded Nodes: 16906, Evaluated States: 16930, Time: 30.855) Frontier Size: 22
+f(n) = 656.0 (Expanded Nodes: 16930, Evaluated States: 16953, Time: 30.894) Frontier Size: 21
+f(n) = 657.0 (Expanded Nodes: 16959, Evaluated States: 16983, Time: 30.938) Frontier Size: 22
+f(n) = 658.0 (Expanded Nodes: 16984, Evaluated States: 17010, Time: 30.985) Frontier Size: 22
+f(n) = 659.0 (Expanded Nodes: 17010, Evaluated States: 17037, Time: 31.033) Frontier Size: 23
+f(n) = 660.0 (Expanded Nodes: 17043, Evaluated States: 17073, Time: 31.092) Frontier Size: 26
+f(n) = 661.0 (Expanded Nodes: 17071, Evaluated States: 17100, Time: 31.137) Frontier Size: 25
+f(n) = 662.0 (Expanded Nodes: 17097, Evaluated States: 17126, Time: 31.179) Frontier Size: 25
+f(n) = 663.0 (Expanded Nodes: 17124, Evaluated States: 17152, Time: 31.224) Frontier Size: 24
+f(n) = 664.0 (Expanded Nodes: 17150, Evaluated States: 17177, Time: 31.267) Frontier Size: 23
+f(n) = 665.0 (Expanded Nodes: 17174, Evaluated States: 17201, Time: 31.307) Frontier Size: 23
+f(n) = 666.0 (Expanded Nodes: 17201, Evaluated States: 17229, Time: 31.354) Frontier Size: 24
+f(n) = 667.0 (Expanded Nodes: 17227, Evaluated States: 17254, Time: 31.399) Frontier Size: 23
+f(n) = 668.0 (Expanded Nodes: 17253, Evaluated States: 17278, Time: 31.44) Frontier Size: 21
+f(n) = 669.0 (Expanded Nodes: 17279, Evaluated States: 17304, Time: 31.485) Frontier Size: 21
+f(n) = 670.0 (Expanded Nodes: 17304, Evaluated States: 17330, Time: 31.531) Frontier Size: 22
+f(n) = 671.0 (Expanded Nodes: 17333, Evaluated States: 17361, Time: 31.579) Frontier Size: 24
+f(n) = 672.0 (Expanded Nodes: 17361, Evaluated States: 17390, Time: 31.625) Frontier Size: 25
+f(n) = 673.0 (Expanded Nodes: 17387, Evaluated States: 17416, Time: 31.665) Frontier Size: 25
+f(n) = 674.0 (Expanded Nodes: 17413, Evaluated States: 17442, Time: 31.706) Frontier Size: 25
+f(n) = 675.0 (Expanded Nodes: 17444, Evaluated States: 17474, Time: 31.756) Frontier Size: 26
+f(n) = 676.0 (Expanded Nodes: 17471, Evaluated States: 17501, Time: 31.799) Frontier Size: 26
+f(n) = 677.0 (Expanded Nodes: 17501, Evaluated States: 17532, Time: 31.851) Frontier Size: 27
+f(n) = 678.0 (Expanded Nodes: 17531, Evaluated States: 17562, Time: 31.899) Frontier Size: 27
+f(n) = 679.0 (Expanded Nodes: 17564, Evaluated States: 17594, Time: 31.954) Frontier Size: 26
+f(n) = 680.0 (Expanded Nodes: 17593, Evaluated States: 17621, Time: 31.998) Frontier Size: 24
+f(n) = 681.0 (Expanded Nodes: 17625, Evaluated States: 17656, Time: 32.054) Frontier Size: 27
+f(n) = 682.0 (Expanded Nodes: 17657, Evaluated States: 17688, Time: 32.115) Frontier Size: 27
+f(n) = 683.0 (Expanded Nodes: 17696, Evaluated States: 17732, Time: 32.186) Frontier Size: 32
+f(n) = 684.0 (Expanded Nodes: 17733, Evaluated States: 17769, Time: 32.253) Frontier Size: 32
+f(n) = 685.0 (Expanded Nodes: 17773, Evaluated States: 17810, Time: 32.325) Frontier Size: 33
+f(n) = 686.0 (Expanded Nodes: 17810, Evaluated States: 17848, Time: 32.39) Frontier Size: 34
+f(n) = 687.0 (Expanded Nodes: 17845, Evaluated States: 17883, Time: 32.451) Frontier Size: 34
+f(n) = 688.0 (Expanded Nodes: 17882, Evaluated States: 17920, Time: 32.513) Frontier Size: 34
+f(n) = 689.0 (Expanded Nodes: 17922, Evaluated States: 17961, Time: 32.575) Frontier Size: 35
+f(n) = 690.0 (Expanded Nodes: 17959, Evaluated States: 17997, Time: 32.629) Frontier Size: 34
+f(n) = 691.0 (Expanded Nodes: 17995, Evaluated States: 18032, Time: 32.686) Frontier Size: 33
+f(n) = 692.0 (Expanded Nodes: 18034, Evaluated States: 18070, Time: 32.744) Frontier Size: 32
+f(n) = 693.0 (Expanded Nodes: 18075, Evaluated States: 18113, Time: 32.812) Frontier Size: 34
+f(n) = 694.0 (Expanded Nodes: 18117, Evaluated States: 18154, Time: 32.878) Frontier Size: 33
+f(n) = 695.0 (Expanded Nodes: 18155, Evaluated States: 18192, Time: 32.939) Frontier Size: 33
+f(n) = 696.0 (Expanded Nodes: 18190, Evaluated States: 18226, Time: 32.999) Frontier Size: 32
+f(n) = 697.0 (Expanded Nodes: 18225, Evaluated States: 18261, Time: 33.055) Frontier Size: 32
+f(n) = 698.0 (Expanded Nodes: 18263, Evaluated States: 18300, Time: 33.117) Frontier Size: 33
+f(n) = 699.0 (Expanded Nodes: 18299, Evaluated States: 18336, Time: 33.176) Frontier Size: 33
+f(n) = 700.0 (Expanded Nodes: 18336, Evaluated States: 18374, Time: 33.245) Frontier Size: 34
+f(n) = 701.0 (Expanded Nodes: 18377, Evaluated States: 18417, Time: 33.317) Frontier Size: 36
+f(n) = 702.0 (Expanded Nodes: 18418, Evaluated States: 18458, Time: 33.384) Frontier Size: 36
+f(n) = 703.0 (Expanded Nodes: 18459, Evaluated States: 18499, Time: 33.456) Frontier Size: 36
+f(n) = 704.0 (Expanded Nodes: 18499, Evaluated States: 18540, Time: 33.53) Frontier Size: 37
+f(n) = 705.0 (Expanded Nodes: 18548, Evaluated States: 18592, Time: 33.609) Frontier Size: 40
+f(n) = 706.0 (Expanded Nodes: 18593, Evaluated States: 18639, Time: 33.685) Frontier Size: 42
+f(n) = 707.0 (Expanded Nodes: 18643, Evaluated States: 18688, Time: 33.762) Frontier Size: 41
+f(n) = 708.0 (Expanded Nodes: 18685, Evaluated States: 18730, Time: 33.833) Frontier Size: 41
+f(n) = 709.0 (Expanded Nodes: 18731, Evaluated States: 18776, Time: 33.914) Frontier Size: 41
+f(n) = 710.0 (Expanded Nodes: 18783, Evaluated States: 18830, Time: 34.004) Frontier Size: 43
+f(n) = 711.0 (Expanded Nodes: 18836, Evaluated States: 18884, Time: 34.098) Frontier Size: 44
+f(n) = 712.0 (Expanded Nodes: 18893, Evaluated States: 18943, Time: 34.194) Frontier Size: 46
+f(n) = 713.0 (Expanded Nodes: 18950, Evaluated States: 19002, Time: 34.3) Frontier Size: 48
+f(n) = 714.0 (Expanded Nodes: 19003, Evaluated States: 19055, Time: 34.392) Frontier Size: 48
+f(n) = 715.0 (Expanded Nodes: 19059, Evaluated States: 19112, Time: 34.491) Frontier Size: 49
+f(n) = 716.0 (Expanded Nodes: 19116, Evaluated States: 19168, Time: 34.583) Frontier Size: 48
+f(n) = 717.0 (Expanded Nodes: 19170, Evaluated States: 19221, Time: 34.666) Frontier Size: 47
+f(n) = 718.0 (Expanded Nodes: 19223, Evaluated States: 19273, Time: 34.747) Frontier Size: 46
+f(n) = 719.0 (Expanded Nodes: 19282, Evaluated States: 19334, Time: 34.85) Frontier Size: 48
+f(n) = 720.0 (Expanded Nodes: 19335, Evaluated States: 19385, Time: 34.935) Frontier Size: 46
+f(n) = 721.0 (Expanded Nodes: 19392, Evaluated States: 19442, Time: 35.03) Frontier Size: 46
+f(n) = 722.0 (Expanded Nodes: 19448, Evaluated States: 19499, Time: 35.123) Frontier Size: 47
+f(n) = 723.0 (Expanded Nodes: 19504, Evaluated States: 19557, Time: 35.224) Frontier Size: 49
+f(n) = 724.0 (Expanded Nodes: 19567, Evaluated States: 19621, Time: 35.335) Frontier Size: 50
+f(n) = 725.0 (Expanded Nodes: 19625, Evaluated States: 19680, Time: 35.431) Frontier Size: 49
+f(n) = 726.0 (Expanded Nodes: 19678, Evaluated States: 19732, Time: 35.52) Frontier Size: 48
+f(n) = 727.0 (Expanded Nodes: 19733, Evaluated States: 19785, Time: 35.603) Frontier Size: 46
+f(n) = 728.0 (Expanded Nodes: 19786, Evaluated States: 19840, Time: 35.691) Frontier Size: 48
+f(n) = 729.0 (Expanded Nodes: 19836, Evaluated States: 19889, Time: 35.768) Frontier Size: 47
+f(n) = 730.0 (Expanded Nodes: 19888, Evaluated States: 19941, Time: 35.858) Frontier Size: 47
+f(n) = 731.0 (Expanded Nodes: 19942, Evaluated States: 19989, Time: 35.935) Frontier Size: 41
+f(n) = 732.0 (Expanded Nodes: 19988, Evaluated States: 20035, Time: 36.011) Frontier Size: 41
+f(n) = 733.0 (Expanded Nodes: 20033, Evaluated States: 20081, Time: 36.086) Frontier Size: 42
+f(n) = 734.0 (Expanded Nodes: 20076, Evaluated States: 20124, Time: 36.157) Frontier Size: 42
+f(n) = 735.0 (Expanded Nodes: 20123, Evaluated States: 20171, Time: 36.236) Frontier Size: 42
+f(n) = 736.0 (Expanded Nodes: 20167, Evaluated States: 20214, Time: 36.308) Frontier Size: 41
+f(n) = 737.0 (Expanded Nodes: 20213, Evaluated States: 20258, Time: 36.384) Frontier Size: 39
+f(n) = 738.0 (Expanded Nodes: 20253, Evaluated States: 20298, Time: 36.453) Frontier Size: 39
+f(n) = 739.0 (Expanded Nodes: 20297, Evaluated States: 20342, Time: 36.527) Frontier Size: 39
+f(n) = 740.0 (Expanded Nodes: 20338, Evaluated States: 20382, Time: 36.595) Frontier Size: 38
+f(n) = 741.0 (Expanded Nodes: 20383, Evaluated States: 20429, Time: 36.671) Frontier Size: 40
+f(n) = 742.0 (Expanded Nodes: 20428, Evaluated States: 20474, Time: 36.757) Frontier Size: 40
+f(n) = 743.0 (Expanded Nodes: 20473, Evaluated States: 20519, Time: 36.838) Frontier Size: 40
+f(n) = 744.0 (Expanded Nodes: 20515, Evaluated States: 20560, Time: 36.914) Frontier Size: 39
+f(n) = 745.0 (Expanded Nodes: 20558, Evaluated States: 20604, Time: 36.992) Frontier Size: 38
+f(n) = 746.0 (Expanded Nodes: 20597, Evaluated States: 20643, Time: 37.064) Frontier Size: 38
+f(n) = 747.0 (Expanded Nodes: 20643, Evaluated States: 20690, Time: 37.15) Frontier Size: 39
+f(n) = 748.0 (Expanded Nodes: 20686, Evaluated States: 20734, Time: 37.232) Frontier Size: 40
+f(n) = 749.0 (Expanded Nodes: 20729, Evaluated States: 20775, Time: 37.309) Frontier Size: 38
+f(n) = 750.0 (Expanded Nodes: 20773, Evaluated States: 20818, Time: 37.386) Frontier Size: 37
+f(n) = 751.0 (Expanded Nodes: 20811, Evaluated States: 20856, Time: 37.455) Frontier Size: 37
+f(n) = 752.0 (Expanded Nodes: 20850, Evaluated States: 20894, Time: 37.527) Frontier Size: 36
+f(n) = 753.0 (Expanded Nodes: 20893, Evaluated States: 20941, Time: 37.613) Frontier Size: 38
+f(n) = 754.0 (Expanded Nodes: 20936, Evaluated States: 20984, Time: 37.691) Frontier Size: 38
+f(n) = 755.0 (Expanded Nodes: 20985, Evaluated States: 21035, Time: 37.781) Frontier Size: 40
+f(n) = 756.0 (Expanded Nodes: 21034, Evaluated States: 21086, Time: 37.883) Frontier Size: 42
+f(n) = 757.0 (Expanded Nodes: 21079, Evaluated States: 21131, Time: 37.969) Frontier Size: 40
+f(n) = 758.0 (Expanded Nodes: 21124, Evaluated States: 21174, Time: 38.057) Frontier Size: 38
+f(n) = 759.0 (Expanded Nodes: 21164, Evaluated States: 21213, Time: 38.138) Frontier Size: 37
+f(n) = 760.0 (Expanded Nodes: 21203, Evaluated States: 21251, Time: 38.214) Frontier Size: 36
+f(n) = 761.0 (Expanded Nodes: 21240, Evaluated States: 21288, Time: 38.303) Frontier Size: 36
+f(n) = 762.0 (Expanded Nodes: 21279, Evaluated States: 21325, Time: 38.386) Frontier Size: 34
+f(n) = 763.0 (Expanded Nodes: 21314, Evaluated States: 21360, Time: 38.467) Frontier Size: 34
+f(n) = 764.0 (Expanded Nodes: 21352, Evaluated States: 21399, Time: 38.549) Frontier Size: 35
+f(n) = 765.0 (Expanded Nodes: 21390, Evaluated States: 21435, Time: 38.617) Frontier Size: 33
+f(n) = 766.0 (Expanded Nodes: 21424, Evaluated States: 21469, Time: 38.682) Frontier Size: 33
+f(n) = 767.0 (Expanded Nodes: 21466, Evaluated States: 21513, Time: 38.758) Frontier Size: 35
+f(n) = 768.0 (Expanded Nodes: 21503, Evaluated States: 21549, Time: 38.826) Frontier Size: 34
+f(n) = 769.0 (Expanded Nodes: 21539, Evaluated States: 21584, Time: 38.888) Frontier Size: 33
+f(n) = 770.0 (Expanded Nodes: 21573, Evaluated States: 21618, Time: 38.949) Frontier Size: 33
+f(n) = 771.0 (Expanded Nodes: 21607, Evaluated States: 21652, Time: 39.008) Frontier Size: 33
+f(n) = 772.0 (Expanded Nodes: 21641, Evaluated States: 21686, Time: 39.066) Frontier Size: 33
+f(n) = 773.0 (Expanded Nodes: 21675, Evaluated States: 21720, Time: 39.125) Frontier Size: 33
+f(n) = 774.0 (Expanded Nodes: 21712, Evaluated States: 21756, Time: 39.186) Frontier Size: 32
+f(n) = 775.0 (Expanded Nodes: 21748, Evaluated States: 21789, Time: 39.245) Frontier Size: 29
+f(n) = 776.0 (Expanded Nodes: 21779, Evaluated States: 21819, Time: 39.295) Frontier Size: 28
+f(n) = 777.0 (Expanded Nodes: 21811, Evaluated States: 21852, Time: 39.35) Frontier Size: 29
+f(n) = 778.0 (Expanded Nodes: 21842, Evaluated States: 21882, Time: 39.403) Frontier Size: 28
+f(n) = 779.0 (Expanded Nodes: 21874, Evaluated States: 21913, Time: 39.459) Frontier Size: 27
+f(n) = 780.0 (Expanded Nodes: 21902, Evaluated States: 21941, Time: 39.507) Frontier Size: 27
+f(n) = 781.0 (Expanded Nodes: 21933, Evaluated States: 21973, Time: 39.56) Frontier Size: 28
+f(n) = 782.0 (Expanded Nodes: 21965, Evaluated States: 22006, Time: 39.613) Frontier Size: 29
+f(n) = 783.0 (Expanded Nodes: 21997, Evaluated States: 22038, Time: 39.669) Frontier Size: 29
+f(n) = 784.0 (Expanded Nodes: 22028, Evaluated States: 22068, Time: 39.719) Frontier Size: 28
+f(n) = 785.0 (Expanded Nodes: 22067, Evaluated States: 22109, Time: 39.783) Frontier Size: 30
+f(n) = 786.0 (Expanded Nodes: 22098, Evaluated States: 22140, Time: 39.834) Frontier Size: 30
+f(n) = 787.0 (Expanded Nodes: 22130, Evaluated States: 22171, Time: 39.886) Frontier Size: 29
+f(n) = 788.0 (Expanded Nodes: 22160, Evaluated States: 22201, Time: 39.939) Frontier Size: 29
+f(n) = 789.0 (Expanded Nodes: 22191, Evaluated States: 22231, Time: 39.989) Frontier Size: 28
+-------------Time: 40s ; Expanded Nodes: 22200 (Avg-Speed 555.0 n/s); Evaluated States: 22240
+f(n) = 790.0 (Expanded Nodes: 22220, Evaluated States: 22260, Time: 40.039) Frontier Size: 28
+f(n) = 791.0 (Expanded Nodes: 22253, Evaluated States: 22293, Time: 40.094) Frontier Size: 28
+f(n) = 792.0 (Expanded Nodes: 22282, Evaluated States: 22322, Time: 40.145) Frontier Size: 28
+f(n) = 793.0 (Expanded Nodes: 22316, Evaluated States: 22357, Time: 40.203) Frontier Size: 27
+f(n) = 794.0 (Expanded Nodes: 22348, Evaluated States: 22391, Time: 40.264) Frontier Size: 29
+f(n) = 795.0 (Expanded Nodes: 22389, Evaluated States: 22437, Time: 40.344) Frontier Size: 34
+f(n) = 796.0 (Expanded Nodes: 22425, Evaluated States: 22472, Time: 40.407) Frontier Size: 33
+f(n) = 797.0 (Expanded Nodes: 22460, Evaluated States: 22506, Time: 40.466) Frontier Size: 32
+f(n) = 798.0 (Expanded Nodes: 22499, Evaluated States: 22547, Time: 40.539) Frontier Size: 34
+f(n) = 799.0 (Expanded Nodes: 22534, Evaluated States: 22582, Time: 40.599) Frontier Size: 34
+f(n) = 800.0 (Expanded Nodes: 22571, Evaluated States: 22619, Time: 40.657) Frontier Size: 34
+f(n) = 801.0 (Expanded Nodes: 22613, Evaluated States: 22664, Time: 40.731) Frontier Size: 37
+f(n) = 802.0 (Expanded Nodes: 22654, Evaluated States: 22706, Time: 40.8) Frontier Size: 38
+f(n) = 803.0 (Expanded Nodes: 22698, Evaluated States: 22751, Time: 40.874) Frontier Size: 39
+f(n) = 804.0 (Expanded Nodes: 22743, Evaluated States: 22797, Time: 40.95) Frontier Size: 40
+f(n) = 805.0 (Expanded Nodes: 22787, Evaluated States: 22842, Time: 41.024) Frontier Size: 41
+f(n) = 806.0 (Expanded Nodes: 22831, Evaluated States: 22884, Time: 41.096) Frontier Size: 39
+f(n) = 807.0 (Expanded Nodes: 22877, Evaluated States: 22930, Time: 41.176) Frontier Size: 39
+f(n) = 808.0 (Expanded Nodes: 22923, Evaluated States: 22974, Time: 41.256) Frontier Size: 37
+f(n) = 809.0 (Expanded Nodes: 22962, Evaluated States: 23012, Time: 41.325) Frontier Size: 36
+f(n) = 810.0 (Expanded Nodes: 23004, Evaluated States: 23051, Time: 41.4) Frontier Size: 33
+f(n) = 811.0 (Expanded Nodes: 23040, Evaluated States: 23085, Time: 41.46) Frontier Size: 31
+f(n) = 812.0 (Expanded Nodes: 23078, Evaluated States: 23123, Time: 41.528) Frontier Size: 31
+f(n) = 813.0 (Expanded Nodes: 23118, Evaluated States: 23165, Time: 41.599) Frontier Size: 33
+f(n) = 814.0 (Expanded Nodes: 23154, Evaluated States: 23201, Time: 41.655) Frontier Size: 33
+f(n) = 815.0 (Expanded Nodes: 23188, Evaluated States: 23235, Time: 41.709) Frontier Size: 33
+f(n) = 816.0 (Expanded Nodes: 23237, Evaluated States: 23289, Time: 41.801) Frontier Size: 38
+f(n) = 817.0 (Expanded Nodes: 23279, Evaluated States: 23332, Time: 41.888) Frontier Size: 39
+f(n) = 818.0 (Expanded Nodes: 23321, Evaluated States: 23372, Time: 41.97) Frontier Size: 37
+f(n) = 819.0 (Expanded Nodes: 23366, Evaluated States: 23416, Time: 42.053) Frontier Size: 36
+f(n) = 820.0 (Expanded Nodes: 23410, Evaluated States: 23461, Time: 42.136) Frontier Size: 37
+f(n) = 821.0 (Expanded Nodes: 23450, Evaluated States: 23499, Time: 42.205) Frontier Size: 35
+f(n) = 822.0 (Expanded Nodes: 23487, Evaluated States: 23535, Time: 42.273) Frontier Size: 34
+f(n) = 823.0 (Expanded Nodes: 23528, Evaluated States: 23576, Time: 42.35) Frontier Size: 34
+f(n) = 824.0 (Expanded Nodes: 23563, Evaluated States: 23611, Time: 42.418) Frontier Size: 34
+f(n) = 825.0 (Expanded Nodes: 23603, Evaluated States: 23654, Time: 42.505) Frontier Size: 37
+f(n) = 826.0 (Expanded Nodes: 23641, Evaluated States: 23692, Time: 42.585) Frontier Size: 37
+f(n) = 827.0 (Expanded Nodes: 23682, Evaluated States: 23734, Time: 42.655) Frontier Size: 38
+f(n) = 828.0 (Expanded Nodes: 23722, Evaluated States: 23773, Time: 42.722) Frontier Size: 37
+f(n) = 829.0 (Expanded Nodes: 23760, Evaluated States: 23811, Time: 42.786) Frontier Size: 37
+f(n) = 830.0 (Expanded Nodes: 23798, Evaluated States: 23849, Time: 42.853) Frontier Size: 37
+f(n) = 831.0 (Expanded Nodes: 23837, Evaluated States: 23887, Time: 42.918) Frontier Size: 36
+f(n) = 832.0 (Expanded Nodes: 23878, Evaluated States: 23930, Time: 42.994) Frontier Size: 38
+f(n) = 833.0 (Expanded Nodes: 23918, Evaluated States: 23969, Time: 43.063) Frontier Size: 37
+f(n) = 834.0 (Expanded Nodes: 23956, Evaluated States: 24007, Time: 43.13) Frontier Size: 37
+f(n) = 835.0 (Expanded Nodes: 23997, Evaluated States: 24049, Time: 43.205) Frontier Size: 38
+f(n) = 836.0 (Expanded Nodes: 24039, Evaluated States: 24090, Time: 43.283) Frontier Size: 37
+f(n) = 837.0 (Expanded Nodes: 24077, Evaluated States: 24128, Time: 43.351) Frontier Size: 37
+f(n) = 838.0 (Expanded Nodes: 24118, Evaluated States: 24168, Time: 43.425) Frontier Size: 36
+f(n) = 839.0 (Expanded Nodes: 24156, Evaluated States: 24205, Time: 43.494) Frontier Size: 35
+f(n) = 840.0 (Expanded Nodes: 24201, Evaluated States: 24253, Time: 43.575) Frontier Size: 38
+f(n) = 841.0 (Expanded Nodes: 24243, Evaluated States: 24296, Time: 43.647) Frontier Size: 39
+f(n) = 842.0 (Expanded Nodes: 24285, Evaluated States: 24336, Time: 43.713) Frontier Size: 37
+f(n) = 843.0 (Expanded Nodes: 24324, Evaluated States: 24374, Time: 43.778) Frontier Size: 36
+f(n) = 844.0 (Expanded Nodes: 24364, Evaluated States: 24413, Time: 43.85) Frontier Size: 35
+f(n) = 845.0 (Expanded Nodes: 24408, Evaluated States: 24461, Time: 43.937) Frontier Size: 39
+f(n) = 846.0 (Expanded Nodes: 24452, Evaluated States: 24505, Time: 44.019) Frontier Size: 39
+f(n) = 847.0 (Expanded Nodes: 24496, Evaluated States: 24549, Time: 44.102) Frontier Size: 39
+f(n) = 848.0 (Expanded Nodes: 24538, Evaluated States: 24591, Time: 44.195) Frontier Size: 39
+f(n) = 849.0 (Expanded Nodes: 24579, Evaluated States: 24631, Time: 44.273) Frontier Size: 38
+f(n) = 850.0 (Expanded Nodes: 24619, Evaluated States: 24670, Time: 44.352) Frontier Size: 37
+f(n) = 851.0 (Expanded Nodes: 24665, Evaluated States: 24718, Time: 44.455) Frontier Size: 39
+f(n) = 852.0 (Expanded Nodes: 24705, Evaluated States: 24758, Time: 44.543) Frontier Size: 39
+f(n) = 853.0 (Expanded Nodes: 24747, Evaluated States: 24800, Time: 44.627) Frontier Size: 39
+f(n) = 854.0 (Expanded Nodes: 24791, Evaluated States: 24844, Time: 44.703) Frontier Size: 39
+f(n) = 855.0 (Expanded Nodes: 24833, Evaluated States: 24884, Time: 44.77) Frontier Size: 37
+f(n) = 856.0 (Expanded Nodes: 24871, Evaluated States: 24922, Time: 44.841) Frontier Size: 37
+f(n) = 857.0 (Expanded Nodes: 24914, Evaluated States: 24966, Time: 44.921) Frontier Size: 38
+f(n) = 858.0 (Expanded Nodes: 24956, Evaluated States: 25009, Time: 44.995) Frontier Size: 39
+f(n) = 859.0 (Expanded Nodes: 24996, Evaluated States: 25049, Time: 45.068) Frontier Size: 39
+f(n) = 860.0 (Expanded Nodes: 25039, Evaluated States: 25089, Time: 45.14) Frontier Size: 36
+f(n) = 861.0 (Expanded Nodes: 25078, Evaluated States: 25126, Time: 45.206) Frontier Size: 34
+f(n) = 862.0 (Expanded Nodes: 25113, Evaluated States: 25161, Time: 45.273) Frontier Size: 34
+f(n) = 863.0 (Expanded Nodes: 25148, Evaluated States: 25196, Time: 45.338) Frontier Size: 34
+f(n) = 864.0 (Expanded Nodes: 25183, Evaluated States: 25231, Time: 45.407) Frontier Size: 34
+f(n) = 865.0 (Expanded Nodes: 25226, Evaluated States: 25276, Time: 45.49) Frontier Size: 36
+f(n) = 866.0 (Expanded Nodes: 25263, Evaluated States: 25313, Time: 45.558) Frontier Size: 36
+f(n) = 867.0 (Expanded Nodes: 25304, Evaluated States: 25356, Time: 45.63) Frontier Size: 38
+f(n) = 868.0 (Expanded Nodes: 25348, Evaluated States: 25399, Time: 45.701) Frontier Size: 37
+f(n) = 869.0 (Expanded Nodes: 25390, Evaluated States: 25441, Time: 45.77) Frontier Size: 37
+f(n) = 870.0 (Expanded Nodes: 25428, Evaluated States: 25479, Time: 45.833) Frontier Size: 37
+f(n) = 871.0 (Expanded Nodes: 25469, Evaluated States: 25521, Time: 45.907) Frontier Size: 38
+f(n) = 872.0 (Expanded Nodes: 25510, Evaluated States: 25562, Time: 45.981) Frontier Size: 38
+f(n) = 873.0 (Expanded Nodes: 25549, Evaluated States: 25601, Time: 46.05) Frontier Size: 38
+f(n) = 874.0 (Expanded Nodes: 25591, Evaluated States: 25644, Time: 46.124) Frontier Size: 39
+f(n) = 875.0 (Expanded Nodes: 25635, Evaluated States: 25688, Time: 46.2) Frontier Size: 39
+f(n) = 876.0 (Expanded Nodes: 25676, Evaluated States: 25728, Time: 46.275) Frontier Size: 38
+f(n) = 877.0 (Expanded Nodes: 25716, Evaluated States: 25767, Time: 46.35) Frontier Size: 37
+f(n) = 878.0 (Expanded Nodes: 25754, Evaluated States: 25805, Time: 46.421) Frontier Size: 37
+f(n) = 879.0 (Expanded Nodes: 25795, Evaluated States: 25847, Time: 46.494) Frontier Size: 38
+f(n) = 880.0 (Expanded Nodes: 25838, Evaluated States: 25892, Time: 46.571) Frontier Size: 40
+f(n) = 881.0 (Expanded Nodes: 25879, Evaluated States: 25933, Time: 46.639) Frontier Size: 40
+f(n) = 882.0 (Expanded Nodes: 25923, Evaluated States: 25976, Time: 46.712) Frontier Size: 39
+f(n) = 883.0 (Expanded Nodes: 25963, Evaluated States: 26016, Time: 46.785) Frontier Size: 39
+f(n) = 884.0 (Expanded Nodes: 26004, Evaluated States: 26056, Time: 46.855) Frontier Size: 38
+f(n) = 885.0 (Expanded Nodes: 26059, Evaluated States: 26117, Time: 46.969) Frontier Size: 44
+f(n) = 886.0 (Expanded Nodes: 26109, Evaluated States: 26168, Time: 47.065) Frontier Size: 45
+f(n) = 887.0 (Expanded Nodes: 26162, Evaluated States: 26224, Time: 47.171) Frontier Size: 48
+f(n) = 888.0 (Expanded Nodes: 26218, Evaluated States: 26281, Time: 47.284) Frontier Size: 49
+f(n) = 889.0 (Expanded Nodes: 26268, Evaluated States: 26331, Time: 47.38) Frontier Size: 49
+f(n) = 890.0 (Expanded Nodes: 26321, Evaluated States: 26385, Time: 47.485) Frontier Size: 50
+f(n) = 891.0 (Expanded Nodes: 26375, Evaluated States: 26438, Time: 47.582) Frontier Size: 49
+f(n) = 892.0 (Expanded Nodes: 26425, Evaluated States: 26488, Time: 47.665) Frontier Size: 49
+f(n) = 893.0 (Expanded Nodes: 26482, Evaluated States: 26544, Time: 47.755) Frontier Size: 48
+f(n) = 894.0 (Expanded Nodes: 26532, Evaluated States: 26593, Time: 47.84) Frontier Size: 47
+f(n) = 895.0 (Expanded Nodes: 26592, Evaluated States: 26657, Time: 47.952) Frontier Size: 51
+f(n) = 896.0 (Expanded Nodes: 26649, Evaluated States: 26715, Time: 48.052) Frontier Size: 52
+f(n) = 897.0 (Expanded Nodes: 26705, Evaluated States: 26768, Time: 48.147) Frontier Size: 49
+f(n) = 898.0 (Expanded Nodes: 26761, Evaluated States: 26826, Time: 48.251) Frontier Size: 51
+f(n) = 899.0 (Expanded Nodes: 26813, Evaluated States: 26878, Time: 48.345) Frontier Size: 51
+f(n) = 900.0 (Expanded Nodes: 26867, Evaluated States: 26932, Time: 48.441) Frontier Size: 51
+f(n) = 901.0 (Expanded Nodes: 26926, Evaluated States: 26990, Time: 48.541) Frontier Size: 50
+f(n) = 902.0 (Expanded Nodes: 26981, Evaluated States: 27045, Time: 48.626) Frontier Size: 50
+f(n) = 903.0 (Expanded Nodes: 27035, Evaluated States: 27098, Time: 48.71) Frontier Size: 49
+f(n) = 904.0 (Expanded Nodes: 27086, Evaluated States: 27148, Time: 48.791) Frontier Size: 48
+f(n) = 905.0 (Expanded Nodes: 27140, Evaluated States: 27199, Time: 48.878) Frontier Size: 45
+f(n) = 906.0 (Expanded Nodes: 27194, Evaluated States: 27253, Time: 48.971) Frontier Size: 45
+f(n) = 907.0 (Expanded Nodes: 27245, Evaluated States: 27303, Time: 49.059) Frontier Size: 44
+f(n) = 908.0 (Expanded Nodes: 27300, Evaluated States: 27360, Time: 49.159) Frontier Size: 46
+f(n) = 909.0 (Expanded Nodes: 27354, Evaluated States: 27417, Time: 49.262) Frontier Size: 49
+f(n) = 910.0 (Expanded Nodes: 27413, Evaluated States: 27477, Time: 49.368) Frontier Size: 50
+f(n) = 911.0 (Expanded Nodes: 27468, Evaluated States: 27532, Time: 49.463) Frontier Size: 50
+f(n) = 912.0 (Expanded Nodes: 27525, Evaluated States: 27591, Time: 49.564) Frontier Size: 52
+f(n) = 913.0 (Expanded Nodes: 27580, Evaluated States: 27644, Time: 49.663) Frontier Size: 50
+f(n) = 914.0 (Expanded Nodes: 27637, Evaluated States: 27703, Time: 49.774) Frontier Size: 52
+f(n) = 915.0 (Expanded Nodes: 27691, Evaluated States: 27756, Time: 49.873) Frontier Size: 51
+f(n) = 916.0 (Expanded Nodes: 27748, Evaluated States: 27810, Time: 49.971) Frontier Size: 48
+-------------Time: 50s ; Expanded Nodes: 27764 (Avg-Speed 555.0 n/s); Evaluated States: 27828
+f(n) = 917.0 (Expanded Nodes: 27801, Evaluated States: 27863, Time: 50.071) Frontier Size: 48
+f(n) = 918.0 (Expanded Nodes: 27850, Evaluated States: 27912, Time: 50.167) Frontier Size: 48
+f(n) = 919.0 (Expanded Nodes: 27903, Evaluated States: 27965, Time: 50.278) Frontier Size: 48
+f(n) = 920.0 (Expanded Nodes: 27956, Evaluated States: 28020, Time: 50.387) Frontier Size: 50
+f(n) = 921.0 (Expanded Nodes: 28014, Evaluated States: 28081, Time: 50.506) Frontier Size: 53
+f(n) = 922.0 (Expanded Nodes: 28072, Evaluated States: 28139, Time: 50.613) Frontier Size: 53
+f(n) = 923.0 (Expanded Nodes: 28128, Evaluated States: 28193, Time: 50.732) Frontier Size: 51
+f(n) = 924.0 (Expanded Nodes: 28183, Evaluated States: 28249, Time: 50.839) Frontier Size: 52
+f(n) = 925.0 (Expanded Nodes: 28250, Evaluated States: 28318, Time: 50.967) Frontier Size: 54
+f(n) = 926.0 (Expanded Nodes: 28309, Evaluated States: 28377, Time: 51.073) Frontier Size: 54
+f(n) = 927.0 (Expanded Nodes: 28364, Evaluated States: 28432, Time: 51.176) Frontier Size: 54
+f(n) = 928.0 (Expanded Nodes: 28421, Evaluated States: 28487, Time: 51.277) Frontier Size: 52
+f(n) = 929.0 (Expanded Nodes: 28488, Evaluated States: 28554, Time: 51.398) Frontier Size: 52
+f(n) = 930.0 (Expanded Nodes: 28547, Evaluated States: 28615, Time: 51.506) Frontier Size: 54
+f(n) = 931.0 (Expanded Nodes: 28605, Evaluated States: 28672, Time: 51.603) Frontier Size: 53
+f(n) = 932.0 (Expanded Nodes: 28662, Evaluated States: 28728, Time: 51.711) Frontier Size: 52
+f(n) = 933.0 (Expanded Nodes: 28722, Evaluated States: 28789, Time: 51.816) Frontier Size: 53
+f(n) = 934.0 (Expanded Nodes: 28787, Evaluated States: 28855, Time: 51.934) Frontier Size: 54
+f(n) = 935.0 (Expanded Nodes: 28843, Evaluated States: 28910, Time: 52.031) Frontier Size: 53
+f(n) = 936.0 (Expanded Nodes: 28909, Evaluated States: 28972, Time: 52.147) Frontier Size: 49
+f(n) = 937.0 (Expanded Nodes: 28968, Evaluated States: 29032, Time: 52.254) Frontier Size: 50
+f(n) = 938.0 (Expanded Nodes: 29022, Evaluated States: 29083, Time: 52.347) Frontier Size: 47
+f(n) = 939.0 (Expanded Nodes: 29080, Evaluated States: 29141, Time: 52.447) Frontier Size: 47
+f(n) = 940.0 (Expanded Nodes: 29135, Evaluated States: 29197, Time: 52.543) Frontier Size: 48
+f(n) = 941.0 (Expanded Nodes: 29193, Evaluated States: 29256, Time: 52.636) Frontier Size: 49
+f(n) = 942.0 (Expanded Nodes: 29250, Evaluated States: 29314, Time: 52.726) Frontier Size: 50
+f(n) = 943.0 (Expanded Nodes: 29307, Evaluated States: 29371, Time: 52.82) Frontier Size: 50
+f(n) = 944.0 (Expanded Nodes: 29363, Evaluated States: 29426, Time: 52.909) Frontier Size: 49
+f(n) = 945.0 (Expanded Nodes: 29424, Evaluated States: 29488, Time: 53.01) Frontier Size: 50
+f(n) = 946.0 (Expanded Nodes: 29482, Evaluated States: 29549, Time: 53.115) Frontier Size: 53
+f(n) = 947.0 (Expanded Nodes: 29548, Evaluated States: 29617, Time: 53.231) Frontier Size: 55
+f(n) = 948.0 (Expanded Nodes: 29617, Evaluated States: 29689, Time: 53.361) Frontier Size: 58
+f(n) = 949.0 (Expanded Nodes: 29686, Evaluated States: 29758, Time: 53.486) Frontier Size: 58
+f(n) = 950.0 (Expanded Nodes: 29758, Evaluated States: 29831, Time: 53.612) Frontier Size: 59
+f(n) = 951.0 (Expanded Nodes: 29833, Evaluated States: 29905, Time: 53.735) Frontier Size: 58
+f(n) = 952.0 (Expanded Nodes: 29894, Evaluated States: 29964, Time: 53.837) Frontier Size: 56
+f(n) = 953.0 (Expanded Nodes: 29961, Evaluated States: 30027, Time: 53.953) Frontier Size: 52
+f(n) = 954.0 (Expanded Nodes: 30018, Evaluated States: 30086, Time: 54.074) Frontier Size: 54
+f(n) = 955.0 (Expanded Nodes: 30076, Evaluated States: 30145, Time: 54.249) Frontier Size: 55
+f(n) = 956.0 (Expanded Nodes: 30139, Evaluated States: 30205, Time: 54.444) Frontier Size: 52
+f(n) = 957.0 (Expanded Nodes: 30195, Evaluated States: 30262, Time: 54.609) Frontier Size: 53
+f(n) = 958.0 (Expanded Nodes: 30254, Evaluated States: 30322, Time: 54.761) Frontier Size: 54
+f(n) = 959.0 (Expanded Nodes: 30311, Evaluated States: 30379, Time: 54.893) Frontier Size: 54
+f(n) = 960.0 (Expanded Nodes: 30379, Evaluated States: 30446, Time: 55.039) Frontier Size: 53
+f(n) = 961.0 (Expanded Nodes: 30442, Evaluated States: 30508, Time: 55.168) Frontier Size: 52
+f(n) = 962.0 (Expanded Nodes: 30502, Evaluated States: 30569, Time: 55.3) Frontier Size: 53
+f(n) = 963.0 (Expanded Nodes: 30564, Evaluated States: 30633, Time: 55.427) Frontier Size: 55
+f(n) = 964.0 (Expanded Nodes: 30634, Evaluated States: 30703, Time: 55.561) Frontier Size: 55
+f(n) = 965.0 (Expanded Nodes: 30703, Evaluated States: 30771, Time: 55.672) Frontier Size: 54
+f(n) = 966.0 (Expanded Nodes: 30759, Evaluated States: 30826, Time: 55.762) Frontier Size: 53
+f(n) = 967.0 (Expanded Nodes: 30824, Evaluated States: 30890, Time: 55.876) Frontier Size: 52
+f(n) = 968.0 (Expanded Nodes: 30880, Evaluated States: 30945, Time: 55.974) Frontier Size: 51
+f(n) = 969.0 (Expanded Nodes: 30938, Evaluated States: 31001, Time: 56.07) Frontier Size: 49
+f(n) = 970.0 (Expanded Nodes: 30994, Evaluated States: 31055, Time: 56.165) Frontier Size: 47
+f(n) = 971.0 (Expanded Nodes: 31049, Evaluated States: 31109, Time: 56.277) Frontier Size: 46
+f(n) = 972.0 (Expanded Nodes: 31105, Evaluated States: 31166, Time: 56.391) Frontier Size: 47
+f(n) = 973.0 (Expanded Nodes: 31153, Evaluated States: 31214, Time: 56.486) Frontier Size: 47
+f(n) = 974.0 (Expanded Nodes: 31208, Evaluated States: 31272, Time: 56.584) Frontier Size: 50
+f(n) = 975.0 (Expanded Nodes: 31265, Evaluated States: 31327, Time: 56.673) Frontier Size: 48
+f(n) = 976.0 (Expanded Nodes: 31319, Evaluated States: 31380, Time: 56.756) Frontier Size: 47
+Extracting plan with execution delta: 1.0
+Problem Solved
+
+Found Plan:
+0: (drive-from-street c1 st2158186512_via_del_triumvirato st10237930870_via_del_triumvirato)
+0: -----waiting---- [1.0]
+1.0: (drive-through-street c1 st10237930870_via_del_triumvirato st12565591332_via_agucchi)
+1.0: -----waiting---- [76.0]
+76.0: (drive-through-street c1 st12565591332_via_agucchi st251886393_via_agucchi)
+76.0: -----waiting---- [78.0]
+78.0: (drive-through-street c1 st251886393_via_agucchi st296317417_via_agucchi)
+78.0: -----waiting---- [119.0]
+119.0: (drive-through-street c1 st296317417_via_agucchi st296317535_via_agucchi)
+119.0: -----waiting---- [186.0]
+186.0: (drive-through-street c1 st296317535_via_agucchi st1629872196_via_agucchi)
+186.0: -----waiting---- [190.0]
+190.0: (drive-through-street c1 st1629872196_via_agucchi st1629872166_via_agucchi)
+190.0: -----waiting---- [193.0]
+193.0: (drive-through-street c1 st1629872166_via_agucchi st10199028396_via_agucchi)
+193.0: -----waiting---- [203.0]
+203.0: (drive-through-street c1 st10199028396_via_agucchi st296318370_via_agucchi)
+203.0: -----waiting---- [206.0]
+206.0: (drive-through-street c1 st296318370_via_agucchi st296318350_via_agucchi)
+206.0: -----waiting---- [246.0]
+246.0: (drive-through-street c1 st296318350_via_agucchi st1629872035_rotonda_crocerossine)
+246.0: -----waiting---- [249.0]
+249.0: (drive-through-street c1 st1629872035_rotonda_crocerossine st1629872032_rotonda_crocerossine)
+249.0: -----waiting---- [251.0]
+251.0: (drive-through-street c1 st1629872032_rotonda_crocerossine st1629872022_via_dalla_volta)
+251.0: -----waiting---- [254.0]
+254.0: (drive-through-street c1 st1629872022_via_dalla_volta st296316253_via_dalla_volta)
+254.0: -----waiting---- [265.0]
+265.0: (drive-through-street c1 st296316253_via_dalla_volta st1630231837_via_dalla_volta)
+265.0: -----waiting---- [267.0]
+267.0: (drive-through-street c1 st1630231837_via_dalla_volta st1630231863_via_dalla_volta)
+267.0: -----waiting---- [269.0]
+269.0: (drive-through-street c1 st1630231863_via_dalla_volta st296316122_via_dalla_volta)
+269.0: -----waiting---- [271.0]
+271.0: (drive-through-street c1 st296316122_via_dalla_volta st1629871936_via_dalla_volta)
+271.0: -----waiting---- [307.0]
+307.0: (drive-through-street c1 st1629871936_via_dalla_volta st1629927331_rotonda_35_reggimento_fanteria)
+307.0: -----waiting---- [310.0]
+310.0: (drive-through-street c1 st1629927331_rotonda_35_reggimento_fanteria st294266617_rotonda_35_reggimento_fanteria)
+310.0: -----waiting---- [314.0]
+314.0: (drive-through-street c1 st294266617_rotonda_35_reggimento_fanteria st996218743_rotonda_tommasina_guidi)
+314.0: -----waiting---- [336.0]
+336.0: (drive-through-street c1 st996218743_rotonda_tommasina_guidi st996218750_rotonda_tommasina_guidi)
+336.0: -----waiting---- [338.0]
+338.0: (drive-through-street c1 st996218750_rotonda_tommasina_guidi st996218669_via_alberto_manzi)
+338.0: -----waiting---- [341.0]
+341.0: (drive-through-street c1 st996218669_via_alberto_manzi st1629927338_via_alberto_manzi)
+341.0: -----waiting---- [372.0]
+372.0: (drive-through-street c1 st1629927338_via_alberto_manzi st13274792316_via_alberto_manzi)
+372.0: -----waiting---- [378.0]
+378.0: (drive-through-street c1 st13274792316_via_alberto_manzi st1629927349_via_alberto_manzi)
+378.0: -----waiting---- [380.0]
+380.0: (drive-through-street c1 st1629927349_via_alberto_manzi st530945182_rotonda_pietro_bubani)
+380.0: -----waiting---- [383.0]
+383.0: (drive-through-street c1 st530945182_rotonda_pietro_bubani st1629927340_rotonda_pietro_bubani)
+383.0: -----waiting---- [384.0]
+384.0: (drive-through-street c1 st1629927340_rotonda_pietro_bubani st252166519_rotonda_pietro_bubani)
+384.0: -----waiting---- [386.0]
+386.0: (drive-through-street c1 st252166519_rotonda_pietro_bubani st252166520_rotonda_pietro_bubani)
+386.0: -----waiting---- [389.0]
+389.0: (drive-through-street c1 st252166520_rotonda_pietro_bubani st252166541_rotonda_maria_adele_crocioni_m)
+389.0: -----waiting---- [421.0]
+421.0: (drive-through-street c1 st252166541_rotonda_maria_adele_crocioni_m st252166542_rotonda_maria_adele_crocioni_m)
+421.0: -----waiting---- [423.0]
+423.0: (drive-through-street c1 st252166542_rotonda_maria_adele_crocioni_m st253003525_rotonda_bittisia_gozzadini)
+423.0: -----waiting---- [466.0]
+466.0: (drive-through-street c1 st253003525_rotonda_bittisia_gozzadini st253003524_rotonda_bittisia_gozzadini)
+466.0: -----waiting---- [467.0]
+467.0: (drive-through-street c1 st253003524_rotonda_bittisia_gozzadini st4560634719_sottopasso_gobetti)
+467.0: -----waiting---- [477.0]
+477.0: (drive-through-street c1 st4560634719_sottopasso_gobetti st2445612817_sottopasso_gobetti)
+477.0: -----waiting---- [518.0]
+518.0: (drive-through-street c1 st2445612817_sottopasso_gobetti st2445612820_rotonda_alex_langer)
+518.0: -----waiting---- [523.0]
+523.0: (drive-through-street c1 st2445612820_rotonda_alex_langer st2443134444_rotonda_alex_langer)
+523.0: -----waiting---- [526.0]
+526.0: (drive-through-street c1 st2443134444_rotonda_alex_langer st250762233_via_aristotile_fioravanti)
+526.0: -----waiting---- [540.0]
+540.0: (drive-through-street c1 st250762233_via_aristotile_fioravanti st445349192_via_nicolo_dall_arca)
+540.0: -----waiting---- [560.0]
+560.0: (drive-through-street c1 st445349192_via_nicolo_dall_arca st250761772_piazza_dell_unita)
+560.0: -----waiting---- [602.0]
+602.0: (drive-through-street c1 st250761772_piazza_dell_unita st13267497497_piazza_dell_unita)
+602.0: -----waiting---- [603.0]
+603.0: (drive-through-street c1 st13267497497_piazza_dell_unita st13267472980_piazza_dell_unita)
+603.0: -----waiting---- [604.0]
+604.0: (drive-through-street c1 st13267472980_piazza_dell_unita st250761932_piazza_dell_unita)
+604.0: -----waiting---- [613.0]
+613.0: (drive-through-street c1 st250761932_piazza_dell_unita st250761934_via_donato_creti)
+613.0: -----waiting---- [635.0]
+635.0: (drive-through-street c1 st250761934_via_donato_creti st250761941_via_donato_creti)
+635.0: -----waiting---- [700.0]
+700.0: (drive-through-street c1 st250761941_via_donato_creti st12983112765_via_stalingrado)
+700.0: -----waiting---- [708.0]
+708.0: (drive-through-street c1 st12983112765_via_stalingrado st258078282_viale_aldo_moro)
+708.0: -----waiting---- [718.0]
+718.0: (drive-through-street c1 st258078282_viale_aldo_moro st8812354792_viale_aldo_moro)
+718.0: -----waiting---- [721.0]
+721.0: (drive-through-street c1 st8812354792_viale_aldo_moro st513924550_rotonda_leone_pancaldi)
+721.0: -----waiting---- [773.0]
+773.0: (drive-through-street c1 st513924550_rotonda_leone_pancaldi st1637028783_rotonda_leone_pancaldi)
+773.0: -----waiting---- [776.0]
+776.0: (drive-through-street c1 st1637028783_rotonda_leone_pancaldi st12099630093_via_michelino)
+776.0: -----waiting---- [815.0]
+815.0: (drive-through-street c1 st12099630093_via_michelino st272882229_via_michelino)
+815.0: -----waiting---- [816.0]
+816.0: (drive-through-street c1 st272882229_via_michelino st601643037_viale_europa)
+816.0: -----waiting---- [843.0]
+843.0: (drive-through-street c1 st601643037_viale_europa st427558719_viale_europa)
+843.0: -----waiting---- [864.0]
+864.0: (drive-through-street c1 st427558719_viale_europa st496977632_via_cadriano)
+864.0: -----waiting---- [919.0]
+919.0: (drive-through-street c1 st496977632_via_cadriano st2146487795_via_cadriano)
+919.0: -----waiting---- [976.0]
+976.0: (stop-at-destination c1 st2146487795_via_cadriano)
+
+Plan-Length:1034
+Elapsed Time: 976.0
+Metric (Search):976.0
+Planning Time (msec): 66537
+Heuristic Time (msec): 47514
+Search Time (msec): 56804
+Expanded Nodes:31348
+States Evaluated:31410
+Fixed constraint violations during search (zero-crossing):0
+Number of Dead-Ends detected:14
+Number of Duplicates detected:7457

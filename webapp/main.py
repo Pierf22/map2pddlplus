@@ -104,9 +104,10 @@ async def get_run_pddl(run_id: str, file_type: str):
 async def generate(request: Request):
     body = await request.json()
     bbox = body.get("bbox")
+    simplify_delta = int(body.get("simplify_delta", 0))
     job_id = str(uuid.uuid4())[:8]
     jobs[job_id] = {"logs": [], "done": False, "error": False, "run_id": None}
-    asyncio.create_task(run_pipeline(job_id, bbox))
+    asyncio.create_task(run_pipeline(job_id, bbox, simplify_delta))
     return JSONResponse({"job_id": job_id})
 
 
@@ -160,7 +161,7 @@ async def _run_proc(job_id: str, cmd: list[str]) -> None:
         raise RuntimeError(f"Process exited {proc.returncode}: {cmd[0]}")
 
 
-async def run_pipeline(job_id: str, bbox: dict) -> None:
+async def run_pipeline(job_id: str, bbox: dict, simplify_delta: int = 0) -> None:
     run_id = datetime.now().strftime("%Y%m%d_%H%M%S")
     run_dir = RUNS_DIR / run_id
     run_dir.mkdir(parents=True, exist_ok=True)
@@ -169,12 +170,15 @@ async def run_pipeline(job_id: str, bbox: dict) -> None:
         bbox_str = f"{bbox['south']},{bbox['west']},{bbox['north']},{bbox['east']}"
 
         await _log(job_id, "=== Step 1/2: Download OSM e generazione SUMO XML ===")
-        await _run_proc(job_id, [
+        cmd1 = [
             PIPELINE_PYTHON, "-u",
             str(SCRIPTS_DIR / "01_osm_to_sumo" / "generate_map.py"),
             "--bbox", bbox_str,
             "--output-dir", str(run_dir),
-        ])
+        ]
+        if simplify_delta > 0:
+            cmd1 += ["--simplify-delta", str(simplify_delta)]
+        await _run_proc(job_id, cmd1)
 
         await _log(job_id, "")
         await _log(job_id, "=== Step 2/2: Generazione PDDL problem ===")
