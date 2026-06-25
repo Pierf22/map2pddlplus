@@ -14,6 +14,7 @@ Uso:
 import sys, json, math, re, time, webbrowser
 from collections import defaultdict
 from pathlib import Path
+from folium.plugins import HeatMap
 
 ROOT       = Path(__file__).parent.parent.parent
 VENV_SITE  = "/home/pierfo/Documents/AutomatedPlanning/osmx/.venv/lib64/python3.14/site-packages"
@@ -360,12 +361,23 @@ def build_map_1(G, base_steps, km_base: float, time_base: float) -> folium.Map:
     info = (
         '<div style="position:fixed;top:10px;right:10px;z-index:9999;background:white;'
         'padding:12px 16px;border-radius:8px;border:2px solid #2980b9;font-size:12px;'
-        'min-width:240px;line-height:1.9">'
-        '<b style="color:#2980b9">&#128663; Map 1 — Percorso base</b><br>'
+        'min-width:280px;line-height:1.8">'
+        '<b style="color:#2980b9">&#128663; Map 1 — Percorso base (S1)</b><br>'
         '<span style="color:#888;font-size:11px">Velocità OSM originali — nessuna congestione</span>'
         '<hr style="margin:4px 0">'
         f'<b>Distanza:</b> {km_base:.1f} km<br>'
         f'<b>Tempo:</b> {fmt_time(time_base)}'
+        '<hr style="margin:4px 0">'
+        '<b style="color:#2980b9">Perché questo percorso?</b><br>'
+        '<span style="font-size:11px">'
+        'Da <b>Piazza Malpighi</b> (ovest) a <b>Rotonda Spada</b> (nord-est).<br>'
+        'La rotta naturale attraversa il corridoio universitario:<br>'
+        '&nbsp;• Via Irnerio → Università (w=8)<br>'
+        '&nbsp;• Zona scuole e uffici (w=7, w=8)<br>'
+        'In S1 (08:00) questi POI generano un flusso<br>'
+        '<b>centripeto</b> intenso che satura le corsie inbound.<br>'
+        'PDDL+ trova il bypass ottimale in Map 3.'
+        '</span>'
         '</div>'
     )
     m.get_root().html.add_child(folium.Element(info))
@@ -464,6 +476,62 @@ def build_map_3(G, s1_steps, active_pois, km_s1: float,
     m.get_root().html.add_child(folium.Element(legend))
     return m
 
+def build_map_heatmap(G) -> folium.Map:
+    """Map 4: heatmap della congestione — intensità = saturazione BPR (vol/cap)."""
+    m = folium.Map(location=[LAT0, LON0], zoom_start=13, tiles="CartoDB dark_matter")
+
+    heat_data = []
+    for u, v, edata in G.edges(data=True):
+        sat = edata.get("_saturation", 0.0)
+        if sat < 0.05:
+            continue
+        n1, n2 = G.nodes[u], G.nodes[v]
+        lat = (float(n1["y"]) + float(n2["y"])) / 2
+        lon = (float(n1["x"]) + float(n2["x"])) / 2
+        # campiona più punti lungo l'arco per strade lunghe
+        heat_data.append([lat, lon, min(sat, 2.0)])
+        # punto intermedio aggiuntivo per archi lunghi
+        length = edata.get("length", 0)
+        if length > 150:
+            for frac in [0.25, 0.75]:
+                lat2 = float(n1["y"]) + frac * (float(n2["y"]) - float(n1["y"]))
+                lon2 = float(n1["x"]) + frac * (float(n2["x"]) - float(n1["x"]))
+                heat_data.append([lat2, lon2, min(sat, 2.0)])
+
+    HeatMap(
+        heat_data,
+        min_opacity=0.3,
+        max_val=1.5,
+        radius=18,
+        blur=22,
+        gradient={0.0: "blue", 0.4: "cyan", 0.6: "lime", 0.8: "yellow", 1.0: "red"},
+    ).add_to(m)
+
+    # Marker partenza/arrivo
+    folium.CircleMarker([START_LATLON[0], START_LATLON[1]], radius=8,
+        color="white", fill=True, fill_color="#2ecc71", fill_opacity=1.0,
+        tooltip="START — Piazza Malpighi").add_to(m)
+    folium.CircleMarker([GOAL_LATLON[0], GOAL_LATLON[1]], radius=8,
+        color="white", fill=True, fill_color="#e74c3c", fill_opacity=1.0,
+        tooltip="GOAL — Rotonda Spada").add_to(m)
+
+    info = (
+        '<div style="position:fixed;top:10px;right:10px;z-index:9999;background:#1a1a2e;'
+        'padding:12px 16px;border-radius:8px;border:2px solid #e74c3c;font-size:12px;'
+        'min-width:260px;line-height:1.9;color:#eee">'
+        '<b style="color:#e74c3c">&#128293; Map 4 — Traffic Heatmap (Scenario 1)</b><br>'
+        '<span style="color:#aaa;font-size:11px">Congestion intensity = BPR saturation (vol/cap)</span>'
+        '<hr style="margin:4px 0;border-color:#444">'
+        '<span style="color:#3498db">&#9608;</span> free-flow &nbsp;'
+        '<span style="color:#2ecc71">&#9608;</span> light &nbsp;'
+        '<span style="color:#f1c40f">&#9608;</span> heavy &nbsp;'
+        '<span style="color:#e74c3c">&#9608;</span> gridlock'
+        '</div>'
+    )
+    m.get_root().html.add_child(folium.Element(info))
+    return m
+
+
 # ── MAIN ──────────────────────────────────────────────────────────────────────
 
 def main() -> None:
@@ -553,7 +621,8 @@ def main() -> None:
         idx  = int(np.argmin(dlat*dlat + dlon*dlon))
         node_pois[node_ids[idx]].append((poi["weight"], poi["lat"], poi["lon"]))
 
-    # T(e) = Σ w_s(p) / (1+d)^α  ×  (1 + γ·cos θ)
+    # T(e) = Σ w_s(p) / (1+d)^α  ×  (1 + γ·toward)
+    # toward=1 se dist[v] < dist[u] (l'arco avvicina al POI sulla rete reale)
     traffic: dict[tuple, float] = {(u,v,k): 0.0 for u,v,k in G.edges(keys=True)}
     n_poi_nodes = len(node_pois)
     for i, (poi_node, poi_list) in enumerate(node_pois.items()):
@@ -563,16 +632,10 @@ def main() -> None:
         for u, v, k in G.edges(keys=True):
             d = min(dist.get(u, 1e18), dist.get(v, 1e18))
             if d >= 1e18: continue
-            ux, uy = float(G.nodes[u]['x']), float(G.nodes[u]['y'])
-            vx, vy = float(G.nodes[v]['x']), float(G.nodes[v]['y'])
-            d_vec  = np.array([vx - ux, vy - uy])
-            cx, cy = (ux + vx) / 2, (uy + vy) / 2
-            for w_poi, poi_lat, poi_lon in poi_list:
+            toward = 1 if dist.get(v, 1e18) < dist.get(u, 1e18) else 0
+            for w_poi, _, _ in poi_list:
                 gravity = w_poi / (1.0 + d) ** ALPHA
-                a_vec  = np.array([poi_lon - cx, poi_lat - cy])
-                norm_  = np.linalg.norm(d_vec) * np.linalg.norm(a_vec)
-                cos_t  = float(np.dot(d_vec, a_vec) / norm_) if norm_ > 0 else 0.0
-                traffic[(u, v, k)] += gravity * (1.0 + GAMMA * cos_t)
+                traffic[(u, v, k)] += gravity * (1.0 + GAMMA * toward)
 
     # volume(e) in veic/ora: scala il traffico relativo al flusso di punta stimato
     max_t = max(traffic.values()) or 1.0
@@ -605,8 +668,18 @@ def main() -> None:
 
     # ── 4b. Calcola tempo percorso BASE con BPR ───────────────────────────────
     base_osmids = plan_osmids(base_steps, G)
-    time_base_congested = route_bpr_time(G, base_osmids)
     km_base = route_km(G, base_osmids)
+    # Slowdown medio BPR sugli archi trovati, applicato al tempo ENHSP (evita gap osmid)
+    _bpr_ratios = []
+    for _u, _v in zip(base_osmids, base_osmids[1:]):
+        if G.has_edge(_u, _v):
+            _ed = G[_u][_v][min(G[_u][_v].keys())]
+            _t0 = float(_ed.get("length", 1) or 1) / max(float(_ed.get("_base_kph", 30) or 30) / 3.6, 0.1)
+            _bpr = _ed.get("bpr_time", _t0)
+            if _t0 > 0:
+                _bpr_ratios.append(_bpr / _t0)
+    _avg_slowdown = sum(_bpr_ratios) / len(_bpr_ratios) if _bpr_ratios else 1.0
+    time_base_congested = time_base * _avg_slowdown
     print(f"  Percorso base su rete congestionata: {fmt_time(time_base_congested)}")
     print(f"  Distanza percorso base: {km_base:.1f} km")
 
@@ -652,6 +725,11 @@ def main() -> None:
     m3.save(str(out3_html))
     print(f"  Map 3 (ottimale): {out3_html}  ({out3_html.stat().st_size//1024} KB)")
 
+    m4 = build_map_heatmap(G)
+    out4_html = SCENARIO_OUT / "map_4_heatmap.html"
+    m4.save(str(out4_html))
+    print(f"  Map 4 (heatmap):  {out4_html}  ({out4_html.stat().st_size//1024} KB)")
+
     # ── 7. Riepilogo ─────────────────────────────────────────────────────────
     print("\n[6/6] Riepilogo:")
     print(f"  ① Tempo senza traffico:          {fmt_time(time_base)}  ({km_base:.1f} km)")
@@ -660,7 +738,7 @@ def main() -> None:
     print(f"  ③ Ottimale CON traffico:         {fmt_time(time_optimal)}  ({km_s1:.1f} km)")
     print(f"  ✓ Risparmio ricalcolo (②-③):     {fmt_time(saving)}  (-{saving_pct:.0f}%)")
 
-    for html in [out1_html, out2_html, out3_html]:
+    for html in [out1_html, out2_html, out3_html, out4_html]:
         webbrowser.open(f"file://{html.resolve()}")
 
 
