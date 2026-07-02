@@ -1,0 +1,22 @@
+[
+  {
+    "poi_idx": 0,
+    "name": "(senza nome)",
+    "cat": "amenity:bicycle_parking",
+    "lat": 44.495222,
+    "lon": 11.339632,
+    "snap_pddl_id": "st386243830_via_giovanni_livraghi",
+    "snap_osmid": 386243830,
+    "snap_dist_m": 2.7
+  },
+  {
+    "poi_idx": 1,
+    "name": "Arcadia Arte",
+    "cat": "shop:antiques",
+    "lat": 44.494543,
+    "lon": 11.348193,
+    "snap_pddl_id": "st252171070_via_castel_tialto",
+    "snap_osmid": 252171070,
+    "snap_dist_m": 5.8
+  }
+]

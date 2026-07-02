@@ -1,0 +1,338 @@
+[
+  {
+    "osmid": 82550591,
+    "pddl_id": "st82550591_piazza_della_mercanzia",
+    "lat": 44.4942091,
+    "lon": 11.3464552
+  },
+  {
+    "osmid": 963078603,
+    "pddl_id": "st963078603_strada_maggiore",
+    "lat": 44.4937085,
+    "lon": 11.3477126
+  },
+  {
+    "osmid": 251152051,
+    "pddl_id": "st251152051_piazza_della_mercanzia",
+    "lat": 44.4937063,
+    "lon": 11.3464408
+  },
+  {
+    "osmid": 250762995,
+    "pddl_id": "st250762995_via_caprarie",
+    "lat": 44.4944107,
+    "lon": 11.345394
+  },
+  {
+    "osmid": 82550595,
+    "pddl_id": "st82550595_via_castiglione",
+    "lat": 44.4914668,
+    "lon": 11.3464661
+  },
+  {
+    "osmid": 330339131,
+    "pddl_id": "st330339131_via_castiglione",
+    "lat": 44.4909168,
+    "lon": 11.3465585
+  },
+  {
+    "osmid": 251845110,
+    "pddl_id": "st251845110_piazza_cavour",
+    "lat": 44.4913888,
+    "lon": 11.3441353
+  },
+  {
+    "osmid": 250735045,
+    "pddl_id": "st250735045_via_barberia",
+    "lat": 44.4913228,
+    "lon": 11.3401353
+  },
+  {
+    "osmid": 251894262,
+    "pddl_id": "st251894262_via_barberia",
+    "lat": 44.4913805,
+    "lon": 11.3398699
+  },
+  {
+    "osmid": 252169103,
+    "pddl_id": "st252169103_via_francesco_rizzoli",
+    "lat": 44.4951582,
+    "lon": 11.3410057
+  },
+  {
+    "osmid": 250763184,
+    "pddl_id": "st250763184_via_alessandro_manzoni",
+    "lat": 44.496612,
+    "lon": 11.3416351
+  },
+  {
+    "osmid": 13410468708,
+    "pddl_id": "st13410468708_via_nazario_sauro",
+    "lat": 44.4969623,
+    "lon": 11.3393725
+  },
+  {
+    "osmid": 346098382,
+    "pddl_id": "st346098382_via_alessandro_manzoni",
+    "lat": 44.4963232,
+    "lon": 11.3429933
+  },
+  {
+    "osmid": 280145669,
+    "pddl_id": "st280145669_piazza_del_francia",
+    "lat": 44.4921093,
+    "lon": 11.3463692
+  },
+  {
+    "osmid": 251845681,
+    "pddl_id": "st251845681_piazza_cavour",
+    "lat": 44.4913675,
+    "lon": 11.3436781
+  },
+  {
+    "osmid": 251845163,
+    "pddl_id": "st251845163_via_de_carbonesi",
+    "lat": 44.4912881,
+    "lon": 11.3417409
+  },
+  {
+    "osmid": 3750458323,
+    "pddl_id": "st3750458323_piazza_luigi_galvani",
+    "lat": 44.4913378,
+    "lon": 11.3429288
+  },
+  {
+    "osmid": 251845188,
+    "pddl_id": "st251845188_via_barberia",
+    "lat": 44.4915727,
+    "lon": 11.3390125
+  },
+  {
+    "osmid": 386231223,
+    "pddl_id": "st386231223_via_de_griffoni",
+    "lat": 44.4920018,
+    "lon": 11.3391766
+  },
+  {
+    "osmid": 251845699,
+    "pddl_id": "st251845699_piazza_cavour",
+    "lat": 44.4907114,
+    "lon": 11.3437188
+  },
+  {
+    "osmid": 251845700,
+    "pddl_id": "st251845700_piazza_cavour",
+    "lat": 44.4906725,
+    "lon": 11.3441132
+  },
+  {
+    "osmid": 6482185584,
+    "pddl_id": "st6482185584_piazza_de_calderini",
+    "lat": 44.4905623,
+    "lon": 11.3447415
+  },
+  {
+    "osmid": 251893174,
+    "pddl_id": "st251893174_via_monte_grappa",
+    "lat": 44.4958227,
+    "lon": 11.3391183
+  },
+  {
+    "osmid": 365177765,
+    "pddl_id": "st365177765_via_nazario_sauro",
+    "lat": 44.4954763,
+    "lon": 11.3390005
+  },
+  {
+    "osmid": 251893273,
+    "pddl_id": "st251893273_via_monte_grappa",
+    "lat": 44.4957424,
+    "lon": 11.3407557
+  },
+  {
+    "osmid": 251894317,
+    "pddl_id": "st251894317_via_collegio_di_spagna",
+    "lat": 44.4909034,
+    "lon": 11.3394117
+  },
+  {
+    "osmid": 252169518,
+    "pddl_id": "st252169518_via_dei_terribilia",
+    "lat": 44.494577,
+    "lon": 11.3408851
+  },
+  {
+    "osmid": 252169510,
+    "pddl_id": "st252169510_via_della_zecca",
+    "lat": 44.4952652,
+    "lon": 11.3403472
+  },
+  {
+    "osmid": 252169115,
+    "pddl_id": "st252169115_via_quattro_novembre",
+    "lat": 44.4940594,
+    "lon": 11.3396254
+  },
+  {
+    "osmid": 2414314164,
+    "pddl_id": "st2414314164_piazza_franklin_delano_roosvel",
+    "lat": 44.4940689,
+    "lon": 11.339906
+  },
+  {
+    "osmid": 1620754667,
+    "pddl_id": "st1620754667_piazza_franklin_delano_roosvel",
+    "lat": 44.4943442,
+    "lon": 11.3408317
+  },
+  {
+    "osmid": 252169548,
+    "pddl_id": "st252169548_via_dei_terribilia",
+    "lat": 44.4946759,
+    "lon": 11.3401528
+  },
+  {
+    "osmid": 386243740,
+    "pddl_id": "st386243740_via_della_zecca",
+    "lat": 44.4947381,
+    "lon": 11.3401734
+  },
+  {
+    "osmid": 252169550,
+    "pddl_id": "st252169550_via_de_fusari",
+    "lat": 44.4938179,
+    "lon": 11.3410234
+  },
+  {
+    "osmid": 10979230975,
+    "pddl_id": "st10979230975_piazza_galileo_galilei",
+    "lat": 44.4938226,
+    "lon": 11.3409896
+  },
+  {
+    "osmid": 252171070,
+    "pddl_id": "st252171070_via_castel_tialto",
+    "lat": 44.4944912,
+    "lon": 11.3481872
+  },
+  {
+    "osmid": 5840668762,
+    "pddl_id": "st5840668762_via_san_vitale",
+    "lat": 44.4944573,
+    "lon": 11.3470474
+  },
+  {
+    "osmid": 5860365070,
+    "pddl_id": "st5860365070_piazza_del_francia",
+    "lat": 44.4920782,
+    "lon": 11.3459664
+  },
+  {
+    "osmid": 251897133,
+    "pddl_id": "st251897133_via_castiglione",
+    "lat": 44.4905328,
+    "lon": 11.3466088
+  },
+  {
+    "osmid": 330339132,
+    "pddl_id": "st330339132_vicolo_monticelli",
+    "lat": 44.4907735,
+    "lon": 11.3475522
+  },
+  {
+    "osmid": 330339155,
+    "pddl_id": "st330339155_via_luigi_carlo_farini",
+    "lat": 44.4913048,
+    "lon": 11.3484947
+  },
+  {
+    "osmid": 330886438,
+    "pddl_id": "st330886438_via_de_griffoni",
+    "lat": 44.4927512,
+    "lon": 11.3391272
+  },
+  {
+    "osmid": 344258013,
+    "pddl_id": "st344258013_via_santa_margherita",
+    "lat": 44.492791,
+    "lon": 11.3392447
+  },
+  {
+    "osmid": 330886443,
+    "pddl_id": "st330886443_piazza_de_celestini",
+    "lat": 44.4925249,
+    "lon": 11.3412005
+  },
+  {
+    "osmid": 386234418,
+    "pddl_id": "st386234418_piazza_de_celestini",
+    "lat": 44.492217,
+    "lon": 11.3412077
+  },
+  {
+    "osmid": 386237323,
+    "pddl_id": "st386237323_piazza_galileo_galilei",
+    "lat": 44.493212,
+    "lon": 11.3393569
+  },
+  {
+    "osmid": 381473000,
+    "pddl_id": "st381473000_via_de_griffoni",
+    "lat": 44.4926776,
+    "lon": 11.3404396
+  },
+  {
+    "osmid": 386242568,
+    "pddl_id": "st386242568_via_degli_agresti",
+    "lat": 44.4934964,
+    "lon": 11.3394503
+  },
+  {
+    "osmid": 386243383,
+    "pddl_id": "st386243383_piazza_franklin_delano_roosvel",
+    "lat": 44.4939377,
+    "lon": 11.3407671
+  },
+  {
+    "osmid": 13152848855,
+    "pddl_id": "st13152848855_via_francesco_rismondo",
+    "lat": 44.494871,
+    "lon": 11.3395704
+  },
+  {
+    "osmid": 386243830,
+    "pddl_id": "st386243830_via_giovanni_livraghi",
+    "lat": 44.4952284,
+    "lon": 11.3396644
+  },
+  {
+    "osmid": 2414314168,
+    "pddl_id": "st2414314168_piazza_franklin_delano_roosvel",
+    "lat": 44.4944477,
+    "lon": 11.3400776
+  },
+  {
+    "osmid": 3332900256,
+    "pddl_id": "st3332900256_via_degli_agresti",
+    "lat": 44.4932938,
+    "lon": 11.3405929
+  },
+  {
+    "osmid": 3750461825,
+    "pddl_id": "st3750461825_piazza_luigi_galvani",
+    "lat": 44.4915714,
+    "lon": 11.3429353
+  },
+  {
+    "osmid": 6482186586,
+    "pddl_id": "st6482186586_piazza_de_calderini",
+    "lat": 44.4911208,
+    "lon": 11.3449229
+  },
+  {
+    "osmid": 13596739138,
+    "pddl_id": "st13596739138_via_giovanni_livraghi",
+    "lat": 44.494704,
+    "lon": 11.3394121
+  }
+]
