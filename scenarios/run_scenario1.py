@@ -2,21 +2,21 @@
 """
 Scenario 1 — Giorno Feriale, Ora di Punta (08:00-09:00)
 =========================================================
-Genera 3 mappe nella cartella scenario_1/:
+Genera 3 mappe nella cartella scenarios/:
 
   map_1_base.html          — percorso OTTIMALE senza traffico (velocità OSM)
   map_2_no_deviazione.html — STESSO percorso ma su rete congestionata (tempo reale)
   map_3_ottimale.html      — percorso RICALCOLATO considerando il traffico
 
 Uso:
-    python scenarios/scenario_1/run_scenario1.py
+    python scenarios/run_scenario1.py
 """
 import sys, json, math, re, time, webbrowser
 from collections import defaultdict
 from pathlib import Path
 from folium.plugins import HeatMap
 
-ROOT       = Path(__file__).parent.parent.parent
+ROOT       = Path(__file__).parent.parent
 VENV_SITE  = "/home/pierfo/Documents/AutomatedPlanning/osmx/.venv/lib64/python3.14/site-packages"
 
 sys.path.insert(0, VENV_SITE)
@@ -622,13 +622,16 @@ def main() -> None:
         node_pois[node_ids[idx]].append((poi["weight"], poi["lat"], poi["lon"]))
 
     # T(e) = Σ w_s(p) / (1+d)^α  ×  (1 + γ·toward)
-    # toward=1 se dist[v] < dist[u] (l'arco avvicina al POI sulla rete reale)
+    # toward=1 se δ(v→poi) < δ(u→poi): percorrere u→v avvicina al POI sulla rete reale.
+    # Si usa G_rev per ottenere δ(n→poi) con un Dijkstra da poi_node sul grafo invertito,
+    # invece di δ(poi→n) sul grafo diretto — corretto anche per strade a senso unico.
+    G_rev = G.reverse()
     traffic: dict[tuple, float] = {(u,v,k): 0.0 for u,v,k in G.edges(keys=True)}
     n_poi_nodes = len(node_pois)
     for i, (poi_node, poi_list) in enumerate(node_pois.items()):
         if i % 50 == 0: print(f"    Dijkstra {i}/{n_poi_nodes} …", flush=True)
         if poi_node not in G.nodes: continue
-        dist = dict(nx.shortest_path_length(G, source=poi_node, weight="length"))
+        dist = dict(nx.shortest_path_length(G_rev, source=poi_node, weight="length"))
         for u, v, k in G.edges(keys=True):
             d = min(dist.get(u, 1e18), dist.get(v, 1e18))
             if d >= 1e18: continue

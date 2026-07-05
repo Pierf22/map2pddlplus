@@ -1,0 +1,40 @@
+{
+  "pois": [
+    {
+      "index": 1,
+      "node": "st82550591_piazza_della_mercanzia",
+      "weight": 644,
+      "categories_sample": [
+        "amenity:bank",
+        "amenity:bar",
+        "amenity:cafe",
+        "amenity:cinema",
+        "amenity:fast_food"
+      ]
+    },
+    {
+      "index": 2,
+      "node": "st251844955_via_san_vitale",
+      "weight": 623,
+      "categories_sample": [
+        "amenity:bank",
+        "amenity:bar",
+        "amenity:cafe",
+        "amenity:fast_food",
+        "amenity:parking"
+      ]
+    },
+    {
+      "index": 3,
+      "node": "st2098858849_via_emilia_ponente",
+      "weight": 514,
+      "categories_sample": [
+        "amenity:bank",
+        "amenity:bar",
+        "amenity:cafe",
+        "amenity:dentist",
+        "amenity:fast_food"
+      ]
+    }
+  ]
+}
