@@ -25,10 +25,16 @@ reading ENHSP's `-pt` numeric state trace:
 
 | Stage | Python | PDDL+ |
 |---|---:|---:|
-| Dijkstra ×3 (42.9s / 54.3s / 60.3s per POI) | 0.0118s (included in the single gravity pass below) | 157.4s |
-| Gravity-T (2290 edges, 23 batches) | — | 30.0s |
-| Gravity-BPR (2290 edges, 115 batches) | — | 108.1s |
-| **Total, K=3** | **0.0118s** | **295.5s (~4.9 min)** |
+| Dijkstra ×3 + Gravity-T (42.9s / 54.3s / 60.3s per POI) | 0.0118s (one merged loop — `nx.shortest_path_length` + the T(e) sum happen together in `gravity_pass()`, networkx has no reason to separate them) | 157.4s + 30.0s = 187.4s (2 separate ENHSP stages) |
+| Gravity-BPR (2290 edges, 115 batches) | 0.0037s (measured separately: a plain Python loop over 2307 edges, no networkx call, timed on its own) | 108.1s |
+| **Total, K=3** | **0.0155s** | **295.5s (~4.9 min)** |
+
+Python's own script (`python_reference_gravity.py`) never separates Dijkstra
+from the Gravity-T sum — both happen inside the same `gravity_pass()` loop
+(`dist = nx.shortest_path_length(...)` then immediately the per-edge gravity
+accumulation), so there's no natural seam to time them apart in Python. BPR
+*is* a separate, untimed block in the original script; it was measured here
+on demand to avoid leaving it as an uninformative blank.
 
 Python is **~25 000× faster** for K=3 — the same structural reason as the
 Dijkstra-only comparison: PDDL+ solves a full planning problem (grounding +
@@ -68,6 +74,43 @@ hit severe scaling problems:
   cheaper than one large solve — and is itself the honest scaling story:
   **PDDL+ prefers many small independent problems over one big one when the
   actions have no real ordering constraints.**
+
+## Does the timing actually scale with K? (K=1 vs K=3, order-controlled)
+
+The extrapolation to K=772 assumes Dijkstra costs scale with K and Gravity-T/
+BPR don't. This was checked directly rather than just argued structurally —
+and the first attempt at checking it was itself misleading, which is worth
+documenting.
+
+**First attempt (naive, single run each):** K=1 (only POI1's weight nonzero,
+`weight-poi2=weight-poi3=0`) took 24.4s; K=3 took 30.0s — a small 1.23×
+difference, seemingly confirming K-independence. But reversing the run order
+(K=3 first, then K=1) gave 36.4s vs 44.0s — **the ranking flipped**, with K=1
+now looking slower than K=3. The real cause: per-batch wall-clock drifts
+upward over the course of a run (observed ~0.9s for early batches, ~2.5s for
+late batches, across 23 batches) regardless of which POI count is being
+tested — whichever variant runs *second* inherits the higher drift and looks
+artificially slower. A single before/after comparison can't distinguish a
+real K-effect from this order artifact.
+
+**Fixed with an ABBA design:** run K1, K3, K3, K1 in that order and average
+each side, which cancels a linear drift:
+
+| | K=1 | K=3 | Ratio |
+|---|---:|---:|---:|
+| Run 1 (K1 then K3) | 37.8s | 44.1s | |
+| Run 2 (K3 then K1, reversed) | 43.9s | 43.8s | |
+| **Average** | **40.9s** | **44.0s** | **1.08×** |
+
+A real but modest ~8% difference survives averaging — plausible, since K=3's
+`compute-T` action has 3 arithmetic terms per edge instead of 1, a small
+constant-factor cost, not a change in the number of actions/events ENHSP has
+to ground and search (that count is fixed by the 2290 edges either way).
+1.08× is far below Dijkstra's 3.67× (42.9s for one POI vs 157.4s for three),
+which is the expected signature of a genuine per-POI cost (K independent full
+graph searches) rather than noise — confirming the structural argument for
+Dijkstra's K-scaling while showing the naive Gravity-T comparison needed the
+order control to be trustworthy.
 
 ## What changes at full scale (K=772, all real active POIs)
 
