@@ -7,6 +7,7 @@ from build_dijkstra_source_problem import _load_graph
 ROOT = "/home/pierfo/Documents/AutomatedPlanning/urban_traffic_planner"
 ALPHA = 1.5
 GAMMA = 0.5
+DIST_SCALE = 400  # metres -- "5-minute walk" characteristic distance, see run_scenario1.py
 SENTINEL = 999999  # "unreachable from this POI" -> contributes ~0, never wins toward
 
 
@@ -47,6 +48,7 @@ def build(dist_paths: list[str], weights: list[float], out_path: str,
     out.append(f"    (= (weight-poi3) {weights[2]})\n")
     out.append(f"    (= (alpha) {ALPHA})\n")
     out.append(f"    (= (gamma) {GAMMA})\n")
+    out.append(f"    (= (dist-scale) {DIST_SCALE})\n")
     for a, b in edges:
         for pi in range(3):
             d = dists[pi]

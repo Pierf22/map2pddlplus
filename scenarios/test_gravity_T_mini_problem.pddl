@@ -1,10 +1,11 @@
 ; scenarios/test_gravity_T_mini_problem.pddl
 ; Hand-checked: n1 -> n2 -> n3, POI1 sits at n3 (dist-poi1: n3=0, n2=100, n1=250).
 ; toward is precomputed here exactly like the real generator does.
+; dist-scale=400 (the "5-minute walk" characteristic distance, see run_scenario1.py).
 ; Edge (n1,n2): toward=1 (dist(n2)=100 < dist(n1)=250) -> d_net=100
-;   T = 10 / (1+100)^1.5 * (1+0.5*1) = 10/(101^1.5) * 1.5 = 0.0147777800526236
+;   T = 10 / (1+100/400)^1.5 * (1+0.5*1) = 10/(1.25^1.5) * 1.5 = 10.73312629199899
 ; Edge (n2,n3): toward=1 (dist(n3)=0 < dist(n2)=100) -> d_net=0
-;   T = 10 / (1+0)^1.5 * 1.5 = 15.0
+;   T = 10 / (1+0/400)^1.5 * 1.5 = 15.0
 (define (problem gravity-T-mini)
   (:domain gravity-T)
   (:objects n1 n2 n3 - node)
@@ -14,7 +15,7 @@
     (= (dist-poi2 n1) 999999) (= (dist-poi2 n2) 999999) (= (dist-poi2 n3) 999999)
     (= (dist-poi3 n1) 999999) (= (dist-poi3 n2) 999999) (= (dist-poi3 n3) 999999)
     (= (weight-poi1) 10) (= (weight-poi2) 0) (= (weight-poi3) 0)
-    (= (alpha) 1.5) (= (gamma) 0.5)
+    (= (alpha) 1.5) (= (gamma) 0.5) (= (dist-scale) 400)
     (= (toward-poi1 n1 n2) 1) (= (toward-poi1 n2 n3) 1)
     (= (toward-poi2 n1 n2) 0) (= (toward-poi2 n2 n3) 0)
     (= (toward-poi3 n1 n2) 0) (= (toward-poi3 n2 n3) 0)

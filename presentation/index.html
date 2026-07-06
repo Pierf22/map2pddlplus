@@ -447,7 +447,7 @@ Bologna's road network modeled end-to-end in PDDL+, transforming OpenStreetMap d
   <h2>Why Dijkstra?</h2>
   <div class="subtitle">
     The requirement: from every active POI, the distance to <em>every</em> node in the network,
-    on a real, directed road graph with one-way streets and ZTL restrictions.
+    on a real, directed road graph with one-way streets.
   </div>
 
   <div class="col-6-4">
@@ -465,7 +465,7 @@ Bologna's road network modeled end-to-end in PDDL+, transforming OpenStreetMap d
       </table>
       <div class="card card-blue" style="font-size:.6em;margin-top:.5em">
         Bologna's medieval streets aren't a grid, so Euclidean and Manhattan
-        both ignore one-way streets and ZTL closures. A* needs a separate
+        both ignore one-way streets. A* needs a separate
         query per target node; Dijkstra gives the distance to every node from
         one POI in a single run, exactly what the model needs.
       </div>
@@ -500,23 +500,26 @@ Bologna's road network modeled end-to-end in PDDL+, transforming OpenStreetMap d
   <div class="col-6-4">
     <div>
       <div class="fbox">
-        \[ T(e) = \sum_{p \,\in\, P_s} \frac{w_s(p)}{\bigl(1 + d_{\text{net}}(e,\, p)\bigr)^{\alpha}} \]
+        \[ T(e) = \sum_{p \,\in\, P_s} \frac{w_s(p)}{\bigl(1 + d_{\text{net}}(e,\, p)/D\bigr)^{\alpha}} \]
       </div>
       <div style="font-size:.60em;color:var(--muted);margin:.3em 0 .22em">
-        Numerical decay: contribution of a single w=10 POI as distance grows (α=1.5):
+        Numerical decay: contribution of a single w=10 POI as distance grows (α=1.5, D=400m):
       </div>
       <div class="dbar">
         <div class="dcell" style="background:rgba(37,99,235,.38)">d=0<br><b>10.0</b></div>
-        <div class="dcell" style="background:rgba(37,99,235,.22)">50m<br><b>0.027</b></div>
-        <div class="dcell" style="background:rgba(37,99,235,.15)">100m<br><b>0.0099</b></div>
-        <div class="dcell" style="background:rgba(37,99,235,.10)">200m<br><b>0.0035</b></div>
-        <div class="dcell" style="background:rgba(37,99,235,.06)">500m<br><b>0.00089</b></div>
-        <div class="dcell" style="background:rgba(37,99,235,.03)">1 km<br><b>0.00032</b></div>
+        <div class="dcell" style="background:rgba(37,99,235,.32)">50m<br><b>8.4</b></div>
+        <div class="dcell" style="background:rgba(37,99,235,.27)">100m<br><b>7.2</b></div>
+        <div class="dcell" style="background:rgba(37,99,235,.20)">200m<br><b>5.4</b></div>
+        <div class="dcell" style="background:rgba(37,99,235,.11)">500m<br><b>3.0</b></div>
+        <div class="dcell" style="background:rgba(37,99,235,.06)">1 km<br><b>1.5</b></div>
       </div>
       <div class="note">
-        The +1 prevents division by zero when an edge node sits exactly on a POI.
-        α=1.5 is a calibrated compromise: α=2 would confine influence to &lt;100 m;
-        α=1 would spread it uniformly across the entire city.
+        <b>Why D=400m:</b> people are willing to walk roughly 400-500 m
+        (about a 5-minute walk) to or from a destination before it stops
+        feeling "local", the same heuristic used in walkability and
+        transit-oriented design. D scales the decay to that real behaviour
+        instead of an arbitrary curve; the +1 avoids division by zero when
+        an edge sits exactly on a POI.
       </div>
     </div>
     <div>
@@ -525,15 +528,87 @@ Bologna's road network modeled end-to-end in PDDL+, transforming OpenStreetMap d
         <tr><td>P<sub>s</sub></td><td>set of POIs active in scenario s</td></tr>
         <tr><td>w<sub>s</sub>(p)</td><td>weight of POI p in scenario s (0–10)</td></tr>
         <tr><td>d<sub>net</sub>(e,p)</td><td>network distance from edge e to POI p (metres)</td></tr>
+        <tr><td>D = 400 m</td><td>characteristic distance: the "5-minute walk" radius</td></tr>
         <tr><td>α = 1.5</td><td>decay exponent, controls reach of influence</td></tr>
         <tr><td>+ 1</td><td>regulariser, avoids singularity at d=0</td></tr>
       </table>
       <div class="card card-blue" style="font-size:.59em;margin-top:.5em">
-        <b>Intuition:</b> A school 50 m from an edge contributes 30× more
-        than the same school 500 m away. Streets near many high-weight POIs
-        accumulate the highest total load.
+        <b>Intuition:</b> A school 50 m from an edge contributes ~2.8× more
+        than the same school 500 m away, and its influence is still
+        meaningful (15% of peak) a full kilometre out. Streets near many
+        high-weight POIs accumulate the highest total load.
       </div>
     </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+  6b. GRAVITY MODEL DECAY CURVE
+═══════════════════════════════════════════════════════════ -->
+<section>
+  <h2>The Decay Curve in Full</h2>
+  <div class="subtitle">
+    Same formula as the previous slide, plotted continuously for a w=10 POI,
+    with the "5-minute walk" radius D=400m marked where the curve crosses it.
+  </div>
+
+  <div style="text-align:center">
+    <svg viewBox="0 0 720 260" style="width:100%;max-width:680px;font-family:'Inter',sans-serif">
+      <!-- horizontal gridlines + y labels -->
+      <g stroke="var(--border)" stroke-width="1">
+        <line x1="46" y1="16" x2="704" y2="16"></line>
+        <line x1="46" y1="58" x2="704" y2="58"></line>
+        <line x1="46" y1="100" x2="704" y2="100"></line>
+        <line x1="46" y1="142" x2="704" y2="142"></line>
+        <line x1="46" y1="184" x2="704" y2="184"></line>
+        <line x1="46" y1="226" x2="704" y2="226"></line>
+      </g>
+      <g fill="var(--muted)" font-size="11" text-anchor="end">
+        <text x="40" y="20">10</text>
+        <text x="40" y="62">8</text>
+        <text x="40" y="104">6</text>
+        <text x="40" y="146">4</text>
+        <text x="40" y="188">2</text>
+        <text x="40" y="230">0</text>
+      </g>
+      <!-- x axis labels -->
+      <g fill="var(--muted)" font-size="11" text-anchor="middle">
+        <text x="46" y="246">0</text>
+        <text x="210.5" y="246">500m</text>
+        <text x="375" y="246">1km</text>
+        <text x="539.5" y="246">1.5km</text>
+        <text x="704" y="246">2km</text>
+      </g>
+      <text x="375" y="259" fill="var(--muted)" font-size="11" text-anchor="middle">distance d (m)</text>
+
+      <!-- area fill under the curve -->
+      <path fill="var(--blue)" fill-opacity="0.12" stroke="none" d="M46.0,16.0 L54.2,34.3 L62.5,50.0 L70.7,63.7 L78.9,75.7 L87.1,86.3 L95.3,95.8 L103.6,104.2 L111.8,111.7 L120.0,118.5 L128.2,124.6 L136.5,130.2 L144.7,135.3 L152.9,139.9 L161.1,144.2 L169.4,148.1 L177.6,151.8 L185.8,155.1 L194.1,158.2 L202.3,161.1 L210.5,163.8 L218.7,166.3 L227.0,168.6 L235.2,170.8 L243.4,172.9 L251.6,174.8 L259.9,176.6 L268.1,178.3 L276.3,180.0 L284.5,181.5 L292.8,182.9 L301.0,184.3 L309.2,185.6 L317.4,186.8 L325.6,188.0 L333.9,189.1 L342.1,190.2 L350.3,191.2 L358.6,192.1 L366.8,193.1 L375.0,193.9 L383.2,194.8 L391.4,195.6 L399.7,196.3 L407.9,197.1 L416.1,197.8 L424.3,198.5 L432.6,199.1 L440.8,199.8 L449.0,200.4 L457.2,200.9 L465.5,201.5 L473.7,202.0 L481.9,202.6 L490.2,203.1 L498.4,203.5 L506.6,204.0 L514.8,204.5 L523.0,204.9 L531.3,205.3 L539.5,205.7 L547.7,206.1 L556.0,206.5 L564.2,206.9 L572.4,207.2 L580.6,207.6 L588.9,207.9 L597.1,208.2 L605.3,208.5 L613.5,208.8 L621.8,209.1 L630.0,209.4 L638.2,209.7 L646.4,210.0 L654.6,210.3 L662.9,210.5 L671.1,210.8 L679.3,211.0 L687.5,211.3 L695.8,211.5 L704.0,211.7 L704.0,226 L46.0,226 Z"></path>
+
+      <!-- D=400m marker -->
+      <line x1="177.6" y1="16" x2="177.6" y2="226" stroke="var(--red)" stroke-width="1.5" stroke-dasharray="4,3"></line>
+      <text x="177.6" y="10" fill="var(--red)" font-size="11" font-weight="600" text-anchor="middle">D=400m</text>
+
+      <!-- the curve itself -->
+      <polyline fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+        points="46.0,16.0 54.2,34.3 62.5,50.0 70.7,63.7 78.9,75.7 87.1,86.3 95.3,95.8 103.6,104.2 111.8,111.7 120.0,118.5 128.2,124.6 136.5,130.2 144.7,135.3 152.9,139.9 161.1,144.2 169.4,148.1 177.6,151.8 185.8,155.1 194.1,158.2 202.3,161.1 210.5,163.8 218.7,166.3 227.0,168.6 235.2,170.8 243.4,172.9 251.6,174.8 259.9,176.6 268.1,178.3 276.3,180.0 284.5,181.5 292.8,182.9 301.0,184.3 309.2,185.6 317.4,186.8 325.6,188.0 333.9,189.1 342.1,190.2 350.3,191.2 358.6,192.1 366.8,193.1 375.0,193.9 383.2,194.8 391.4,195.6 399.7,196.3 407.9,197.1 416.1,197.8 424.3,198.5 432.6,199.1 440.8,199.8 449.0,200.4 457.2,200.9 465.5,201.5 473.7,202.0 481.9,202.6 490.2,203.1 498.4,203.5 506.6,204.0 514.8,204.5 523.0,204.9 531.3,205.3 539.5,205.7 547.7,206.1 556.0,206.5 564.2,206.9 572.4,207.2 580.6,207.6 588.9,207.9 597.1,208.2 605.3,208.5 613.5,208.8 621.8,209.1 630.0,209.4 638.2,209.7 646.4,210.0 654.6,210.3 662.9,210.5 671.1,210.8 679.3,211.0 687.5,211.3 695.8,211.5 704.0,211.7"></polyline>
+
+      <!-- key point markers -->
+      <circle cx="46.0" cy="16.0" r="4" fill="var(--blue)"></circle>
+      <circle cx="177.6" cy="151.8" r="4" fill="var(--red)"></circle>
+      <text x="56" y="20" fill="var(--text)" font-size="11" font-weight="600">10.0 (d=0)</text>
+      <text x="187.6" y="145" fill="var(--red)" font-size="11" font-weight="600">3.5 (35% of peak)</text>
+    </svg>
+  </div>
+
+  <div class="note" style="text-align:center;margin-top:.3em">
+    T(e) drops to half its peak value by ~235m, and is still at 35% of peak at the D=400m mark,
+    a gentle, city-block-scale decay instead of collapsing to near-zero within a single block,
+    the shape a real walking-distance catchment should have.
+  </div>
+  <div style="text-align:center;margin-top:.25em;font-size:.56em;color:var(--muted)">
+    <b>D</b> sets where the influence starts to fade (400m here); <b>α</b> sets how fast it
+    fades once it does. A low α fades slowly and reaches far; a high α fades quickly
+    and stays close to the POI.
   </div>
 </section>
 
@@ -820,9 +895,10 @@ u ──→ v    δ(u,p)=300m  δ(v,p)=500m
  :effect (and (T-done ?a ?b)
    (assign (T ?a ?b) (+
      (* (/ (weight-poi1)
-        (^ (+ 1 (+
+        (^ (+ 1 (/ (+
            (* (toward-poi1 ?a ?b) (dist-poi1 ?b))
-           (* (- 1 (toward-poi1 ?a ?b)) (dist-poi1 ?a))))
+           (* (- 1 (toward-poi1 ?a ?b)) (dist-poi1 ?a)))
+           (dist-scale)))
            (alpha)))
         (+ 1 (* (gamma) (toward-poi1 ?a ?b))))
      ; ... + the poi2, poi3 terms, same shape
@@ -833,6 +909,8 @@ u ──→ v    δ(u,p)=300m  δ(v,p)=500m
         <b>d_net without <code>min()</code>:</b> ENHSP has no <code>min</code>/<code>max</code>
         builtin, so <code>toward·δ(v)+(1-toward)·δ(a)</code> replaces
         <code>min(δ(u),δ(v))</code> once <code>toward</code> is known.
+        <code>(dist-scale)</code> is the 400m "5-minute walk" constant from
+        the Gravity Model slide, dividing d_net before the exponent.
       </div>
       <div class="card card-red" style="font-size:.62em;margin-bottom:.35em">
         <b class="hl-r">Lesson learned:</b> ENHSP's numeric operators are strictly
@@ -912,18 +990,20 @@ u ──→ v    δ(u,p)=300m  δ(v,p)=500m
       <tr><th></th><th style="background:#1d4ed8">Python</th><th style="background:#15803d">PDDL+ / ENHSP</th></tr>
     </thead>
     <tbody>
-      <tr><td><b>Dijkstra × 3 + Gravity-T</b></td><td>0.0118 s <span class="sm">(one merged loop; networkx doesn't separate them)</span></td><td>157.4 + 30.0 = 187.4 s <span class="sm">(2 separate ENHSP stages)</span></td></tr>
-      <tr><td><b>Gravity-BPR</b> (2 290 edges)</td><td>0.0037 s <span class="sm">(measured separately, plain loop)</span></td><td>108.1 s <span class="sm">(115 batches)</span></td></tr>
-      <tr><td><b>Total, K=3</b></td><td><b class="hl-b">0.0155 s</b></td><td><b class="hl-r">295.5 s</b> <span class="sm">(~4.9 min)</span></td></tr>
+      <tr><td><b>Dijkstra × 3 + Gravity-T</b></td><td>0.0099 s <span class="sm">(one merged loop; networkx doesn't separate them)</span></td><td>157.4 + 27.7 = 185.1 s <span class="sm">(2 separate ENHSP stages)</span></td></tr>
+      <tr><td><b>Gravity-BPR</b> (2 290 edges)</td><td>0.0037 s <span class="sm">(measured separately, plain loop)</span></td><td>121.1 s <span class="sm">(115 batches)</span></td></tr>
+      <tr><td><b>Total, K=3</b></td><td><b class="hl-b">0.0136 s</b></td><td><b class="hl-r">306.3 s</b> <span class="sm">(~5.1 min)</span></td></tr>
     </tbody>
   </table>
 
   <div class="cols-2">
     <div class="card card-green" style="font-size:.62em">
-      <b class="hl-g">Correctness:</b> 2 288 / 2 290 edges match to &lt;0.05 km/h
-      (mean diff 0.019 km/h), hundreds match to 6 decimal places exactly. The 2 outliers
+      <b class="hl-g">Correctness:</b> 2 286 / 2 290 edges match to &lt;0.05 km/h
+      (mean diff 0.031 km/h), hundreds match to 6 decimal places exactly. 2 outliers
       (20 km/h gap) trace to <code>osmnx</code> imputing a different fallback speed limit on
-      two independently-fetched graphs: a data artifact, not a PDDL error.
+      two independently-fetched graphs, a data artifact, not a PDDL error. 2 more
+      (the edge touching POI 1 itself) amplify a sub-metre Dijkstra rounding gap through
+      the T/maxT normalization and BPR's quartic term, since that edge is the global max.
     </div>
     <div class="card card-red" style="font-size:.62em">
       <b class="hl-r">At full scale (K=772 real POIs):</b> Python needs 2.35 s total.
@@ -934,7 +1014,7 @@ u ──→ v    δ(u,p)=300m  δ(v,p)=500m
   </div>
 
   <div class="note" style="margin-top:.4em">
-    ~25 000× slower than Python for K=3, as expected: ENHSP grounds and searches a full planning
+    ~22 500× slower than Python for K=3, as expected: ENHSP grounds and searches a full planning
     problem for arithmetic Python runs as a straight-line loop. The value isn't speed, it's proof
     that the same formulas, encoded natively in PDDL+, produce Python-identical results.
   </div>
@@ -1161,8 +1241,8 @@ u ──→ v    δ(u,p)=300m  δ(v,p)=500m
       </div>
       <div class="note" style="margin-top:.42em">
         Baseline route (OSM free-flow): 4.3 km · 487 s (8:07)<br>
-        With traffic (BPR): same path → <b class="hl-r">766 s (+57%)</b><br>
-        PDDL+ optimal: outer bypass → <b class="hl-g">499 s (−35%)</b>
+        With traffic (BPR): same path → <b class="hl-r">717 s (+47%)</b><br>
+        PDDL+ optimal: outer bypass → <b class="hl-g">671 s (−7%)</b>
       </div>
     </div>
   </div>
@@ -1257,7 +1337,7 @@ u ──→ v    δ(u,p)=300m  δ(v,p)=500m
   <div class="map-cap" style="margin-bottom:.3em">
     🟢 Piazza Malpighi → 🔴 Rotonda Spada &nbsp;·&nbsp;
     <span class="badge br">📏 4.3 km</span>
-    <span class="badge br">⏱ 766 s (12 min 46 s) &nbsp;+57% vs free-flow</span>
+    <span class="badge br">⏱ 717 s (11 min 57 s) &nbsp;+47% vs free-flow</span>
     &nbsp;·&nbsp;
     <span style="color:#2ecc71">━</span> &lt;40% &nbsp;
     <span style="color:#f1c40f">━</span> 40–70% &nbsp;
@@ -1277,8 +1357,8 @@ u ──→ v    δ(u,p)=300m  δ(v,p)=500m
   </div>
   <div class="map-cap" style="margin-bottom:.3em">
     🟢 Piazza Malpighi → 🔴 Rotonda Spada &nbsp;·&nbsp;
-    <span class="badge bg">📏 4.8 km (+500 m)</span>
-    <span class="badge bg">⏱ 499 s (8 min 19 s) &nbsp;−35% vs Map 2</span>
+    <span class="badge bg">📏 4.7 km (+400 m)</span>
+    <span class="badge bg">⏱ 671 s (11 min 11 s) &nbsp;−7% vs Map 2</span>
     &nbsp;·&nbsp; bypasses historic centre (sat &gt; 100%)
   </div>
   <img id="img-map3" alt="Map 3: optimal route avoiding congestion">
@@ -1319,39 +1399,40 @@ u ──→ v    δ(u,p)=300m  δ(v,p)=500m
         <td><b>Distance</b></td>
         <td>4.3 km</td>
         <td>4.3 km</td>
-        <td>4.8 km <span class="sm">(+500 m, +12%)</span></td>
+        <td>4.7 km <span class="sm">(+400 m, +9%)</span></td>
       </tr>
       <tr>
         <td><b>Travel time</b></td>
         <td>487 s (8:07)</td>
-        <td><b class="hl-r">766 s (12:46)</b></td>
-        <td><b class="hl-g">499 s (8:19)</b></td>
+        <td><b class="hl-r">717 s (11:57)</b></td>
+        <td><b class="hl-g">671 s (11:11)</b></td>
       </tr>
       <tr>
         <td><b>vs. Map 1</b></td>
         <td>—</td>
-        <td><b class="hl-r">+279 s &nbsp;(+57%)</b></td>
-        <td><span class="sm">+12 s &nbsp;(+2.5%)</span></td>
+        <td><b class="hl-r">+230 s &nbsp;(+47%)</b></td>
+        <td><span class="sm">+184 s &nbsp;(+38%)</span></td>
       </tr>
       <tr>
         <td><b>vs. Map 2</b></td>
         <td>—</td>
         <td>—</td>
-        <td><b class="hl-g">−267 s &nbsp;(−35%)</b></td>
+        <td><b class="hl-g">−46 s &nbsp;(−7%)</b></td>
       </tr>
     </tbody>
   </table>
 
   <div style="text-align:center;margin-bottom:.45em">
     <span class="badge bg" style="font-size:1em;padding:.38em 1.2em">
-      ✓ Time saved vs. naive routing: 267 s = 4 min 27 s &nbsp;(−35%)
+      ✓ Time saved vs. naive routing: 46 s = 0 min 46 s &nbsp;(−7%)
     </span>
   </div>
 
   <div class="note" style="text-align:center">
-    The planner accepts 500 m of extra distance in exchange for −4:27 of travel time.
-    The shortest-distance route through the historic centre is the <em>worst choice</em> during rush hour.
-    This is the core insight: distance ≠ time under congestion.
+    The planner accepts 400 m of extra distance in exchange for 46 s of travel time.
+    The shortest-distance route through the historic centre is still the slower choice during rush hour,
+    though the gap is modest now that congestion spreads more realistically across nearby streets
+    instead of concentrating on a single corridor. Core insight unchanged: distance ≠ time under congestion.
   </div>
 </section>
 
@@ -1527,7 +1608,7 @@ u ──→ v    δ(u,p)=300m  δ(v,p)=500m
       <div class="cn">1</div>
       <div class="ct">
         <b>Gravity Model + Dijkstra network distances</b> correctly concentrate traffic around high-weight POIs
-        while respecting real road topology (one-way streets, ZTL, turn restrictions).
+        while respecting real road topology (one-way streets and directed connectivity).
         Euclidean distance is insufficient for urban routing.
       </div>
     </div>

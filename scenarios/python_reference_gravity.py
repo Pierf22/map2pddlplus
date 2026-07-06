@@ -9,7 +9,7 @@ sys.path.insert(0, "/home/pierfo/Documents/AutomatedPlanning/urban_traffic_plann
 import numpy as np
 import networkx as nx
 import osmnx as ox
-from run_scenario1 import HIGHWAY_FILTER, poi_weight, get_capacity, ALPHA, GAMMA, PEAK_FLOW
+from run_scenario1 import HIGHWAY_FILTER, poi_weight, get_capacity, ALPHA, GAMMA, PEAK_FLOW, GRAVITY_DIST_SCALE
 from pddl_label_map import load_label_by_osmid
 
 ox.settings.requests_kwargs = {"verify": False}
@@ -78,7 +78,7 @@ def gravity_pass(selected_poi_osmids: set) -> tuple[dict, float]:
             if d >= 1e18:
                 continue
             toward = 1 if dist.get(v, 1e18) < dist.get(u, 1e18) else 0
-            gravity = w_sum / (1.0 + d) ** ALPHA
+            gravity = w_sum / (1.0 + d / GRAVITY_DIST_SCALE) ** ALPHA
             traffic[(u, v, k)] += gravity * (1.0 + GAMMA * toward)
     elapsed = time.time() - t0
     return traffic, elapsed

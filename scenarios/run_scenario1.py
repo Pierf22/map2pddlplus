@@ -38,6 +38,7 @@ START_LATLON   = (44.493199, 11.335843)   # Piazza Malpighi (ovest del centro)
 GOAL_LATLON    = (44.501217, 11.369594)   # Rotonda Bernardino Spada (nord-est)
 ALPHA          = 1.5
 GAMMA          = 0.5
+GRAVITY_DIST_SCALE = 400   # metri: raggio "5 minuti a piedi", scala il decadimento a dimensione urbana
 MAX_REDUCTION  = 0.90
 PEAK_FLOW      = 3000   # veic/ora stimati sull'arco più trafficato in ora di punta
 
@@ -637,7 +638,7 @@ def main() -> None:
             if d >= 1e18: continue
             toward = 1 if dist.get(v, 1e18) < dist.get(u, 1e18) else 0
             for w_poi, _, _ in poi_list:
-                gravity = w_poi / (1.0 + d) ** ALPHA
+                gravity = w_poi / (1.0 + d / GRAVITY_DIST_SCALE) ** ALPHA
                 traffic[(u, v, k)] += gravity * (1.0 + GAMMA * toward)
 
     # volume(e) in veic/ora: scala il traffico relativo al flusso di punta stimato

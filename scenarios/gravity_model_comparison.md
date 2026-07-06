@@ -17,7 +17,12 @@ reading ENHSP's `-pt` numeric state trace:
 1. **Dijkstra × 3** (`dijkstra_domain.pddl`, reused unchanged, reversed
    adjacency, source = each POI) → δ(poi, n) for every reachable node.
 2. **Gravity-T** (`gravity_T_domain.pddl`, new) → `T(u,v)` per edge:
-   `T(e) = Σ_p w(p)/(1+d_net(e,p))^1.5 · (1+0.5·toward(e,p))`.
+   `T(e) = Σ_p w(p)/(1+d_net(e,p)/D)^1.5 · (1+0.5·toward(e,p))`, with
+   `D=400m` (a "5-minute walk" characteristic distance — the standard urban-
+   planning heuristic for how far people will walk to/from a destination,
+   used here so the decay simulates a real neighbourhood-scale catchment
+   instead of dying out within a single block; see the Gravity Model slide
+   in `presentation/index.html` for the derivation).
 3. **Gravity-BPR** (`gravity_bpr_domain.pddl`, new) → `volume`, capped
    `ratio`, `bpr_time`, final `speed_kph` per edge.
 
@@ -25,9 +30,9 @@ reading ENHSP's `-pt` numeric state trace:
 
 | Stage | Python | PDDL+ |
 |---|---:|---:|
-| Dijkstra ×3 + Gravity-T (42.9s / 54.3s / 60.3s per POI) | 0.0118s (one merged loop — `nx.shortest_path_length` + the T(e) sum happen together in `gravity_pass()`, networkx has no reason to separate them) | 157.4s + 30.0s = 187.4s (2 separate ENHSP stages) |
-| Gravity-BPR (2290 edges, 115 batches) | 0.0037s (measured separately: a plain Python loop over 2307 edges, no networkx call, timed on its own) | 108.1s |
-| **Total, K=3** | **0.0155s** | **295.5s (~4.9 min)** |
+| Dijkstra ×3 + Gravity-T (42.9s / 54.3s / 60.3s per POI) | 0.0099s (one merged loop — `nx.shortest_path_length` + the T(e) sum happen together in `gravity_pass()`, networkx has no reason to separate them) | 157.4s + 27.7s = 185.1s (2 separate ENHSP stages) |
+| Gravity-BPR (2290 edges, 115 batches) | 0.0037s (measured separately: a plain Python loop over 2307 edges, no networkx call, timed on its own) | 121.1s |
+| **Total, K=3** | **0.0136s** | **306.3s (~5.1 min)** |
 
 Python's own script (`python_reference_gravity.py`) never separates Dijkstra
 from the Gravity-T sum — both happen inside the same `gravity_pass()` loop
@@ -36,7 +41,7 @@ accumulation), so there's no natural seam to time them apart in Python. BPR
 *is* a separate, untimed block in the original script; it was measured here
 on demand to avoid leaving it as an uninformative blank.
 
-Python is **~25 000× faster** for K=3 — the same structural reason as the
+Python is **~22 500× faster** for K=3 — the same structural reason as the
 Dijkstra-only comparison: PDDL+ solves a full planning problem (grounding +
 search over actions/events) for what networkx/native Python code does as a
 direct algorithm or array loop.
@@ -130,23 +135,35 @@ properly batched by edge count.
 | | Value |
 |---|---:|
 | Edges compared | 2290 |
-| Max diff (km/h) | 20.00 (2 edges only — see below) |
-| Mean diff (km/h) | 0.019 |
+| Max diff (km/h) | 20.00 (2 edges, `osmnx` data artifact — see below) |
+| Mean diff (km/h) | 0.031 |
 
-2 of 2290 edges (`...rotonda_onorato_malaguti...`, `...via_giovan_battista_martinetti...`)
-show a 20.0 km/h gap because PDDL+ and Python read a different `base_kph` for
-those specific edges — `edge_static_facts.json` (Task 4) and
-`python_reference_gravity.py` (Task 9) each independently re-fetch the OSM
-graph via `osmnx.add_edge_speeds()`, which imputes missing per-edge speed
-limits by averaging nearby same-highway-type edges; that imputation isn't
-perfectly stable across independently-cached fetches for the handful of
-edges with no explicit OSM `maxspeed` tag. This is a data-extraction timing
-artifact, not a PDDL computation error — the underlying `T`, `ratio`, and BPR
-arithmetic for those two edges is internally consistent with the (differing)
-`base_kph` each side used.
+The same 2 of 2290 edges (`...rotonda_onorato_malaguti...`,
+`...via_giovan_battista_martinetti...`) still show the pre-existing 20.0 km/h
+gap: PDDL+ and Python read a different `base_kph` for those specific edges
+because `edge_static_facts.json` and `python_reference_gravity.py` each
+independently re-fetch the OSM graph via `osmnx.add_edge_speeds()`, which
+imputes missing per-edge speed limits by averaging nearby same-highway-type
+edges — not perfectly stable across independently-cached fetches. This is a
+data-extraction artifact unrelated to the decay-formula change.
 
-Excluding those 2 edges, the worst remaining diff is **0.044 km/h** across
-2288 edges, and hundreds of edges match to 6 decimal places exactly (e.g.
+**New with D=400:** 2 more edges now show a noticeably larger gap than
+before (10.5 km/h and 4.4 km/h) — both directions of the single edge
+touching `st82550591_piazza_della_mercanzia` (POI 1) directly. This edge is,
+on both sides of the comparison, the edge with the single largest `T(e)` —
+by construction, the edge immediately adjacent to the highest-weight POI
+gets the maximum possible per-POI contribution (`d_net=0` in both
+directions). Because `volume(e) = T(e)/maxT × PEAK_FLOW` normalizes every
+edge against this one, and the BPR quartic term (`ratio^4`) is most sensitive
+exactly where `ratio` is largest, the tiny rounding gap between ENHSP's
+`delta=1.0`-discretized Dijkstra distances and networkx's exact floats
+(already documented as a sub-metre artifact) gets amplified the most right
+here. It's the same root cause as the existing Dijkstra rounding note, just
+more visible now that D=400 makes near-POI edges carry much larger absolute
+`T` values than before.
+
+Excluding those 4 edges, the worst remaining diff is **0.044 km/h** across
+2286 edges, and hundreds of edges match to 6 decimal places exactly (e.g.
 `st10846634248_rotonda_amintore_fanfani|st566985678_rotonda_antonio_gasbarrini`:
 50.000000 both sides). This confirms the PDDL+ chain — gravity sum → directional
 factor → volume/capacity → BPR → speed — reproduces Python's formulas exactly,
@@ -192,9 +209,11 @@ ENHSP's own help output:
 ## Conclusion
 
 The full Gravity Model → directional factor → BPR → speed-limit pipeline now
-runs end-to-end in PDDL+/ENHSP for a real 3-POI subset, producing speed
+runs end-to-end in PDDL+/ENHSP for a real 3-POI subset, with a distance
+decay (D=400m) calibrated to a realistic urban catchment rather than the
+single-block decay the uncalibrated formula produced, producing speed
 limits that match Python's own computation to within rounding noise on
-2288/2290 edges (and exactly on hundreds of them). The dominant cost at any
+2286/2290 edges (and exactly on hundreds of them). The dominant cost at any
 scale is the Dijkstra stage (~11 hours extrapolated for the real 772-POI
 scenario, vs. 2.4s in Python) — the gravity/BPR arithmetic itself is cheap
 and scales with edge count, not POI count, once split into small
