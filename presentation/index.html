@@ -1117,22 +1117,22 @@ u ──→ v    δ(u,p)=300m  δ(v,p)=500m
 <section>
   <h2>Scenario: Weekday Morning Rush</h2>
   <div class="subtitle">
-    Bologna historic centre &nbsp;·&nbsp; 07:30–09:00 &nbsp;·&nbsp; Piazza Malpighi → Rotonda Spada
+    Bologna historic centre &nbsp;·&nbsp; 07:30–09:00 &nbsp;·&nbsp; Via Barberia → Viale Carducci
   </div>
 
   <div class="cols-2">
     <div>
       <div class="card card-green" style="font-size:.66em;margin-bottom:.38em">
-        <b>Origin: Piazza Malpighi</b><br>
-        Western edge of the historic centre. Typical departure point for morning commuters.
+        <b>Origin: Via Barberia</b><br>
+        South of Piazza Maggiore, inside the historic centre. Dense mix of university buildings and offices.
       </div>
       <div class="card card-red" style="font-size:.66em;margin-bottom:.38em">
-        <b>Destination: Rotonda Bernardino Spada</b><br>
-        North-east quadrant, beyond the historic walls. Connects to university and office districts.
+        <b>Destination: Viale Giosuè Carducci</b><br>
+        Murri neighbourhood, south-east. Near Policlinico Sant'Orsola-Malpighi and residential areas.
       </div>
       <div class="card card-blue" style="font-size:.66em">
         <b class="hl-b">Inbound traffic:</b> students and workers converge toward the centre.
-        β penalises inbound lanes. Via Irnerio saturates above 100% capacity.
+        β penalises inbound lanes. Via Castiglione and Via d'Azeglio saturate above 100% capacity.
       </div>
     </div>
     <div>
@@ -1169,7 +1169,7 @@ u ──→ v    δ(u,p)=300m  δ(v,p)=500m
 <section class="map-slide">
   <h2>Map 1: Baseline Route, No Traffic Model</h2>
   <div class="map-cap" style="margin-bottom:.1em;font-size:1em">
-    Piazza Malpighi → Rotonda Spada, 4.3 km, 487 s (8 min 07 s)
+    Via Barberia → Viale Carducci, 2.8 km, 332 s (5 min 32 s)
     &nbsp;&nbsp;&nbsp;
     <span style="color:#e74c3c">━</span> primary &nbsp;
     <span style="color:#e67e22">━</span> secondary &nbsp;
@@ -1187,7 +1187,7 @@ u ──→ v    δ(u,p)=300m  δ(v,p)=500m
     Same path as Map 1. BPR-degraded speeds. Streets coloured by saturation vol/C(e). Red = gridlock ≥ 100%.
   </div>
   <div class="map-cap" style="margin-bottom:.1em;font-size:.85em">
-    Piazza Malpighi → Rotonda Spada, 4.3 km, 716 s (11 min 56 s), +47% vs free-flow
+    Via Barberia → Viale Carducci, 2.8 km, 634 s (10 min 34 s), +91% vs free-flow
     &nbsp;&nbsp;
     <span style="color:#2ecc71">━</span> &lt;40% &nbsp;
     <span style="color:#f1c40f">━</span> 40–70% &nbsp;
@@ -1206,7 +1206,7 @@ u ──→ v    δ(u,p)=300m  δ(v,p)=500m
     PDDL+ minimises global-timer on BPR-degraded network. Outer bypass avoids the saturated historic centre.
   </div>
   <div class="map-cap" style="margin-bottom:.1em;font-size:.85em">
-    Piazza Malpighi → Rotonda Spada, 5.0 km (+700 m), 666 s (11 min 06 s), −7% vs Map 2, bypasses historic centre (sat &gt; 100%)
+    Via Barberia → Viale Carducci, 3.8 km (+1.0 km), 408 s (6 min 48 s), −36% vs Map 2, bypasses the congested historic centre core
   </div>
   <img id="img-map3" alt="Map 3: optimal route avoiding congestion" style="margin-top:-.05em">
 </section>
@@ -1217,7 +1217,7 @@ u ──→ v    δ(u,p)=300m  δ(v,p)=500m
 <section>
   <h2>Results</h2>
   <div class="subtitle">
-    Bologna · Weekday Morning 07:30–09:00 · Piazza Malpighi → Rotonda Bernardino Spada
+    Bologna · Weekday Morning 07:30–09:00 · Via Barberia → Viale Carducci
   </div>
 
   <table style="font-size:.65em;margin-bottom:.65em">
@@ -1232,28 +1232,28 @@ u ──→ v    δ(u,p)=300m  δ(v,p)=500m
     <tbody>
       <tr>
         <td><b>Route</b></td>
-        <td>Via Rizzoli / Strada Maggiore</td>
-        <td>Via Rizzoli / Strada Maggiore</td>
-        <td>Outer ring bypass</td>
+        <td>Via d'Azeglio / Via Castiglione</td>
+        <td>Via d'Azeglio / Via Castiglione</td>
+        <td>Outer bypass via Viale Aldini</td>
       </tr>
       <tr>
         <td><b>Distance</b></td>
-        <td>4.3 km</td>
-        <td>4.3 km</td>
-        <td>5.0 km (+700 m, +16%)</td>
+        <td>2.8 km</td>
+        <td>2.8 km</td>
+        <td>3.8 km (+1.0 km, +36%)</td>
       </tr>
       <tr>
         <td><b>Travel time</b></td>
-        <td>487 s (8:07)</td>
-        <td>716 s (11:56)</td>
-        <td>666 s (11:06)</td>
+        <td>332 s (5:32)</td>
+        <td>634 s (10:34)</td>
+        <td>408 s (6:48)</td>
       </tr>
     </tbody>
   </table>
 
   <div class="note" style="text-align:center">
-    The planner accepts 700 m of extra distance in exchange for 50 s of travel time.
-    The shortest-distance route through the historic centre is still the slower choice during rush hour.
+    The planner accepts 1.0 km of extra distance to save 226 s (3:46) versus naive routing.
+    The direct route through the historic centre nearly doubles in travel time during rush hour (+91%).
     Core insight: distance ≠ time under congestion.
   </div>
 </section>
@@ -1426,10 +1426,11 @@ u ──→ v    δ(u,p)=300m  δ(v,p)=500m
 <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/plugin/notes/notes.min.js"></script>
 
 <script>
-  document.getElementById('img-hero').src = 'http://localhost:8765/images/traffic-jam.png';
-  document.getElementById('img-map1').src = 'http://localhost:8765/images/map_1_path.png';
-  document.getElementById('img-map2').src = 'http://localhost:8765/images/map_2_path.png';
-  document.getElementById('img-map3').src = 'http://localhost:8765/images/map_3_path.png';
+  const v = Date.now();
+  document.getElementById('img-hero').src = 'http://localhost:8765/images/traffic-jam.png?v=' + v;
+  document.getElementById('img-map1').src = 'http://localhost:8765/images/map_1_path.png?v=' + v;
+  document.getElementById('img-map2').src = 'http://localhost:8765/images/map_2_path.png?v=' + v;
+  document.getElementById('img-map3').src = 'http://localhost:8765/images/map_3_path.png?v=' + v;
 
   Reveal.initialize({
     hash: true,

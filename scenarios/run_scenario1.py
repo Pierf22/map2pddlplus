@@ -34,8 +34,8 @@ from generate_bologna_centro import node_label, generate_pddl, run_enhsp
 SCENARIO_OUT   = Path(__file__).parent
 HIGHWAY_FILTER = '["highway"~"primary|secondary|tertiary"]'
 LAT0, LON0     = 44.4941, 11.3437
-START_LATLON   = (44.493199, 11.335843)   # Piazza Malpighi (ovest del centro)
-GOAL_LATLON    = (44.501217, 11.369594)   # Rotonda Bernardino Spada (nord-est)
+START_LATLON   = (44.491300, 11.341700)   # Via de' Carbonesi (centro storico sud)
+GOAL_LATLON    = (44.488500, 11.357800)   # Viale Carducci (quartiere Murri, sud-est)
 ALPHA          = 1.5
 GAMMA          = 0.5
 GRAVITY_DIST_SCALE = 400   # metri: raggio "5 minuti a piedi", scala il decadimento a dimensione urbana
