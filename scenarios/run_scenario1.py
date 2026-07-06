@@ -639,7 +639,7 @@ def main() -> None:
             toward = 1 if dist.get(v, 1e18) < dist.get(u, 1e18) else 0
             for w_poi, _, _ in poi_list:
                 gravity = w_poi / (1.0 + d / GRAVITY_DIST_SCALE) ** ALPHA
-                traffic[(u, v, k)] += gravity * (1.0 + GAMMA * toward)
+                traffic[(u, v, k)] += gravity * (1.0 + GAMMA * (2 * toward - 1))
 
     # volume(e) in veic/ora: scala il traffico relativo al flusso di punta stimato
     max_t = max(traffic.values()) or 1.0

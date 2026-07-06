@@ -79,7 +79,7 @@ def gravity_pass(selected_poi_osmids: set) -> tuple[dict, float]:
                 continue
             toward = 1 if dist.get(v, 1e18) < dist.get(u, 1e18) else 0
             gravity = w_sum / (1.0 + d / GRAVITY_DIST_SCALE) ** ALPHA
-            traffic[(u, v, k)] += gravity * (1.0 + GAMMA * toward)
+            traffic[(u, v, k)] += gravity * (1.0 + GAMMA * (2 * toward - 1))
     elapsed = time.time() - t0
     return traffic, elapsed
 
