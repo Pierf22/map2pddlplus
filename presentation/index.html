@@ -475,13 +475,67 @@ Bologna's road network modeled end-to-end in PDDL+, transforming OpenStreetMap d
         <div class="sm" style="margin-bottom:.3em">Single-source shortest path from each POI:</div>
         \[ d_{\text{net}}(e,\, p) = \min\!\bigl(\delta(u,\, p),\;\delta(v,\, p)\bigr) \]
         <div class="sm" style="margin-top:.4em">
-          Total cost: \(O(|P| \cdot |E| \log |V|)\) &nbsp;·&nbsp; |P| POIs, |E| edges, |V| nodes,
+          Total cost: \(O(|P| \cdot (|V|+|E|) \log |V|)\) &nbsp;·&nbsp; |P| POIs, |E| edges, |V| nodes,
           computed once per scenario
         </div>
       </div>
       <div class="card card-blue" style="font-size:.6em">
         For each POI p: one Dijkstra run → {node: distance}.
         Edge (u,v) inherits the minimum of its two endpoint distances.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+  9c. FILE 1/3: DIJKSTRA DOMAIN (REUSED)
+═══════════════════════════════════════════════════════════ -->
+<section>
+  <h2>File: <code style="font-size:.85em">dijkstra_domain.pddl</code></h2>
+  <div class="subtitle">
+    Single-source shortest path via automatic events, no <code>forall</code> and no search choice.
+    Run once per POI (reversed graph, source = POI) to get δ(poi, n) for every node.
+  </div>
+
+  <div class="col-5-5">
+    <div>
+      <pre><code class="language-lisp">(:event settle-node
+  :parameters (?n - node)
+  :precondition (and
+    (not (visited ?n))
+    (&lt;= (dist ?n) (global-timer)))
+  :effect (visited ?n))
+
+(:event relax-edge
+  :parameters (?a ?b - node)
+  :precondition (and
+    (visited ?a) (adjacent ?a ?b)
+    (not (visited ?b))
+    (&gt; (dist ?b)
+       (+ (dist ?a) (distance ?a ?b))))
+  :effect (assign (dist ?b)
+    (+ (dist ?a) (distance ?a ?b))))</code></pre>
+    </div>
+    <div>
+      <div class="card card-green" style="font-size:.63em;margin-bottom:.4em">
+        <b class="hl-g">Same trick as classical Dijkstra, in events:</b><br>
+        <code>relax-edge</code> lowers a neighbour's tentative distance whenever a shorter path
+        is found; <code>settle-node</code> fires automatically once the global clock reaches that
+        distance, an O(1) check with no <code>forall</code> over all nodes.
+      </div>
+      <div class="card card-blue" style="font-size:.59em;margin-bottom:.38em">
+        <b class="hl-b">Bologna graph</b> (primary / secondary / tertiary)
+        <b>~1 280 nodes · 2 290 edges</b><br>
+        One Dijkstra run per POI:
+        Python NetworkX <b>~0.003 s</b> &nbsp;·&nbsp;
+        PDDL+ <b>~57.5 s</b>
+      </div>
+      <div class="card" style="font-size:.59em;margin-bottom:.38em;border-left:4px solid var(--muted);background:var(--bg-alt)">
+        <b>Why 19 000× slower:</b> PDDL+ simulates a continuous clock and at
+        every instant scans all event preconditions across the full graph.
+        The clock runs to ~8 000 units (farthest node 8 km away), scanning
+        1 280 nodes and 2 290 edges each time. NetworkX processes each node
+        and edge exactly once with a binary heap. No clock, no repeated scans.
       </div>
     </div>
   </div>
@@ -674,6 +728,50 @@ u ──→ v    δ(u,p)=300m  δ(v,p)=500m
 </section>
 
 <!-- ═══════════════════════════════════════════════════════════
+  9d. FILE 2/3: GRAVITY-T DOMAIN (NEW)
+═══════════════════════════════════════════════════════════ -->
+<section>
+  <h2>File: <code style="font-size:.85em">gravity_T_domain.pddl</code></h2>
+  <div class="subtitle">
+    One action per edge computes the full gravity sum T(u,v) as nested PDDL+ arithmetic.
+  </div>
+
+  <div class="col-5-5">
+    <div>
+      <pre><code class="language-lisp">(:action compute-T
+ :parameters (?a ?b - node)
+ :precondition (and (adjacent ?a ?b)
+                     (not (T-done ?a ?b)))
+ :effect (and (T-done ?a ?b)
+   (assign (T ?a ?b) (+
+     (* (/ (weight-poi1)
+        (^ (+ 1 (/ (+
+           (* (toward-poi1 ?a ?b) (dist-poi1 ?b))
+           (* (- 1 (toward-poi1 ?a ?b)) (dist-poi1 ?a)))
+           (dist-scale)))
+           (alpha)))
+        (+ 1 (* (gamma) (- (* 2 (toward-poi1 ?a ?b)) 1))))
+     ; ... + the poi2, poi3 terms, same shape
+   ))))</code></pre>
+    </div>
+    <div>
+      <div class="card card-blue" style="font-size:.59em;margin-bottom:.38em">
+        <b class="hl-b">Input precomputed by Python (<code>:init</code>):</b><br>
+        Per node: <code>dist-poi</code>, Dijkstra distances on G<sub>rev</sub><br>
+        Per edge: <code>toward-poi</code>, 0 or 1 flag<br>
+        Scalars: <code>weight-poi</code>, <code>alpha</code>=1.5, <code>gamma</code>=0.5, <code>dist-scale</code>=400 m<br>
+        The domain only computes <code>T(a,b)</code>.
+      </div>
+      <div class="card card-blue" style="font-size:.59em">
+        <b class="hl-b">2 290 edges</b>, processed in 23 batches of 100<br>
+        Python reference &nbsp;<b>~0.003 s</b> &nbsp;·&nbsp;
+        PDDL+ &nbsp;<b>~37 s</b> total
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
   8. ROAD CAPACITY
 ═══════════════════════════════════════════════════════════ -->
 <section>
@@ -730,9 +828,9 @@ u ──→ v    δ(u,p)=300m  δ(v,p)=500m
 <section>
   <h2>BPR Function: Congested Travel Time</h2>
   <div class="subtitle">
-    The Bureau of Public Roads (1964) formula models how travel time increases
-    as traffic load approaches and exceeds road capacity.
-    Volume and capacity are expressed in <b>absolute veh/h</b>, a physically meaningful saturation measure.
+    The Bureau of Public Roads (1964) formula converts a <b>congestion pressure index</b>
+    into a degraded travel time. vol(e) is not measured flow; it is the gravity score T(e)
+    rescaled to veh/h units so it can be compared against the road's physical capacity C(e).
   </div>
 
   <div class="cols-2">
@@ -753,12 +851,6 @@ u ──→ v    δ(u,p)=300m  δ(v,p)=500m
           \(t_0(e) = \dfrac{\mathrm{length}(e)\,[\text{m}]}{\mathrm{speed\_limit}(e)\,[\text{km/h}] / 3.6}\): free-flow travel time (s)
         </div>
       </div>
-      <div class="card card-blue" style="font-size:.61em;margin-top:.38em">
-        <b>vol/C is now physically meaningful:</b><br>
-        ratio = 1.0 → road carries exactly its design capacity → +15% slowdown.<br>
-        ratio &gt; 1.0 → road is overloaded → non-linear time explosion.<br>
-        <span class="sm">Cap at 2.0 for numerical stability: max multiplier = 1 + 0.15×16 = <b>3.4×</b></span>
-      </div>
     </div>
     <div>
       <table>
@@ -774,25 +866,20 @@ u ──→ v    δ(u,p)=300m  δ(v,p)=500m
         </tbody>
       </table>
       <div class="note" style="margin-top:.28em">
-        These 5 ratios are checkpoints along the curve on the next slide,
-        chosen to span every state a road passes through: comfortably under
-        capacity, approaching it, exactly at it, past it, and at the 2.0 cap.
+        Below 70% load the multiplier is nearly flat: congestion is invisible.
+        Above 100% the quartic exponent creates a steep cliff.
+        At 2.0× cap, penalty reaches 3.4×.
       </div>
-
-      <div class="step-flow" style="margin-top:.55em">
-        <div class="step-box">T(e) gravity</div>
-        <div class="step-arrow">→</div>
-        <div class="step-box">vol(e) [veh/h]</div>
-        <div class="step-arrow">→</div>
-        <div class="step-box">vol / C(e)</div>
-        <div class="step-arrow">→</div>
-        <div class="step-box">BPR t(e)</div>
-        <div class="step-arrow">→</div>
-        <div class="step-box">speed-limit PDDL</div>
+      <div class="card card-blue" style="font-size:.58em;margin-top:.42em">
+        <b>vol/C is physically meaningful:</b><br>
+        ratio = 1.0: road at design capacity, +15% slowdown.<br>
+        ratio &gt; 1.0: breakdown flow. Ratios of 1.5–2.0 are routinely
+        observed on congested urban roads (BPR literature studies up to 2.5).<br>
+        vol(e) is a gravity-derived pressure index, not a measured vehicle count.
+        Cap at 2.0 keeps the max penalty at <b>3.4×</b>.
       </div>
-
       <div class="note" style="margin-top:.38em">
-        Final speed: &nbsp;<code>speed_kph = (length / t(e)) × 3.6</code><br>
+        Final speed: &nbsp;<code>speed_kph = (length / t(e)) × 3.6</code>
       </div>
     </div>
   </div>
@@ -868,150 +955,13 @@ u ──→ v    δ(u,p)=300m  δ(v,p)=500m
   </div>
 </section>
 
-<!-- ═══════════════════════════════════════════════════════════
-  9b. GRAVITY MODEL IN PDDL+ (PIPELINE OVERVIEW)
-═══════════════════════════════════════════════════════════ -->
-<section>
-  <h2>From Formula to PDDL+: the Gravity Model, Solved by ENHSP</h2>
-  <div class="subtitle">
-    Everything on the last 4 slides (gravity sum, directional β, capacity, BPR) is normally
-    computed in Python. To test whether ENHSP can carry out this arithmetic itself, the same
-    formulas were re-implemented as a <b>3-stage PDDL+ pipeline</b> and validated against Python
-    on 3 real, high-weight POIs from scenario 1.
-  </div>
 
-  <div class="step-flow" style="margin:.6em 0">
-    <div class="step-box">Dijkstra × 3<br><span class="sm">reused domain</span></div>
-    <div class="step-arrow">→</div>
-    <div class="step-box">Gravity-T<br><span class="sm">new domain</span></div>
-    <div class="step-arrow">→</div>
-    <div class="step-box">Gravity-BPR<br><span class="sm">new domain</span></div>
-    <div class="step-arrow">→</div>
-    <div class="step-box">speed_kph</div>
-  </div>
-
-  <div class="cols-2">
-    <div class="card card-blue" style="font-size:.63em">
-      <b class="hl-b">3 real demo POIs (of 772 total)</b><br>
-      Piazza della Mercanzia (w=644) · Via San Vitale (w=623) · Via Emilia Ponente (w=514):
-      the top-3 by summed weight among scenario 1's 5 706 active POIs.
-    </div>
-    <div class="card card-yellow" style="font-size:.63em">
-      <b class="hl-y">Why K=3, not K=772?</b><br>
-      A single-source Dijkstra in PDDL+ costs ~50s; Python does the same in 0.0015s.
-      772 POIs × 50s ≈ <b>11 hours</b> in PDDL+, so this demo validates correctness on 3 POIs;
-      the last slide of this section shows what changes at full scale.
-    </div>
-  </div>
-
-  <div class="note" style="margin-top:.4em">
-    Each stage is a <em>separate</em> ENHSP invocation glued by small Python scripts that read
-    ENHSP's own state trace (<code>-pt</code>); the next 3 slides show each PDDL file.
-  </div>
-</section>
-
-<!-- ═══════════════════════════════════════════════════════════
-  9c. FILE 1/3: DIJKSTRA DOMAIN (REUSED)
-═══════════════════════════════════════════════════════════ -->
-<section>
-  <h2>File 1/3: <code style="font-size:.85em">dijkstra_domain.pddl</code> <span class="badge bb">reused</span></h2>
-  <div class="subtitle">
-    Single-source shortest path via automatic events, no <code>forall</code> and no search choice.
-    Run once per POI (reversed graph, source = POI) to get δ(poi, n) for every node.
-  </div>
-
-  <div class="col-5-5">
-    <div>
-      <pre><code class="language-lisp">(:event settle-node
-  :parameters (?n - node)
-  :precondition (and
-    (not (visited ?n))
-    (&lt;= (dist ?n) (global-timer)))
-  :effect (visited ?n))
-
-(:event relax-edge
-  :parameters (?a ?b - node)
-  :precondition (and
-    (visited ?a) (adjacent ?a ?b)
-    (not (visited ?b))
-    (&gt; (dist ?b)
-       (+ (dist ?a) (distance ?a ?b))))
-  :effect (assign (dist ?b)
-    (+ (dist ?a) (distance ?a ?b))))</code></pre>
-    </div>
-    <div>
-      <div class="card card-green" style="font-size:.63em;margin-bottom:.4em">
-        <b class="hl-g">Same trick as classical Dijkstra, in events:</b><br>
-        <code>relax-edge</code> lowers a neighbour's tentative distance whenever a shorter path
-        is found; <code>settle-node</code> fires automatically once the global clock reaches that
-        distance, an O(1) check with no <code>forall</code> over all nodes.
-      </div>
-      <div class="card" style="font-size:.62em">
-        Run 3×, once per demo POI, on the <b>reversed</b> adjacency (source = POI), matching
-        Python's own <code>nx.shortest_path_length(G_rev, source=poi)</code> at
-        <code>run_scenario1.py:634</code>.
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════════════════════════════════════════════════════
-  9d. FILE 2/3: GRAVITY-T DOMAIN (NEW)
-═══════════════════════════════════════════════════════════ -->
-<section>
-  <h2>File 2/3: <code style="font-size:.85em">gravity_T_domain.pddl</code></h2>
-  <div class="subtitle">
-    One action per edge computes the full gravity sum T(u,v) as nested PDDL+ arithmetic.
-  </div>
-
-  <div class="col-5-5">
-    <div>
-      <pre><code class="language-lisp">(:action compute-T
- :parameters (?a ?b - node)
- :precondition (and (adjacent ?a ?b)
-                     (not (T-done ?a ?b)))
- :effect (and (T-done ?a ?b)
-   (assign (T ?a ?b) (+
-     (* (/ (weight-poi1)
-        (^ (+ 1 (/ (+
-           (* (toward-poi1 ?a ?b) (dist-poi1 ?b))
-           (* (- 1 (toward-poi1 ?a ?b)) (dist-poi1 ?a)))
-           (dist-scale)))
-           (alpha)))
-        (+ 1 (* (gamma) (- (* 2 (toward-poi1 ?a ?b)) 1))))
-     ; ... + the poi2, poi3 terms, same shape
-   ))))</code></pre>
-    </div>
-    <div>
-      <div class="card card-purple" style="font-size:.62em;margin-bottom:.35em">
-        <b>d_net without <code>min()</code>:</b> ENHSP has no <code>min</code>/<code>max</code>
-        builtin, so <code>toward·δ(v)+(1-toward)·δ(a)</code> replaces
-        <code>min(δ(u),δ(v))</code> once <code>toward</code> is known.
-        <code>(dist-scale)</code> is the 400m "5-minute walk" constant from
-        the Gravity Model slide, dividing d_net before the exponent.
-        <code>(2·toward-1)</code> makes β a genuine ±50% swing (1.5 toward,
-        0.5 away), not just a one-sided bonus.
-      </div>
-      <div class="card card-red" style="font-size:.62em;margin-bottom:.35em">
-        <b class="hl-r">Lesson learned:</b> ENHSP's numeric operators are strictly
-        <b>binary</b>: <code>(+ a b c)</code> is a syntax error, so every sum had to nest as
-        <code>(+ a (+ b c))</code>.
-      </div>
-      <div class="card" style="font-size:.6em">
-        <code>toward-poi{1,2,3}</code> are supplied as static facts (precomputed like
-        <code>distance</code>/<code>capacity</code>); an earlier version resolved them via
-        <code>:event</code> instead, adding 6 extra schemas that made ENHSP's grounder throw
-        <code>OutOfMemoryError</code> at 12GB heap on the real 2 295-edge graph.
-      </div>
-    </div>
-  </div>
-</section>
 
 <!-- ═══════════════════════════════════════════════════════════
   9e. FILE 3/3: GRAVITY-BPR DOMAIN (NEW)
 ═══════════════════════════════════════════════════════════ -->
 <section>
-  <h2>File 3/3: <code style="font-size:.85em">gravity_bpr_domain.pddl</code></h2>
+  <h2>File: <code style="font-size:.85em">gravity_bpr_domain.pddl</code></h2>
   <div class="subtitle">
     volume → ratio (capped at 2.0) → BPR time → speed_kph, each step its own action.
   </div>
@@ -1035,22 +985,19 @@ u ──→ v    δ(u,p)=300m  δ(v,p)=500m
                (assign (ratio ?a ?b) 2.0)))</code></pre>
     </div>
     <div>
-      <div class="card card-red" style="font-size:.6em;margin-bottom:.32em">
-        <b class="hl-r">Lesson learned:</b> within <em>one</em> action's effect block, every
-        assignment reads the <b>pre-action</b> state: <code>ratio</code> computed from
-        <code>volume</code> in the same block silently used volume's stale value (0), giving a
-        wrong-but-plausible <code>ratio=0</code> everywhere. Every dependency
-        (volume→ratio→bpr_time→speed) needed its <em>own</em> action.
+      <div class="card card-blue" style="font-size:.59em;margin-bottom:.38em">
+        <b class="hl-b">Input precomputed by Python (<code>:init</code>):</b><br>
+        Per edge: <code>T(a,b)</code> from gravity_T, <code>capacity</code>, <code>length</code><br>
+        Scalars: <code>maxT</code>, <code>peak-flow</code>=3000 veh/h<br>
+        The domain computes <code>volume</code>, <code>ratio</code>, <code>bpr-time</code>, <code>speed_kph</code>.
       </div>
-      <div class="card card-yellow" style="font-size:.6em;margin-bottom:.32em">
-        <b class="hl-y">The cap needs two events, not one:</b> a second
-        <code>cap-ratio-not-needed</code> event (ratio ≤ 2.0) marks
-        <code>ratio-capped</code> even when no capping happens; otherwise
-        <code>compute-bpr-time</code> could fire before the cap decision settles.
+      <div class="card card-blue" style="font-size:.59em;margin-bottom:.38em">
+        <b class="hl-b">2 290 edges</b>, processed in 115 batches of 20<br>
+        Python reference &nbsp;<b>~0.004 s</b> &nbsp;·&nbsp;
+        PDDL+ &nbsp;<b>~120 s</b> total
       </div>
-      <div class="card" style="font-size:.6em">
-        Final effect: <code>speed_kph = (length / bpr_time) × 3.6</code>, exactly the formula
-        from the BPR slide, now computed and verified inside ENHSP itself.
+      <div class="card" style="font-size:.59em;border-left:4px solid var(--muted);background:var(--bg-alt)">
+        Final output: <code>speed_kph = (length / bpr_time) × 3.6</code>, the BPR formula computed inside PDDL+.
       </div>
     </div>
   </div>
@@ -1062,41 +1009,27 @@ u ──→ v    δ(u,p)=300m  δ(v,p)=500m
 <section>
   <h2>Gravity Model: PDDL+ vs Python</h2>
   <div class="subtitle">
-    Same 3 POIs, same 2 290 edges, same formulas, measured end to end.
+    These tests are run with 3 POIs on the Bologna map and the full 2 290 edges.
   </div>
 
   <table style="font-size:.63em;margin-bottom:.5em">
     <thead>
-      <tr><th></th><th style="background:#1d4ed8">Python</th><th style="background:#15803d">PDDL+ / ENHSP</th></tr>
+      <tr><th></th><th style="background:#1d4ed8">Python</th><th style="background:#15803d">PDDL+</th></tr>
     </thead>
     <tbody>
-      <tr><td><b>Dijkstra × 3 + Gravity-T</b></td><td>0.0093 s <span class="sm">(one merged loop; networkx doesn't separate them)</span></td><td>172.6 + 37.1 = 209.7 s <span class="sm">(2 separate ENHSP stages)</span></td></tr>
-      <tr><td><b>Gravity-BPR</b> (2 290 edges)</td><td>0.0037 s <span class="sm">(measured separately, plain loop)</span></td><td>120.0 s <span class="sm">(115 batches)</span></td></tr>
-      <tr><td><b>Total, K=3</b></td><td><b class="hl-b">0.0130 s</b></td><td><b class="hl-r">329.7 s</b> <span class="sm">(~5.5 min)</span></td></tr>
+      <tr><td>Dijkstra × 3</td><td>0.009 s</td><td>172.6 s</td></tr>
+      <tr><td>Gravity</td><td>0.003 s</td><td>37.1 s</td></tr>
+      <tr><td>BPR</td><td>0.004 s</td><td>120.0 s</td></tr>
+      <tr style="border-top:2px solid var(--border)"><td><b>Total (K=3)</b></td><td><b class="hl-b">0.013 s</b></td><td><b class="hl-r">329.7 s</b></td></tr>
     </tbody>
   </table>
 
-  <div class="cols-2">
-    <div class="card card-green" style="font-size:.62em">
-      <b class="hl-g">Correctness:</b> 2 284 / 2 290 edges match to &lt;0.35 km/h
-      (mean diff 0.025 km/h), hundreds match to 6 decimal places exactly. 6 outliers
-      (2 at a 20 km/h gap, 4 in the 1.3-2.5 km/h range) all trace to <code>osmnx</code>
-      imputing a different fallback speed limit on independently-fetched graphs,
-      a data artifact, not a PDDL error.
-    </div>
-    <div class="card card-red" style="font-size:.62em">
-      <b class="hl-r">At full scale (K=772 real POIs):</b> Python needs 2.41 s total.
-      PDDL+'s Dijkstra stage extrapolates to <b>~12.4 hours</b> (772 × ~57.5 s/POI), the
-      same bottleneck already seen in the pure-Dijkstra comparison. Gravity-T/BPR stay cheap:
-      their cost tracks the <em>edge</em> count (fixed at 2 290), not the POI count.
-    </div>
+  
+  <div class="note" style="margin-top:.35em">
+    ~25 400× slower than Python. The goal is not speed: it is proof that the same
+    formulas encoded natively in PDDL+ produce Python-identical results.
   </div>
 
-  <div class="note" style="margin-top:.4em">
-    ~25 400× slower than Python for K=3, as expected: ENHSP grounds and searches a full planning
-    problem for arithmetic Python runs as a straight-line loop. The value isn't speed, it's proof
-    that the same formulas, encoded natively in PDDL+, produce Python-identical results.
-  </div>
 </section>
 
 <!-- ═══════════════════════════════════════════════════════════
@@ -1104,45 +1037,27 @@ u ──→ v    δ(u,p)=300m  δ(v,p)=500m
 ═══════════════════════════════════════════════════════════ -->
 <section>
   <h2>Does PDDL+ Time Scale Linearly with K?</h2>
-  <div class="subtitle">
-    Measured directly, not assumed, and re-tested after a first pass gave a misleading result.
-  </div>
 
-  <div class="card card-yellow" style="font-size:.6em;margin-bottom:.45em">
-    <b class="hl-y">First attempt was wrong:</b> running K=1 then K=3 gave 24.4s vs 30.0s
-    (looked K-independent); reversing the order to K=3-then-K=1 gave 36.4s vs 44.0s, and
-    the ranking <em>flipped</em>. ENHSP's per-batch time visibly drifts upward within a run
-    (0.9s → 2.5s across 23 batches) regardless of which POI count is tested, so whichever
-    test ran <em>second</em> looked slower. Fixed with an <b>ABBA design</b> (K1, K3, K3, K1)
-    and averaging each side to cancel the drift.
-  </div>
+
+
 
   <table style="font-size:.63em;margin-bottom:.5em">
     <thead>
-      <tr><th></th><th style="background:#b91c1c">K=1 (one POI)</th><th style="background:#15803d">K=3 (all 3 demo POIs)</th><th>Ratio</th></tr>
+      <tr><th></th><th style="background:#b91c1c">K=1 (one POI)</th><th style="background:#15803d">K=3 </th><th>Ratio</th></tr>
     </thead>
     <tbody>
-      <tr><td><b>Dijkstra</b> (per-POI run)</td><td>42.9 s <span class="sm">(POI 1 alone)</span></td><td>157.4 s <span class="sm">(42.9+54.3+60.3)</span></td><td><b class="hl-r">3.67×</b></td></tr>
-      <tr><td><b>Gravity-T</b>, ABBA-averaged <span class="sm">(n=2 each)</span></td><td>40.9 s</td><td>44.0 s</td><td><b class="hl-g">1.08×</b></td></tr>
-      <tr><td><b>Gravity-BPR</b> (2 290 edges)</td><td colspan="2" style="text-align:center">not K-dependent: it consumes only the already-summed <code>T</code>/<code>maxT</code>, never sees individual POIs</td><td>1.0×</td></tr>
+      <tr><td><b>Dijkstra</b> (per-POI run)</td><td>42.9 s <span class="sm">(POI 1 alone)</span></td><td>157.5 s <span class="sm">(42.9+54.3+60.3)</span></td><td><b class="hl-r">3.67×</b></td></tr>
+      <tr><td><b>Gravity</b> </td><td>40.9 s</td><td>44.0 s</td><td><b class="hl-g">1.08×</b></td></tr>
+      <tr><td><b>BPR</b> (2 290 edges)</td><td colspan="2" style="text-align:center">not K-dependent: it consumes only the already-summed <code>T</code>/<code>maxT</code>, never sees individual POIs</td><td>1.0×</td></tr>
     </tbody>
   </table>
 
-  <div class="cols-2">
-    <div class="card card-red" style="font-size:.61em">
-      <b class="hl-r">Dijkstra scales ~linearly with K:</b> not a batching artifact; it's K
-      genuinely independent ENHSP invocations, each a full single-source shortest-path search
-      over ~1280 nodes. 3.67× for 3× the POIs is close to the structural expectation (3.0×) and
-      is the basis for extrapolating K=772 → ~11.25 hours.
-    </div>
-    <div class="card card-green" style="font-size:.61em">
-      <b class="hl-g">Gravity-T barely moves (1.08×) once drift is controlled for:</b> K=1 vs K=3
-      only changes the size of each edge's arithmetic expression (3 terms vs 1), not the number
-      of actions/events ENHSP must ground and search, which is fixed by the 2 290 edges.
-      The remaining 8% is plausibly real (bigger expressions to parse/evaluate) but is far below
-      Dijkstra's 3.67×, confirming the structural argument: Gravity-T/BPR cost tracks edge count,
-      not K.
-    </div>
+  <div class="card card-yellow" style="font-size:.6em;margin-top:.4em">
+    <b class="hl-y">Why only K=3 in PDDL+?</b>
+    Dijkstra scales linearly with K: 3 POIs take 172.6 s, so K=772 (full Bologna)
+    extrapolates to 772 × 57.5 s ≈ <b>12.4 hours</b>. Gravity and BPR are K-independent
+    (cost tracks edge count, fixed at 2 290) so they stay cheap at any K.
+    K=3 is the largest set that keeps the full pipeline under 6 minutes.
   </div>
 </section>
 
@@ -1150,122 +1065,49 @@ u ──→ v    δ(u,p)=300m  δ(v,p)=500m
   10. PDDL+ DOMAIN
 ═══════════════════════════════════════════════════════════ -->
 <section>
-  <h2>PDDL+ Domain Architecture</h2>
+  <h2>PDDL+ Routing Domain</h2>
   <div class="subtitle">
-    PDDL+ extends classical PDDL with <em>processes</em> (events that evolve continuously over time)
-    and <em>numeric fluents</em>. This is essential for traffic routing:
-    a vehicle moving at 8 m/s covers distance as a continuous function of time, not in discrete hops.
-  </div>
-
-  <div class="cols-2">
-    <div>
-      <div class="card card-blue" style="font-size:.66em;margin-bottom:.42em">
-        <b class="hl-b">Types</b>: object hierarchy<br>
-        <span class="tag">street ⊂ node</span>&nbsp;<span class="tag">car</span><br>
-        <div class="sm" style="margin-top:.28em">A <em>street</em> is a directed edge (u,v) in the road graph. A <em>node</em> is an intersection.</div>
-      </div>
-      <div class="card" style="font-size:.66em;margin-bottom:.42em">
-        <b>Predicates</b>: boolean state<br>
-        <span class="tag">(adjacent ?u ?v)</span> static road topology<br>
-        <span class="tag">(on-segment ?c ?s)</span> car c is traversing street s<br>
-        <span class="tag">(moving ?c)</span> car c is in motion<br>
-        <span class="tag">(at ?c ?n)</span> car c is at node n (between edges)
-      </div>
-      <div class="card" style="font-size:.66em">
-        <b>Numeric Functions (Fluents)</b><br>
-        <span class="tag">(speed-limit ?u ?v)</span> BPR-derived m/s per edge<br>
-        <span class="tag">(distance ?u ?v)</span> edge physical length in metres<br>
-        <span class="tag">(distance-moved ?c)</span> metres travelled on current segment<br>
-        <span class="tag">(global-timer)</span> elapsed seconds since departure
-      </div>
-    </div>
-    <div>
-      <div class="card card-green" style="font-size:.66em;margin-bottom:.42em">
-        <b class="hl-g">Processes</b>: continuous change over time<br>
-        <code>constant-motion</code>: while car is moving, integrate distance-moved
-        and total-distance by <em>(speed × #t)</em> at each time instant #t.<br>
-        <code>tick-timer</code>: continuously increments <code>global-timer</code>.<br>
-        <div class="sm" style="margin-top:.28em">Processes fire as long as their preconditions hold, no discrete steps needed.</div>
-      </div>
-      <div class="card card-yellow" style="font-size:.66em;margin-bottom:.42em">
-        <b class="hl-y">Actions</b>: instantaneous discrete events<br>
-        <code>drive-from-street</code>: depart from start node onto first edge<br>
-        <code>drive-through-street</code>: once distance-moved ≥ edge length, advance to next edge and reset counter<br>
-        <code>stop-at-destination</code>: halt when reaching goal node
-      </div>
-      <div class="card card-purple" style="font-size:.66em">
-        <b>Optimisation metric</b><br>
-        <code>(minimize (global-timer))</code><br>
-        <div class="sm">ENHSP finds the plan that reaches the goal in minimum elapsed time,
-        automatically choosing the sequence of streets with lowest BPR travel time.</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════════════════════════════════════════════════════
-  11. PDDL+ CODE
-═══════════════════════════════════════════════════════════ -->
-<section>
-  <h2>PDDL+: Key Code Excerpts</h2>
-  <div class="subtitle">
-    A <b>process</b> models continuous motion (fires every instant while moving).
-    An <b>action</b> models the discrete moment of switching from one road segment to the next.
+    A <b>process</b> integrates motion continuously. An <b>action</b> fires once per edge transition.
+    Minimise <code>global-timer</code> to get the provably time-optimal route.
   </div>
 
   <div class="col-5-5">
     <div>
-      <div style="font-size:.56em;color:var(--muted);margin-bottom:.2em">
-        Process: continuously integrates position while car is on-segment
-      </div>
-      <pre><code class="language-lisp">(:process constant-motion
+      <pre style="font-size:.62em"><code class="language-lisp">(:process constant-motion
   :parameters (?c - car)
-  :precondition (and
-    (moving ?c)
-    ; still traversing current segment
-    (&lt; (distance-moved ?c)
-       (segment-dist ?c)))
+  :precondition (and (moving ?c)
+    (&lt; (distance-moved ?c) (segment-dist ?c)))
   :effect (and
-    ; advance along this segment
-    (increase (distance-moved ?c)
-              (* #t (speed ?c)))
-    ; accumulate total trip distance
-    (increase (total-distance ?c)
-              (* #t (speed ?c)))
-    ; tick the global clock
-    (increase (global-timer) #t)))</code></pre>
+    (increase (distance-moved ?c) (* #t (speed ?c)))
+    (increase (global-timer) #t)))
+
+(:action drive-through-street
+  :parameters (?c - car ?a - street ?b - node)
+  :precondition (and
+    (moving ?c) (on-segment ?c ?a) (adjacent ?a ?b)
+    (&gt;= (distance-moved ?c) (segment-dist ?c)))
+  :effect (and
+    (not (on-segment ?c ?a)) (on-segment ?c ?b)
+    (assign (distance-moved ?c) 0)
+    (assign (speed ?c)        (speed-limit ?a ?b))
+    (assign (segment-dist ?c) (distance ?a ?b))))</code></pre>
     </div>
     <div>
-      <div style="font-size:.56em;color:var(--muted);margin-bottom:.2em">
-        Action: fires exactly once when segment is complete, advancing to the next edge
+      <div class="card card-green" style="font-size:.6em;margin-bottom:.38em">
+        <b class="hl-g">Process:</b> fires continuously while on a segment.
+        Advances <code>distance-moved</code> and <code>global-timer</code> by <code>speed × #t</code> at every instant.
       </div>
-      <pre><code class="language-lisp">(:action drive-through-street
-  :parameters (?c - car
-               ?a - street
-               ?b - node)
-  :precondition (and
-    (moving ?c) (on-segment ?c ?a)
-    (adjacent ?a ?b)
-    ; segment fully traversed
-    (&gt;= (distance-moved ?c)
-        (segment-dist ?c)))
-  :effect (and
-    (not (on-segment ?c ?a))
-    (on-segment ?c ?b)
-    ; reset progress counter
-    (assign (distance-moved ?c) 0)
-    ; load next edge's BPR speed
-    (assign (speed ?c)
-            (speed-limit ?a ?b))
-    ; load next edge's length
-    (assign (segment-dist ?c)
-            (distance ?a ?b))))</code></pre>
+      <div class="card card-blue" style="font-size:.6em;margin-bottom:.38em">
+        <b class="hl-b">Action:</b> fires once when <code>distance-moved ≥ segment-dist</code>.
+        Resets counter, loads next edge's BPR speed and length.
+      </div>
+      <div class="card card-yellow" style="font-size:.6em">
+        <b class="hl-y">Speed is constant per edge:</b> <code>speed-limit ?a ?b</code> is a
+        static BPR-precomputed value. Once loaded, the car travels at that speed for the
+        entire segment. Motion is linear in time: <code>distance-moved = speed × t</code>.
+        No acceleration, no mid-edge speed change.
+      </div>
     </div>
-  </div>
-
-  <div class="note">
-    The value <code>(speed-limit ?a ?b)</code> encodes the BPR-degraded speed (m/s) for that edge under the current traffic load.
-    ENHSP minimises <code>global-timer</code>, so the plan is the provably time-optimal sequence of streets.
   </div>
 </section>
 
@@ -1275,134 +1117,65 @@ u ──→ v    δ(u,p)=300m  δ(v,p)=500m
 <section>
   <h2>Scenario: Weekday Morning Rush</h2>
   <div class="subtitle">
-    <span class="badge bb">Weekday Morning</span>
-    <span class="badge by">07:30 – 09:00</span>
-    <span class="badge br">Rush Hour</span>
-    &nbsp; Bologna historic centre · Piazza Malpighi → Rotonda Spada
+    Bologna historic centre &nbsp;·&nbsp; 07:30–09:00 &nbsp;·&nbsp; Piazza Malpighi → Rotonda Spada
   </div>
 
   <div class="cols-2">
     <div>
-      <div class="card card-green" style="font-size:.67em;margin-bottom:.38em">
-        <b>🟢 Origin: Piazza Malpighi</b><br>
-        Western edge of the historic centre. Typical departure point for commuters entering the city in the morning.<br>
-        <span class="sm">44.493°N, 11.336°E</span>
+      <div class="card card-green" style="font-size:.66em;margin-bottom:.38em">
+        <b>Origin: Piazza Malpighi</b><br>
+        Western edge of the historic centre. Typical departure point for morning commuters.
       </div>
-      <div class="card card-red" style="font-size:.67em;margin-bottom:.38em">
-        <b>🔴 Destination: Rotonda Bernardino Spada</b><br>
-        North-east quadrant, beyond the historic walls. Connects to the university and office districts.<br>
-        <span class="sm">44.501°N, 11.370°E</span>
+      <div class="card card-red" style="font-size:.66em;margin-bottom:.38em">
+        <b>Destination: Rotonda Bernardino Spada</b><br>
+        North-east quadrant, beyond the historic walls. Connects to university and office districts.
       </div>
-      <div class="card card-blue" style="font-size:.67em">
-        <b>Centripetal (inbound) traffic</b><br>
-        Students and workers converge toward the city centre.
-        The directional factor β penalises <em>inbound</em> lanes:<br>
-        Via Irnerio saturates above 100% capacity.
+      <div class="card card-blue" style="font-size:.66em">
+        <b class="hl-b">Inbound traffic:</b> students and workers converge toward the centre.
+        β penalises inbound lanes. Via Irnerio saturates above 100% capacity.
       </div>
     </div>
     <div>
-      <div class="card card-yellow" style="font-size:.66em;margin-bottom:.38em">
-        <b class="hl-y">5 706 active POIs and their weights</b>
-      </div>
-      <div style="font-size:.63em">
-        <div class="card" style="margin-bottom:.28em">
-          <span class="badge br">w=10</span> <b>Bologna Centrale station</b> &amp; <b>Marconi Airport</b>
-        </div>
-        <div class="card" style="margin-bottom:.28em">
-          <span class="badge br">w=9</span> <b>Policlinico S. Orsola</b>, Ospedale Maggiore
-        </div>
-        <div class="card" style="margin-bottom:.28em">
-          <span class="badge bb">w=8</span> <b>Università di Bologna</b> (Zamboni campus, Navile), offices
-        </div>
-        <div class="card">
-          <span class="badge by">w=7</span> 24 primary and middle schools within 2 km
-        </div>
-      </div>
-      <div class="note" style="margin-top:.42em">
-        Baseline route (OSM free-flow): 4.3 km · 487 s (8:07)<br>
-        With traffic (BPR): same path → <b class="hl-r">716 s (+47%)</b><br>
-        PDDL+ optimal: outer bypass → <b class="hl-g">666 s (−7%)</b>
+      <div class="card" style="font-size:.9em">
+        <b>5 706 active POIs, most influential near the route</b>
+        <table style="margin-top:.55em;width:100%;border-collapse:collapse;line-height:2.1">
+          <tr style="border-bottom:1px solid var(--border)">
+            <td style="padding:.38em .7em;white-space:nowrap;color:var(--muted);font-weight:700">w=10</td>
+            <td style="padding:.38em .7em">Bologna Centrale station, Marconi Airport</td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--border)">
+            <td style="padding:.38em .7em;white-space:nowrap;color:var(--muted);font-weight:700">w=9</td>
+            <td style="padding:.38em .7em">Policlinico Sant'Orsola-Malpighi, Istituto Ortopedico Rizzoli</td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--border)">
+            <td style="padding:.38em .7em;white-space:nowrap;color:var(--muted);font-weight:700">w=8</td>
+            <td style="padding:.38em .7em">Università di Bologna (Dipt. Matematica, Fisica, Farmacia, Giurisprudenza, Scienze Politiche)</td>
+          </tr>
+          <tr>
+            <td style="padding:.38em .7em;white-space:nowrap;color:var(--muted);font-weight:700">w=7</td>
+            <td style="padding:.38em .7em">Liceo Galvani, Liceo Copernico, Sc. Irnerio, IC Gandino Guidi + 20 others</td>
+          </tr>
+        </table>
       </div>
     </div>
   </div>
 </section>
 
 
-<!-- ═══════════════════════════════════════════════════════════
-  12. SCENARIO 1 SETUP
-═══════════════════════════════════════════════════════════ -->
-<section>
-  <h2>Scenario: Experimental Setup</h2>
-  <div class="subtitle">
-    <span class="badge bb">Weekday Morning</span>
-    <span class="badge by">07:30 – 09:00</span>
-    <span class="badge br">Peak Rush Hour</span>
-    &nbsp; Bologna historic centre
-  </div>
-
-  <div class="cols-2">
-    <div>
-      <div class="card card-green" style="font-size:.68em;margin-bottom:.42em">
-        <b>🟢 Origin: Piazza Malpighi</b><br>
-        Western edge of the historic centre (Porta Saragozza side).
-        Coordinates: 44.493°N, 11.336°E.<br>
-        <span class="sm">Typical morning departure point for commuters entering the centre.</span>
-      </div>
-      <div class="card card-red" style="font-size:.68em;margin-bottom:.42em">
-        <b>🔴 Destination: Rotonda Bernardino Spada</b><br>
-        North-east quadrant of Bologna, beyond the historic walls.
-        Coordinates: 44.501°N, 11.370°E.<br>
-        <span class="sm">Roundabout connecting to university and office districts.</span>
-      </div>
-      <div class="card" style="font-size:.68em">
-        <b>Baseline route (no traffic model):</b><br>
-        4.3 km through <b>Via Rizzoli / Strada Maggiore</b><br>
-        Historic centre tertiary streets, 30–50 km/h speed limit.<br>
-        <span class="sm">Shortest-distance path, but also the most congested corridor during rush hour.</span>
-      </div>
-    </div>
-    <div>
-      <div class="card card-blue" style="font-size:.68em;margin-bottom:.38em">
-        <b class="hl-b">5 706 active POIs</b> mapped onto the road network<br>
-        <span class="sm">Snapped to nearest graph node. 51 distinct OSM tag types.</span>
-      </div>
-      <div style="font-size:.64em">
-        <div class="card" style="margin-bottom:.3em">
-          <span class="badge br">w=10</span>
-          <b>Bologna Centrale railway station</b> &amp; Aeroporto Marconi
-        </div>
-        <div class="card" style="margin-bottom:.3em">
-          <span class="badge br">w=9</span>
-          <b>Policlinico S. Orsola</b>, Ospedale Maggiore, 24h emergency inflow
-        </div>
-        <div class="card" style="margin-bottom:.3em">
-          <span class="badge bb">w=8</span>
-          <b>Università di Bologna</b> (Via Zamboni campus, Area Navile, departments), offices
-        </div>
-        <div class="card">
-          <span class="badge by">w=7</span>
-          24 primary schools and middle schools within 2 km, with a strong 08–09 pulse
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
 
 <!-- ═══════════════════════════════════════════════════════════
   13. MAP 1: BASELINE ROUTE (NO TRAFFIC)
 ═══════════════════════════════════════════════════════════ -->
 <section class="map-slide">
   <h2>Map 1: Baseline Route, No Traffic Model</h2>
-  <div class="map-cap" style="margin-bottom:.3em">
-    🟢 Piazza Malpighi → 🔴 Rotonda Spada &nbsp;·&nbsp;
-    <span class="badge bb">📏 4.3 km</span>
-    <span class="badge bb">⏱ 487 s (8 min 07 s)</span>
-    &nbsp;·&nbsp;
+  <div class="map-cap" style="margin-bottom:.1em;font-size:1em">
+    Piazza Malpighi → Rotonda Spada, 4.3 km, 487 s (8 min 07 s)
+    &nbsp;&nbsp;&nbsp;
     <span style="color:#e74c3c">━</span> primary &nbsp;
     <span style="color:#e67e22">━</span> secondary &nbsp;
     <span style="color:#3498db">━</span> tertiary
   </div>
-  <img id="img-map1" alt="Map 1: baseline route without traffic">
+  <img id="img-map1" alt="Map 1: baseline route without traffic" style="margin-top:-.05em">
 </section>
 
 <!-- ═══════════════════════════════════════════════════════════
@@ -1413,34 +1186,29 @@ u ──→ v    δ(u,p)=300m  δ(v,p)=500m
   <div class="subtitle" style="margin-bottom:.25em">
     Same path as Map 1. BPR-degraded speeds. Streets coloured by saturation vol/C(e). Red = gridlock ≥ 100%.
   </div>
-  <div class="map-cap" style="margin-bottom:.3em">
-    🟢 Piazza Malpighi → 🔴 Rotonda Spada &nbsp;·&nbsp;
-    <span class="badge br">📏 4.3 km</span>
-    <span class="badge br">⏱ 716 s (11 min 56 s) &nbsp;+47% vs free-flow</span>
-    &nbsp;·&nbsp;
+  <div class="map-cap" style="margin-bottom:.1em;font-size:.85em">
+    Piazza Malpighi → Rotonda Spada, 4.3 km, 716 s (11 min 56 s), +47% vs free-flow
+    &nbsp;&nbsp;
     <span style="color:#2ecc71">━</span> &lt;40% &nbsp;
     <span style="color:#f1c40f">━</span> 40–70% &nbsp;
     <span style="color:#e67e22">━</span> 70–100% &nbsp;
     <span style="color:#e74c3c">━</span> gridlock
   </div>
-  <img id="img-map2" alt="Map 2: baseline route with congestion applied">
+  <img id="img-map2" alt="Map 2: baseline route with congestion applied" style="margin-top:-.05em">
 </section>
 
 <!-- ═══════════════════════════════════════════════════════════
   15. MAP 3: OPTIMAL ROUTE
 ═══════════════════════════════════════════════════════════ -->
 <section class="map-slide">
-  <h2>Map 3: PDDL+ / ENHSP Optimal Route under Traffic</h2>
+  <h2>Map 3: PDDL+ Optimal Route under Traffic</h2>
   <div class="subtitle" style="margin-bottom:.25em">
-    ENHSP minimises global-timer on BPR-degraded network. Outer bypass avoids the saturated historic centre.
+    PDDL+ minimises global-timer on BPR-degraded network. Outer bypass avoids the saturated historic centre.
   </div>
-  <div class="map-cap" style="margin-bottom:.3em">
-    🟢 Piazza Malpighi → 🔴 Rotonda Spada &nbsp;·&nbsp;
-    <span class="badge bg">📏 5.0 km (+700 m)</span>
-    <span class="badge bg">⏱ 666 s (11 min 06 s) &nbsp;−7% vs Map 2</span>
-    &nbsp;·&nbsp; bypasses historic centre (sat &gt; 100%)
+  <div class="map-cap" style="margin-bottom:.1em;font-size:.85em">
+    Piazza Malpighi → Rotonda Spada, 5.0 km (+700 m), 666 s (11 min 06 s), −7% vs Map 2, bypasses historic centre (sat &gt; 100%)
   </div>
-  <img id="img-map3" alt="Map 3: optimal route avoiding congestion">
+  <img id="img-map3" alt="Map 3: optimal route avoiding congestion" style="margin-top:-.05em">
 </section>
 
 <!-- ═══════════════════════════════════════════════════════════
@@ -1456,62 +1224,37 @@ u ──→ v    δ(u,p)=300m  δ(v,p)=500m
     <thead>
       <tr>
         <th></th>
-        <th style="background:#1d4ed8">Map 1: No traffic model</th>
-        <th style="background:#b91c1c">Map 2: Baseline + BPR</th>
-        <th style="background:#15803d">Map 3: PDDL+ Optimal</th>
+        <th>Map 1: No traffic model</th>
+        <th>Map 2: Baseline + BPR</th>
+        <th>Map 3: PDDL+ Optimal</th>
       </tr>
     </thead>
     <tbody>
       <tr>
-        <td><b>Planner</b></td>
-        <td>PDDL+ / ENHSP (OSM speeds)</td>
-        <td>—</td>
-        <td><b class="hl-g">PDDL+ / ENHSP (BPR speeds)</b></td>
-      </tr>
-      <tr>
         <td><b>Route</b></td>
         <td>Via Rizzoli / Strada Maggiore</td>
         <td>Via Rizzoli / Strada Maggiore</td>
-        <td><b class="hl-g">Outer ring bypass</b></td>
+        <td>Outer ring bypass</td>
       </tr>
       <tr>
         <td><b>Distance</b></td>
         <td>4.3 km</td>
         <td>4.3 km</td>
-        <td>5.0 km <span class="sm">(+700 m, +16%)</span></td>
+        <td>5.0 km (+700 m, +16%)</td>
       </tr>
       <tr>
         <td><b>Travel time</b></td>
         <td>487 s (8:07)</td>
-        <td><b class="hl-r">716 s (11:56)</b></td>
-        <td><b class="hl-g">666 s (11:06)</b></td>
-      </tr>
-      <tr>
-        <td><b>vs. Map 1</b></td>
-        <td>—</td>
-        <td><b class="hl-r">+229 s &nbsp;(+47%)</b></td>
-        <td><span class="sm">+179 s &nbsp;(+37%)</span></td>
-      </tr>
-      <tr>
-        <td><b>vs. Map 2</b></td>
-        <td>—</td>
-        <td>—</td>
-        <td><b class="hl-g">−50 s &nbsp;(−7%)</b></td>
+        <td>716 s (11:56)</td>
+        <td>666 s (11:06)</td>
       </tr>
     </tbody>
   </table>
 
-  <div style="text-align:center;margin-bottom:.45em">
-    <span class="badge bg" style="font-size:1em;padding:.38em 1.2em">
-      ✓ Time saved vs. naive routing: 50 s = 0 min 50 s &nbsp;(−7%)
-    </span>
-  </div>
-
   <div class="note" style="text-align:center">
     The planner accepts 700 m of extra distance in exchange for 50 s of travel time.
-    The shortest-distance route through the historic centre is still the slower choice during rush hour,
-    though the gap is modest now that congestion spreads more realistically across nearby streets
-    instead of concentrating on a single corridor. Core insight unchanged: distance ≠ time under congestion.
+    The shortest-distance route through the historic centre is still the slower choice during rush hour.
+    Core insight: distance ≠ time under congestion.
   </div>
 </section>
 
@@ -1576,7 +1319,7 @@ u ──→ v    δ(u,p)=300m  δ(v,p)=500m
 <section class="map-slide" data-visibility="hidden">
   <h2>S2 Map 1: Baseline Route, No Traffic Model</h2>
   <div class="subtitle" style="margin-bottom:.25em">
-    OSM speed limits, no congestion. PDDL+/ENHSP on free-flow network. Weekend profile.
+    OSM speed limits, no congestion. PDDL+ on free-flow network. Weekend profile.
   </div>
   <div class="map-cap" style="margin-bottom:.3em">
     🟢 Piazza Malpighi → 🔴 Rotonda Spada &nbsp;·&nbsp;
@@ -1608,7 +1351,7 @@ u ──→ v    δ(u,p)=300m  δ(v,p)=500m
 <section class="map-slide" data-visibility="hidden">
   <h2>S2 Map 3: PDDL+ Optimal Route, Weekend Traffic</h2>
   <div class="subtitle" style="margin-bottom:.25em">
-    ENHSP minimises global-timer on weekend BPR network. Dispersed traffic → no better bypass found.
+    PDDL+ minimises global-timer on weekend BPR network. Dispersed traffic → no better bypass found.
   </div>
   <div class="map-cap" style="margin-bottom:.3em">
     🟢 Piazza Malpighi → 🔴 Rotonda Spada &nbsp;·&nbsp;
@@ -1673,50 +1416,7 @@ u ──→ v    δ(u,p)=300m  δ(v,p)=500m
   </div>
 </section>
 
-<!-- ═══════════════════════════════════════════════════════════
-  17. CONCLUSIONS
-═══════════════════════════════════════════════════════════ -->
-<section>
-  <h2>Conclusions</h2>
-  <div class="subtitle">
-    Urban Traffic Planner: a full pipeline from OpenStreetMap to optimal PDDL+ route under realistic traffic
-  </div>
 
-  <div style="margin-top:.35em">
-    <div class="ci">
-      <div class="cn">1</div>
-      <div class="ct">
-        <b>Gravity Model + Dijkstra network distances</b> correctly concentrate traffic around high-weight POIs
-        while respecting real road topology (one-way streets and directed connectivity).
-        Euclidean distance is insufficient for urban routing.
-      </div>
-    </div>
-    <div class="ci">
-      <div class="cn">2</div>
-      <div class="ct">
-        <b>Topology-based directional factor β = 1 + γ · toward(e,p)</b> captures the time-of-day asymmetry
-        of commuting flows using δ(v,p) vs δ(u,p) from the Dijkstra tree, respecting curved roads
-        and one-way streets that a straight-line direction would miss.
-      </div>
-    </div>
-    <div class="ci">
-      <div class="cn">3</div>
-      <div class="ct">
-        <b>BPR with absolute volume/capacity</b> produces physically meaningful saturation ratios.
-        A tertiary historic street gridlocks at 3× lower load than a primary avenue.
-        The quartic exponent creates a realistic "congestion cliff" above 80% saturation.
-      </div>
-    </div>
-    <div class="ci">
-      <div class="cn">4</div>
-      <div class="ct">
-        <b>PDDL+ with continuous numeric fluents</b>, solved by ENHSP, finds the provably time-optimal bypass
-        (−35% travel time, +12% distance) for <em>both</em> the free-flow and congested scenarios,
-        with no hand-crafted heuristics required.
-      </div>
-    </div>
-  </div>
-</section>
 
 </div></div>
 

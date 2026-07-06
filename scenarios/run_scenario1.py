@@ -622,7 +622,7 @@ def main() -> None:
         idx  = int(np.argmin(dlat*dlat + dlon*dlon))
         node_pois[node_ids[idx]].append((poi["weight"], poi["lat"], poi["lon"]))
 
-    # T(e) = Σ w_s(p) / (1+d)^α  ×  (1 + γ·toward)
+    # T(e) = Σ w_s(p) / (1+d)^α  ×  (1 + γ·(2·toward−1))
     # toward=1 se δ(v→poi) < δ(u→poi): percorrere u→v avvicina al POI sulla rete reale.
     # Si usa G_rev per ottenere δ(n→poi) con un Dijkstra da poi_node sul grafo invertito,
     # invece di δ(poi→n) sul grafo diretto — corretto anche per strade a senso unico.
