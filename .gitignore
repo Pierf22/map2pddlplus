@@ -65,3 +65,4 @@ data/sumo_xml/*.xml.bak
 pddl/problems/generated_*.pddl
 /docs/**
 *.npt
+final_files/output/
