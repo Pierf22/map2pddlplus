@@ -1,56 +1,58 @@
-# Confronto Python vs PDDL+ sul modello di traffico
+<div align="center">
+  <img src="../images/map_3_path.png" alt="Routes computed on the real Bologna road network" width="100%">
+</div>
 
-Questa cartella confronta due modi di calcolare lo stesso modello di
-traffico su una mappa reale (Bologna, centro storico): un'implementazione
-diretta in Python e la stessa identica formula risolta con il planner PDDL+
-ENHSP.
+# Python vs PDDL+ on the traffic model
 
-Il calcolo è diviso in tre stadi:
+This folder compares two ways of computing the same traffic model on a real
+map (the historic centre of Bologna): a direct Python implementation, and the
+exact same formulation solved with the ENHSP PDDL+ planner.
 
-1. Dijkstra: distanza di ogni nodo da 3 punti di interesse (POI)
-2. Gravity Model: carico di traffico su ogni arco in funzione dei POI
-3. BPR: dal carico di traffico alla velocità stimata su ogni arco
+The computation is split into three stages:
 
-Ogni stadio ha due script separati che fanno lo stesso calcolo:
+1. **Dijkstra**: distance from every node to 3 points of interest (POIs)
+2. **Gravity model**: traffic load on every edge as a function of the POIs
+3. **BPR**: from traffic load to estimated speed on every edge
+
+Each stage has two separate scripts that perform the same computation:
 
 - `python/1_dijkstra.py`, `python/2_gravity.py`, `python/3_bpr.py`
 - `pddl/1_dijkstra.py`, `pddl/2_gravity.py`, `pddl/3_bpr.py`
 
-Ogni script stampa il tempo impiegato. Il confronto si fa a occhio guardando
-i due tempi.
+Each script prints its runtime, so the two approaches can be compared directly.
 
-## Prerequisiti
+## Requirements
 
-- Java (per ENHSP)
-- Python 3 (nessuna libreria esterna da installare)
+- Java (for ENHSP)
+- Python 3 (no external libraries required)
 
-## Come eseguire
+## How to run
 
-Dalla cartella `final_files`, lato Python (pochi secondi in totale):
+From the `final_files` folder, the Python side (a few seconds in total):
 
     python3 python/1_dijkstra.py
     python3 python/2_gravity.py
     python3 python/3_bpr.py
 
-Lato PDDL+ (alcuni minuti in totale, ENHSP stampa a schermo il piano trovato
-e i valori calcolati passo per passo):
+The PDDL+ side (a few minutes in total; ENHSP prints the plan it finds and the
+values it computes step by step):
 
     python3 pddl/1_dijkstra.py
     python3 pddl/2_gravity.py
     python3 pddl/3_bpr.py
 
-Gli script vanno eseguiti in ordine (1, poi 2, poi 3): ogni stadio legge
-l'output del precedente da `output/python/` o `output/pddl/`.
+Run the scripts in order (1, then 2, then 3): each stage reads the previous
+stage's output from `output/python/` or `output/pddl/`.
 
-## Tempo indicativo
+## Indicative timing
 
-Lato Python: meno di un secondo in totale.
+Python side: under a second in total.
 
-Lato PDDL+: stadio 1 circa 3 minuti, stadio 2 circa 40 secondi, stadio 3
-circa 2 minuti.
+PDDL+ side: stage 1 about 3 minutes, stage 2 about 40 seconds, stage 3 about
+2 minutes.
 
-## Struttura
+## Structure
 
-- `domains/` — i tre domini PDDL+ (Dijkstra, Gravity Model, BPR)
-- `data/` — dati di input: grafo stradale e i 3 POI usati nel confronto
-- `output/python/`, `output/pddl/` — risultati generati dagli script
+- `domains/`: the three PDDL+ domains (Dijkstra, gravity model, BPR)
+- `data/`: input data: road graph and the 3 POIs used in the comparison
+- `output/python/`, `output/pddl/`: results produced by the scripts
