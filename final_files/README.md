@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="../images/map_3_path.png" alt="Routes computed on the real Bologna road network" width="100%">
+  <img src="../images/optimal_route_map.png" alt="PDDL+ optimal route computed on the real Bologna road network" width="100%">
 </div>
 
 # Python vs PDDL+ on the traffic model
